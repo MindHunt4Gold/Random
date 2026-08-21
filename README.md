@@ -9,10 +9,19 @@ Read-only, fully simulated, no control path. It demonstrates how a legacy plant 
 banner could be reimagined as a ranked, correlated, spatially-aware operations console with a
 digital-twin layer.
 
+Requires Node.js 20.19+ or 22.12+.
+
 ```bash
 cd rng-ops-prototype
 npm install
-npm run dev
+npm run dev          # → http://localhost:5173
+```
+
+Or build a **single self-contained HTML file** you can double-click — offline, no server, 3D
+included:
+
+```bash
+npm run build:standalone     # → dist-standalone/index.html
 ```
 
 - [`rng-ops-prototype/README.md`](./rng-ops-prototype/README.md) — features, architecture, how the 3D view works

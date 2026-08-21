@@ -14,19 +14,48 @@ one without writing new code, which is the point.
 
 ## Running it
 
+**Requires Node.js 20.19+ or 22.12+** (`node -v` to check; get it from [nodejs.org](https://nodejs.org)).
+
 ```bash
+git clone https://github.com/MindHunt4Gold/Random.git
+cd Random
+git checkout claude/rng-plant-hmi-prototype-5sjg1y
 cd rng-ops-prototype
-npm install
-npm run dev      # http://localhost:5173
+
+npm install          # ~30 s
+npm run dev          # → http://localhost:5173
 ```
+
+Open the URL it prints. That is the whole setup — no database, no API keys, no services.
+
+### Other commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server with hot reload |
+| `npm run build` | Static bundle in `dist/` — serve it from any web server or subpath |
+| `npm run preview` | Serve the `dist/` build locally to check it |
+| `npm run build:standalone` | **One self-contained file** — see below |
+| `npm run typecheck` | TypeScript, no emit |
+
+### The single-file demo build
 
 ```bash
-npm run build && npm run preview   # production build
-npm run typecheck                  # tsc, no emit
+npm run build:standalone     # → dist-standalone/index.html  (~1.8 MB)
 ```
 
-The build is fully static and uses hash routing, so `dist/` can be opened from a file server, a
-static bucket, or a USB stick on a laptop in a control room. No network calls are made at runtime.
+That one file contains the entire application — markup, styles, script, fonts and all the seeded
+data inlined. **Double-click it and it runs**, offline, with the 3D view intact. Nothing is fetched
+at any point.
+
+It exists because this is a demo artefact. Handing someone a single attachment they can open on a
+plant-office laptop with no Node, no install and no network is a materially different pitch from
+"let me set something up on your machine first."
+
+Two notes on how it is built (`vite.config.ts`): the bundle is emitted as an IIFE rather than an ES
+module, because browsers refuse to load ES modules over `file://` no matter how the paths are
+written; and the inlined script is placed at the end of `<body>`, because an inline script cannot be
+deferred and would otherwise run before `#root` exists.
 
 ---
 

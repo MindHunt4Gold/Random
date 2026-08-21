@@ -140,3 +140,4 @@ vite.config.ts.timestamp-*
 
 # Vite build output
 rng-ops-prototype/dist/
+rng-ops-prototype/dist-standalone/
