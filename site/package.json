@@ -1,0 +1,16 @@
+{
+  "name": "hardline-coatings-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hardline Coatings Co. — demo marketing site for a North Texas garage floor coating company.",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "start": "node build/build.mjs && node server.mjs",
+    "serve": "node server.mjs",
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

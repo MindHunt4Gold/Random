@@ -1,0 +1,7 @@
+/* TEAM */
+Hardline Coatings Co., LLC — Aubrey, TX
+
+/* SITE */
+Standards: HTML5, CSS custom properties, vanilla JS, Canvas 2D
+Components: procedural surface renderer (no bitmap assets)
+Build: static generator, content in /build/data.mjs and /data/*.json

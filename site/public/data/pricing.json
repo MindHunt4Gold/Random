@@ -1,0 +1,60 @@
+[
+  {
+    "tier": "1-Car / Single Bay",
+    "sqft": "240–300 sq ft",
+    "low": 2200,
+    "high": 2700,
+    "feat": false,
+    "items": [
+      "Full diamond grind",
+      "Crack & spall repair",
+      "High-build base coat",
+      "Full flake broadcast",
+      "Polyaspartic clear",
+      "5-year written warranty"
+    ]
+  },
+  {
+    "tier": "2-Car Garage",
+    "sqft": "400–480 sq ft",
+    "low": 2750,
+    "high": 3500,
+    "feat": true,
+    "items": [
+      "Full diamond grind with HEPA extraction",
+      "Crack & spall repair, joints per plan",
+      "High-build base coat, wet-mil gauged",
+      "Flake broadcast to refusal",
+      "UV-stable polyaspartic clear",
+      "5-year written warranty"
+    ]
+  },
+  {
+    "tier": "3-Car Garage",
+    "sqft": "650–780 sq ft",
+    "low": 3750,
+    "high": 5000,
+    "feat": false,
+    "items": [
+      "Full diamond grind with HEPA extraction",
+      "Crack & spall repair, joints per plan",
+      "High-build base coat, wet-mil gauged",
+      "Flake broadcast to refusal",
+      "UV-stable polyaspartic clear",
+      "5-year written warranty"
+    ]
+  },
+  {
+    "tier": "Shops & Patios",
+    "sqft": "Quoted by measure",
+    "low": 0,
+    "high": 0,
+    "feat": false,
+    "items": [
+      "Exterior and shop systems specified by exposure",
+      "Slip additive standard on patios",
+      "Moisture testing on commercial slabs",
+      "Sequenced installs to limit downtime"
+    ]
+  }
+]

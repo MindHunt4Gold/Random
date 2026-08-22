@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "garage-floor-coatings",
+    "name": "Garage Floor Coatings",
+    "blurb": "The full system on a residential garage: diamond grind, crack repair, high-build base, full flake broadcast, polyaspartic clear. Two days, wall to wall.",
+    "url": "/services/garage-floor-coatings/"
+  },
+  {
+    "slug": "full-flake-systems",
+    "name": "Full-Flake Systems",
+    "blurb": "Vinyl chip broadcast to refusal, locked under clear polyaspartic. Complete coverage, real thickness, natural slip texture.",
+    "url": "/services/full-flake-systems/"
+  },
+  {
+    "slug": "polyaspartic-polyurea",
+    "name": "Polyurea / Polyaspartic",
+    "blurb": "Fast-curing premium chemistry with UV stability and chemical resistance. The reason we can hand a garage back in two days.",
+    "url": "/services/polyaspartic-polyurea/"
+  },
+  {
+    "slug": "patios-outdoor-concrete",
+    "name": "Patios & Outdoor Concrete",
+    "blurb": "Covered and uncovered exterior concrete, specified by substrate and exposure. Slip additive standard. Honest about what exterior slabs can and cannot take.",
+    "url": "/services/patios-outdoor-concrete/"
+  },
+  {
+    "slug": "workshops-shops",
+    "name": "Workshops & Shops",
+    "blurb": "Detached shops, barns and equipment bays on the acreage side of Aubrey and Pilot Point. Built for jack stands, welding and mud.",
+    "url": "/services/workshops-shops/"
+  },
+  {
+    "slug": "commercial-floors",
+    "name": "Commercial Floors",
+    "blurb": "Small commercial applications along the 380 corridor — service bays, retail back-of-house, salon and studio floors, storage buildings.",
+    "url": "/services/commercial-floors/"
+  }
+]

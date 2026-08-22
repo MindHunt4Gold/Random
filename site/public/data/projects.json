@@ -1,0 +1,229 @@
+[
+  {
+    "slug": "sandbrock-ranch-3-car",
+    "title": "Sandbrock Ranch 3-Car",
+    "neighborhood": "Sandbrock Ranch",
+    "city": "Aubrey",
+    "type": "3-Car Garage",
+    "tags": [
+      "Aubrey",
+      "Sandbrock Ranch",
+      "3-Car Garage"
+    ],
+    "sqft": 712,
+    "blend": "silverado",
+    "system": "Full flake + polyaspartic clear",
+    "slab": "Four-year-old post-tension slab, hard troweled, builder sealer present across roughly 60% of the surface.",
+    "repairs": "Two static hairline cracks chased and filled with rigid polyurea. Control joint filled flush. Minor spalling at the door line rebuilt.",
+    "days": 2,
+    "ratio": 1.25,
+    "notes": "Homeowner was adding overhead storage and cabinets, so full flake coverage under the cabinet run mattered — no visible line if the layout ever changes."
+  },
+  {
+    "slug": "silverado-2-car",
+    "title": "Silverado 2-Car",
+    "neighborhood": "Silverado",
+    "city": "Aubrey",
+    "type": "2-Car Garage",
+    "tags": [
+      "Aubrey",
+      "Silverado",
+      "2-Car Garage"
+    ],
+    "sqft": 448,
+    "blend": "texas-granite",
+    "system": "Full flake + polyaspartic clear",
+    "slab": "Two-year-old slab, very light surface cracking, no prior coating.",
+    "repairs": "One hairline crack filled. Joint honored through the coating at the homeowner's request.",
+    "days": 2,
+    "ratio": 1.4,
+    "notes": "West-facing garage with the door open most afternoons. Polyaspartic clear specified specifically for UV stability."
+  },
+  {
+    "slug": "providence-village-2-car",
+    "title": "Providence Village 2-Car",
+    "neighborhood": "Providence Village",
+    "city": "Providence Village",
+    "type": "2-Car Garage",
+    "tags": [
+      "Providence Village",
+      "2-Car Garage"
+    ],
+    "sqft": 432,
+    "blend": "smoke",
+    "system": "Full flake + polyaspartic clear",
+    "slab": "Original 2007-era slab. Broom finish, heavy dusting, moderate oil staining under the vehicle bay.",
+    "repairs": "Oil-contaminated area degreased and re-ground twice. Three cracks filled. Spalled apron edge rebuilt.",
+    "days": 2,
+    "ratio": 1.3,
+    "notes": "Older slab in the original Providence Village section — a good example of an existing home rather than new construction."
+  },
+  {
+    "slug": "arrowbrooke-3-car-tandem",
+    "title": "ArrowBrooke 3-Car Tandem",
+    "neighborhood": "ArrowBrooke",
+    "city": "Aubrey",
+    "type": "3-Car Garage",
+    "tags": [
+      "Aubrey",
+      "3-Car Garage"
+    ],
+    "sqft": 796,
+    "blend": "graphite",
+    "system": "Full flake + polyaspartic clear, slip additive",
+    "slab": "New construction, slab cured 41 days at time of install. Clean, no prior treatment.",
+    "repairs": "None required. Control joints filled flush for a monolithic appearance.",
+    "days": 2,
+    "ratio": 1.2,
+    "notes": "Tandem third bay used as a home gym — slip additive added to the clear at the owner's request."
+  },
+  {
+    "slug": "winn-ridge-2-car",
+    "title": "Winn Ridge 2-Car",
+    "neighborhood": "Winn Ridge",
+    "city": "Aubrey",
+    "type": "2-Car Garage",
+    "tags": [
+      "Aubrey",
+      "2-Car Garage"
+    ],
+    "sqft": 441,
+    "blend": "saddle",
+    "system": "Full flake + polyaspartic clear",
+    "slab": "Three-year-old slab, light hairline map cracking consistent with clay movement.",
+    "repairs": "Four hairline cracks filled and ground flush.",
+    "days": 2,
+    "ratio": 1.35,
+    "notes": "Warm blend chosen to work with the home's brick and the cedar garage door."
+  },
+  {
+    "slug": "cross-roads-workshop",
+    "title": "Cross Roads Workshop",
+    "neighborhood": "Cross Roads",
+    "city": "Cross Roads",
+    "type": "Workshop",
+    "tags": [
+      "Workshop"
+    ],
+    "sqft": 1180,
+    "blend": "obsidian",
+    "system": "High-build base, full flake, slip additive clear",
+    "slab": "Detached 30x40 shop. Bare slab, never sealed, heavy dusting and tire marking.",
+    "repairs": "Two control joints filled. Saw-cut edge repaired at the overhead door. Surface degreased at the welding bay.",
+    "days": 3,
+    "ratio": 1.3,
+    "notes": "Anchor locations for a two-post lift were masked and coated around, then set after full cure."
+  },
+  {
+    "slug": "providence-village-patio",
+    "title": "Providence Village Covered Patio",
+    "neighborhood": "Providence Village",
+    "city": "Providence Village",
+    "type": "Patio",
+    "tags": [
+      "Providence Village",
+      "Patio"
+    ],
+    "sqft": 384,
+    "blend": "driftwood",
+    "system": "Exterior full flake, slip additive clear",
+    "slab": "Covered patio under an existing roofline. Sound slab, prior acrylic sealer.",
+    "repairs": "Sealer removed by grinding. Edge spalling at the step rebuilt.",
+    "days": 2,
+    "ratio": 1.45,
+    "notes": "Outdoor kitchen adjacent — slip additive and a warm blend that works with the flagstone."
+  },
+  {
+    "slug": "union-park-3-car",
+    "title": "Union Park 3-Car",
+    "neighborhood": "Union Park",
+    "city": "Aubrey",
+    "type": "3-Car Garage",
+    "tags": [
+      "Aubrey",
+      "3-Car Garage"
+    ],
+    "sqft": 684,
+    "blend": "lone-star",
+    "system": "Full flake + polyaspartic clear",
+    "slab": "Five-year-old slab. Previous DIY roll-on epoxy kit, peeling across roughly 30%.",
+    "repairs": "Full mechanical removal of the failed coating. Two cracks filled. Re-profiled to CSP 3.",
+    "days": 3,
+    "ratio": 1.25,
+    "notes": "Textbook example of why removal costs what it does. The original kit had been acid etched, never ground."
+  },
+  {
+    "slug": "380-service-bay",
+    "title": "380 Corridor Service Bay",
+    "neighborhood": "US-380",
+    "city": "Aubrey",
+    "type": "Commercial",
+    "tags": [
+      "Aubrey",
+      "Commercial"
+    ],
+    "sqft": 2340,
+    "blend": "graphite",
+    "system": "High-build base, full flake, industrial clear",
+    "slab": "Commercial slab, moderate age. Moisture tested prior to install (in range).",
+    "repairs": "Multiple joints filled. Two areas of surface delamination removed and rebuilt.",
+    "days": 4,
+    "ratio": 1.5,
+    "notes": "Installed in two phases over consecutive weekends so the business never lost a service day."
+  },
+  {
+    "slug": "paloma-creek-patio",
+    "title": "Paloma Creek Patio",
+    "neighborhood": "Paloma Creek",
+    "city": "Little Elm",
+    "type": "Patio",
+    "tags": [
+      "Patio"
+    ],
+    "sqft": 296,
+    "blend": "sandstone",
+    "system": "Exterior full flake, slip additive clear",
+    "slab": "Covered rear patio, ten-year-old slab in good condition.",
+    "repairs": "Hairline crack filled. Surface profiled.",
+    "days": 2,
+    "ratio": 1.5,
+    "notes": "Light blend specified to keep the surface cooler underfoot at the uncovered edge."
+  },
+  {
+    "slug": "prosper-4-car",
+    "title": "Prosper 4-Car",
+    "neighborhood": "Prosper",
+    "city": "Prosper",
+    "type": "3-Car Garage",
+    "tags": [
+      "3-Car Garage"
+    ],
+    "sqft": 968,
+    "blend": "arctic",
+    "system": "Full flake + polyaspartic clear",
+    "slab": "New construction, 34-day cure. Clean slab, hard troweled.",
+    "repairs": "None. Joints filled flush.",
+    "days": 2,
+    "ratio": 1.2,
+    "notes": "North-facing four-bay garage. Bright blend chosen to lift light in a space with only two fixtures."
+  },
+  {
+    "slug": "aubrey-shop-barn",
+    "title": "Aubrey Shop Barn",
+    "neighborhood": "Aubrey (acreage)",
+    "city": "Aubrey",
+    "type": "Workshop",
+    "tags": [
+      "Aubrey",
+      "Workshop"
+    ],
+    "sqft": 1440,
+    "blend": "driftwood",
+    "system": "High-build base, full flake, slip additive clear",
+    "slab": "Barn slab, ten-plus years, heavy staining and surface pitting throughout.",
+    "repairs": "Extensive pitting filled. Two long static cracks routed and filled. Perimeter edge rebuilt.",
+    "days": 3,
+    "ratio": 1.35,
+    "notes": "Owner wanted a floor that would not show mud tracked in off the pasture between sweepings."
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "epoxy-flooring-aubrey-tx",
+    "label": "Aubrey",
+    "city": "Aubrey",
+    "kind": "city",
+    "url": "/areas/epoxy-flooring-aubrey-tx/"
+  },
+  {
+    "slug": "garage-floor-coating-providence-village-tx",
+    "label": "Providence Village",
+    "city": "Providence Village",
+    "kind": "city",
+    "url": "/areas/garage-floor-coating-providence-village-tx/"
+  },
+  {
+    "slug": "garage-floor-coating-76227",
+    "label": "76227",
+    "city": "Aubrey",
+    "kind": "zip",
+    "url": "/areas/garage-floor-coating-76227/"
+  },
+  {
+    "slug": "garage-floor-coating-silverado-aubrey",
+    "label": "Silverado",
+    "city": "Aubrey",
+    "kind": "neighborhood",
+    "url": "/areas/garage-floor-coating-silverado-aubrey/"
+  },
+  {
+    "slug": "garage-floor-coating-sandbrock-ranch",
+    "label": "Sandbrock Ranch",
+    "city": "Aubrey",
+    "kind": "neighborhood",
+    "url": "/areas/garage-floor-coating-sandbrock-ranch/"
+  },
+  {
+    "slug": "garage-floor-coating-arrowbrooke-aubrey",
+    "label": "ArrowBrooke",
+    "city": "Aubrey",
+    "kind": "neighborhood",
+    "url": "/areas/garage-floor-coating-arrowbrooke-aubrey/"
+  },
+  {
+    "slug": "garage-floor-coating-winn-ridge-aubrey",
+    "label": "Winn Ridge",
+    "city": "Aubrey",
+    "kind": "neighborhood",
+    "url": "/areas/garage-floor-coating-winn-ridge-aubrey/"
+  },
+  {
+    "slug": "polyaspartic-garage-floor-aubrey",
+    "label": "Polyaspartic in Aubrey",
+    "city": "Aubrey",
+    "kind": "service-area",
+    "url": "/areas/polyaspartic-garage-floor-aubrey/"
+  },
+  {
+    "slug": "garage-floor-coating-cross-roads-tx",
+    "label": "Cross Roads",
+    "city": "Cross Roads",
+    "kind": "city",
+    "url": "/areas/garage-floor-coating-cross-roads-tx/"
+  },
+  {
+    "slug": "garage-floor-coating-little-elm-tx",
+    "label": "Little Elm",
+    "city": "Little Elm",
+    "kind": "city",
+    "url": "/areas/garage-floor-coating-little-elm-tx/"
+  },
+  {
+    "slug": "garage-floor-coating-prosper-tx",
+    "label": "Prosper",
+    "city": "Prosper",
+    "kind": "city",
+    "url": "/areas/garage-floor-coating-prosper-tx/"
+  },
+  {
+    "slug": "garage-floor-coating-celina-tx",
+    "label": "Celina",
+    "city": "Celina",
+    "kind": "city",
+    "url": "/areas/garage-floor-coating-celina-tx/"
+  },
+  {
+    "slug": "epoxy-flooring-denton-tx",
+    "label": "Denton",
+    "city": "Denton",
+    "kind": "city",
+    "url": "/areas/epoxy-flooring-denton-tx/"
+  },
+  {
+    "slug": "garage-floor-coating-pilot-point-tx",
+    "label": "Pilot Point",
+    "city": "Pilot Point",
+    "kind": "city",
+    "url": "/areas/garage-floor-coating-pilot-point-tx/"
+  }
+]

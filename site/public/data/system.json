@@ -1,0 +1,75 @@
+[
+  {
+    "key": "slab",
+    "title": "Concrete Slab",
+    "thickness": "4 in. nominal",
+    "short": "The substrate we inherit.",
+    "detail": "Almost every garage in 76227 sits on a post-tensioned slab poured on expansive Blackland clay. That soil moves with our wet-dry cycles, which is why 3-to-6-year-old homes in Silverado, ArrowBrooke and Winn Ridge show hairline cracking that has nothing to do with build quality. We evaluate the slab first: age, cure, moisture, existing sealer, and whether the surface is hard-troweled or broom finished. Nothing gets coated until we know what we are coating.",
+    "benefits": [
+      "Moisture tested",
+      "Post-tension aware",
+      "Cure verified"
+    ]
+  },
+  {
+    "key": "ground",
+    "title": "Diamond-Ground Surface",
+    "thickness": "CSP 2–3 profile",
+    "short": "Mechanical profile. No acid.",
+    "detail": "We grind the entire floor with diamond tooling on a planetary grinder running HEPA dust extraction. Grinding removes the slick troweled skin, curing compounds and builder overspray, and opens the surface to roughly a CSP 2–3 profile so the coating can key into the concrete instead of sitting on top of it. Acid etching cannot produce a consistent profile on a hard-troweled Texas garage slab, and it leaves salts behind. This step is the single largest predictor of whether a floor lasts.",
+    "benefits": [
+      "Mechanical adhesion",
+      "Dust-controlled",
+      "Removes cure compound"
+    ]
+  },
+  {
+    "key": "repair",
+    "title": "Crack & Defect Repair",
+    "thickness": "Full-depth fill",
+    "short": "Cracks, spalls, joints, pits.",
+    "detail": "Static cracks are chased open, vacuumed and filled with a rigid polyurea joint compound, then ground flush. Spalled areas at the garage door line — usually from years of deicing salt tracked off 380 in January — get rebuilt with a patching mortar compatible with the coating. Control joints are handled by choice, not by accident: filled flush for a monolithic look, or honored through the coating where slab movement makes that the smarter call. We do not core or cut post-tension slabs.",
+    "benefits": [
+      "Rigid polyurea fill",
+      "Ground flush",
+      "Joint strategy documented"
+    ]
+  },
+  {
+    "key": "base",
+    "title": "Base Coating",
+    "thickness": "10–14 mils",
+    "short": "High-build pigmented body coat.",
+    "detail": "A high-solids pigmented base coat is squeegeed and back-rolled to a controlled film thickness, wet-mil gauged as we go. This is the body of the system — it carries the color, penetrates the ground profile, and provides the wet bed the flake is broadcast into. Thin, over-spread base coats are how cheap installs fail; there is no way to get film thickness back after the fact.",
+    "benefits": [
+      "Wet-mil gauged",
+      "Adhesion body",
+      "Color carrier"
+    ]
+  },
+  {
+    "key": "flake",
+    "title": "Full Decorative Flake Broadcast",
+    "thickness": "1/4 in. vinyl chip",
+    "short": "Broadcast to refusal.",
+    "detail": "Vinyl chip is hand-broadcast into the wet base until the floor rejects more — full coverage, not the 15% scatter you see in a builder-grade or big-box install. Full broadcast does three things: it hides slab imperfections, it builds real thickness into the system, and it creates the texture that gives the finished floor its slip resistance. The next day the floor is scraped and vacuumed to knock down standing chip before the topcoat goes on.",
+    "benefits": [
+      "100% coverage",
+      "Slip texture",
+      "Hides slab variation"
+    ]
+  },
+  {
+    "key": "top",
+    "title": "Polyaspartic Clear Topcoat",
+    "thickness": "12–18 mils",
+    "short": "UV-stable wear surface.",
+    "detail": "A clear polyaspartic topcoat locks the flake down and becomes the surface you actually drive, walk and spill on. Polyaspartic is UV stable, so a west-facing garage with the door open every afternoon will not amber the way a straight epoxy topcoat does. It resists hot-tire pickup at the temperatures a closed North Texas garage reaches in August, shrugs off brake cleaner, oil and road salt, and cleans with a mop. Slip additive is available and recommended on any coated patio.",
+    "benefits": [
+      "UV stable",
+      "Hot-tire resistant",
+      "Chemical resistant",
+      "Mop clean"
+    ]
+  }
+]

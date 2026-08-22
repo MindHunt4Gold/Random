@@ -1,0 +1,186 @@
+[
+  {
+    "slug": "silverado",
+    "name": "Silverado",
+    "code": "HL-101",
+    "base": "#43464b",
+    "flakes": [
+      "#d7dade",
+      "#9aa0a7",
+      "#2b2e33"
+    ],
+    "ratio": [
+      0.34,
+      0.4,
+      0.26
+    ],
+    "desc": "Cool silver-gray with a clean black-and-white break. The most requested blend in new-construction garages along 380."
+  },
+  {
+    "slug": "texas-granite",
+    "name": "Texas Granite",
+    "code": "HL-102",
+    "base": "#4a4640",
+    "flakes": [
+      "#cfc6b6",
+      "#8a8175",
+      "#2c2a27",
+      "#6d6357"
+    ],
+    "ratio": [
+      0.3,
+      0.3,
+      0.22,
+      0.18
+    ],
+    "desc": "Warm tan and bone over charcoal. Hides North Texas dust and reads well against builder-standard beige brick."
+  },
+  {
+    "slug": "smoke",
+    "name": "Smoke",
+    "code": "HL-103",
+    "base": "#4e5157",
+    "flakes": [
+      "#c3c7cc",
+      "#9498a0",
+      "#6b6f77"
+    ],
+    "ratio": [
+      0.34,
+      0.36,
+      0.3
+    ],
+    "desc": "Soft mid-gray, low contrast. A quiet floor that lets cabinets, lifts and vehicles be the focal point."
+  },
+  {
+    "slug": "saddle",
+    "name": "Saddle",
+    "code": "HL-104",
+    "base": "#4a3d31",
+    "flakes": [
+      "#c8a97e",
+      "#8a6a45",
+      "#3a2c20",
+      "#e0d3bc"
+    ],
+    "ratio": [
+      0.3,
+      0.28,
+      0.24,
+      0.18
+    ],
+    "desc": "Leather browns and cream. Popular on covered patios and outdoor kitchens where warm tone matters."
+  },
+  {
+    "slug": "obsidian",
+    "name": "Obsidian",
+    "code": "HL-105",
+    "base": "#202226",
+    "flakes": [
+      "#3a3d44",
+      "#6d727a",
+      "#0f1013",
+      "#b9bec5"
+    ],
+    "ratio": [
+      0.32,
+      0.28,
+      0.3,
+      0.1
+    ],
+    "desc": "Near-black with silver break. Dramatic under LED strip lighting — and it shows dust, so plan on a broom."
+  },
+  {
+    "slug": "driftwood",
+    "name": "Driftwood",
+    "code": "HL-106",
+    "base": "#55524c",
+    "flakes": [
+      "#b9b1a4",
+      "#82796c",
+      "#4a453e",
+      "#d6cfc2"
+    ],
+    "ratio": [
+      0.3,
+      0.28,
+      0.24,
+      0.18
+    ],
+    "desc": "Gray-brown with bleached highlights. Forgiving on shop floors that see mud from the pasture side of Aubrey."
+  },
+  {
+    "slug": "graphite",
+    "name": "Graphite",
+    "code": "HL-107",
+    "base": "#33363b",
+    "flakes": [
+      "#7f858d",
+      "#babfc6",
+      "#1c1e22"
+    ],
+    "ratio": [
+      0.38,
+      0.3,
+      0.32
+    ],
+    "desc": "Dark industrial gray. Our default for workshops and small commercial bays."
+  },
+  {
+    "slug": "sandstone",
+    "name": "Sandstone",
+    "code": "HL-108",
+    "base": "#6b6154",
+    "flakes": [
+      "#e0d5c0",
+      "#b8a68a",
+      "#8a7a63",
+      "#4a4238"
+    ],
+    "ratio": [
+      0.3,
+      0.3,
+      0.22,
+      0.18
+    ],
+    "desc": "Light warm neutral. Runs cooler underfoot on uncovered patios than the dark blends do."
+  },
+  {
+    "slug": "lone-star",
+    "name": "Lone Star",
+    "code": "HL-109",
+    "base": "#3d3630",
+    "flakes": [
+      "#9c4a2a",
+      "#d2c4ad",
+      "#6b6055",
+      "#221f1c"
+    ],
+    "ratio": [
+      0.22,
+      0.28,
+      0.28,
+      0.22
+    ],
+    "desc": "Copper-rust accent through warm gray. Custom-mixed; the only blend with a true color note in it."
+  },
+  {
+    "slug": "arctic",
+    "name": "Arctic",
+    "code": "HL-110",
+    "base": "#5b6068",
+    "flakes": [
+      "#e8ecef",
+      "#b6bfc7",
+      "#8592a0",
+      "#3a4149"
+    ],
+    "ratio": [
+      0.32,
+      0.28,
+      0.22,
+      0.18
+    ],
+    "desc": "Bright cool white-gray. Reflects light and makes a north-facing two-car garage feel considerably larger."
+  }
+]
