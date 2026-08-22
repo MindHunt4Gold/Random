@@ -20,6 +20,17 @@ npm start       # builds, then serves on http://localhost:4321
 A plain static file server also works, but `/api/lead` (form submissions)
 needs `server.mjs`.
 
+### Single-file build
+
+```bash
+npm run bundle     # → dist/hardline-coatings.html
+```
+
+Bundles all 46 pages, the stylesheet and both scripts into one portable HTML
+file with no external dependencies. Open it straight from disk or email it to
+someone — every page, canvas render and interaction works, and the estimator
+runs in demo mode (`window.HL_DEMO`) since there is no backend to post to.
+
 ## What's here
 
 45 pages: home, 6 service pages, 12 project case studies, 14 local-SEO area

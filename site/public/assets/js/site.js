@@ -425,7 +425,7 @@
       if (descEl) descEl.textContent = b.desc || '';
       if (reqBtn) reqBtn.href = '/quote/?color=' + encodeURIComponent(b.name);
       if (userInit) {
-        history.replaceState(null, '', '#' + slug);
+        try { history.replaceState(null, '', '#' + slug); } catch (e) { }
         HL.track('color_visualizer_use', { color: b.name });
       }
     }
@@ -731,7 +731,7 @@
         estimate_low: r.lo, estimate_high: r.hi
       }, state.photos).then(function () {
         HL.track('quote_form_complete', { form: 'estimator', value: (r.lo + r.hi) / 2 });
-        location.href = '/thank-you/?ref=estimator';
+        go('/thank-you/?ref=estimator');
       }).catch(function () {
         submit.disabled = false;
         submit.textContent = 'Send my project for review';
@@ -742,6 +742,14 @@
 
     show(0, true);
   })();
+
+  /* Every in-app navigation goes through here. A host that owns routing
+     (the single-file bundle, for one) sets HL_NAV and handles it instead. */
+  function go(url) {
+    if (typeof window.HL_NAV === 'function') window.HL_NAV(url);
+    else location.href = url;
+  }
+  HL.go = go;
 
   /* ============================================================
      LEAD SUBMISSION — one path, ready for CRM / email / sheets
@@ -758,6 +766,8 @@
     body.append('payload', JSON.stringify(meta));
     (photos || []).forEach(function (f, i) { body.append('photo' + i, f, f.name); });
     try { localStorage.setItem('hl_last_lead', JSON.stringify(meta)); } catch (e) { }
+    // No endpoint to post to — capture locally and report success.
+    if (window.HL_DEMO) return Promise.resolve({ ok: true, id: 'demo-local' });
     return fetch('/api/lead', { method: 'POST', body: body }).then(function (r) {
       if (!r.ok) throw new Error('bad status');
       return r.json();
@@ -781,7 +791,7 @@
       if (btn) { btn.disabled = true; btn.dataset.t = btn.textContent; btn.textContent = 'Sending…'; }
       sendLead(data, []).then(function () {
         HL.track('quote_form_complete', { form: form.dataset.lead });
-        location.href = '/thank-you/?ref=' + encodeURIComponent(form.dataset.lead);
+        go('/thank-you/?ref=' + encodeURIComponent(form.dataset.lead));
       }).catch(function () {
         if (btn) { btn.disabled = false; btn.textContent = btn.dataset.t; }
         var err = $('.form-err', form);
