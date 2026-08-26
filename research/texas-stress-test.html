@@ -1,0 +1,885 @@
+<title>Texas Stress Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+
+:root{
+  --ground:#F1F2F0;
+  --surface:#FBFBF9;
+  --surface-2:#E9EBE7;
+  --ink:#16191A;
+  --ink-2:#3D4441;
+  --muted:#616965;
+  --rule:#D5D8D2;
+  --rule-strong:#B6BCB5;
+  --accent:#0D5257;
+  --accent-soft:#DCE8E7;
+  --brass:#8A5D12;
+  --brass-soft:#EDE3CE;
+  --good:#2F6B3C;
+  --warn:#8A5D12;
+  --bad:#8C3A2E;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1413;
+    --surface:#161B1A;
+    --surface-2:#1E2523;
+    --ink:#E7E9E5;
+    --ink-2:#C2C8C4;
+    --muted:#949C98;
+    --rule:#28302E;
+    --rule-strong:#3A4442;
+    --accent:#5FBCB6;
+    --accent-soft:#16302F;
+    --brass:#D5A244;
+    --brass-soft:#2C2415;
+    --good:#6FB37C;
+    --warn:#D5A244;
+    --bad:#D2796A;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1413;
+  --surface:#161B1A;
+  --surface-2:#1E2523;
+  --ink:#E7E9E5;
+  --ink-2:#C2C8C4;
+  --muted:#949C98;
+  --rule:#28302E;
+  --rule-strong:#3A4442;
+  --accent:#5FBCB6;
+  --accent-soft:#16302F;
+  --brass:#D5A244;
+  --brass-soft:#2C2415;
+  --good:#6FB37C;
+  --warn:#D5A244;
+  --bad:#D2796A;
+}
+
+*{box-sizing:border-box;}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.62;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-underline-offset:2px;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+.shell{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+  max-width:1420px;
+  margin:0 auto;
+  padding:0 20px 120px;
+}
+@media (min-width:1120px){
+  .shell{grid-template-columns:210px minmax(0,1fr);gap:56px;padding:0 40px 140px;}
+}
+
+/* ---------- index rail ---------- */
+.rail{display:none;}
+@media (min-width:1120px){
+  .rail{
+    display:block;
+    position:sticky;
+    top:0;
+    align-self:start;
+    max-height:100vh;
+    overflow-y:auto;
+    padding:48px 0 40px;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:11.5px;
+    line-height:1.45;
+  }
+}
+.rail-head{
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--muted);
+  padding-bottom:10px;
+  border-bottom:1px solid var(--rule);
+  margin-bottom:14px;
+}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
+.rail a{text-decoration:none;color:var(--ink-2);display:flex;gap:9px;align-items:baseline;}
+.rail a:hover{color:var(--accent);}
+.rail .rk{color:var(--brass);font-weight:600;flex:none;width:20px;}
+.rail-sec{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:9px;}
+.rail-sec a{color:var(--muted);}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 0;}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--brass);
+  margin:0 0 22px;
+}
+h1{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(2.6rem,6.2vw,4.6rem);
+  line-height:.98;
+  letter-spacing:-.032em;
+  margin:0 0 26px;
+  text-wrap:balance;
+  max-width:16ch;
+}
+.standfirst{
+  font-size:1.24rem;
+  line-height:1.55;
+  color:var(--ink-2);
+  max-width:62ch;
+  margin:0 0 40px;
+}
+.mandate{
+  border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--rule);
+  padding:22px 0 26px;
+  display:grid;
+  gap:22px;
+  margin-bottom:60px;
+}
+@media (min-width:760px){.mandate{grid-template-columns:repeat(4,1fr);gap:28px;}}
+.mandate dt{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+.mandate dd{margin:0;font-size:.96rem;line-height:1.45;color:var(--ink);}
+.mandate dd b{font-family:"Archivo",sans-serif;font-weight:600;font-size:1.06rem;display:block;letter-spacing:-.01em;}
+
+/* ---------- generic sections ---------- */
+main{min-width:0;}
+section{scroll-margin-top:24px;}
+h2{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(1.5rem,3vw,2.1rem);
+  letter-spacing:-.022em;
+  line-height:1.1;
+  margin:0 0 18px;
+  text-wrap:balance;
+}
+h3{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:600;
+  font-size:1.06rem;
+  letter-spacing:-.008em;
+  margin:34px 0 10px;
+}
+h4{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:26px 0 8px;
+}
+p{margin:0 0 15px;max-width:68ch;}
+.prose li{max-width:66ch;}
+ul,ol{padding-left:20px;margin:0 0 15px;}
+li{margin-bottom:7px;}
+strong{font-weight:600;}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.86em;}
+
+.divider{border:0;border-top:1px solid var(--rule);margin:0;}
+
+/* ---------- method block ---------- */
+.method{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  padding:30px 28px;
+  margin:0 0 64px;
+}
+.method h2{font-size:1.35rem;margin-bottom:14px;}
+.funnel{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;
+  line-height:2.1;
+  color:var(--ink-2);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 0;
+  align-items:center;
+  margin:18px 0 4px;
+}
+.funnel span{
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  padding:3px 9px;
+  white-space:nowrap;
+}
+.funnel i{color:var(--brass);font-style:normal;padding:0 7px;}
+.funnel span.term{background:var(--accent);border-color:var(--accent);color:var(--surface);}
+:root[data-theme="dark"] .funnel span.term,
+html:not([data-theme="light"]) .funnel span.term{color:var(--ground);}
+
+/* ---------- investigation ---------- */
+.inv{padding:56px 0 8px;border-top:1px solid var(--rule);}
+.inv:first-of-type{border-top:2px solid var(--ink);}
+.inv-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:8px;}
+.inv-num{
+  font-family:"Archivo",sans-serif;
+  font-weight:700;
+  font-size:clamp(2.4rem,5vw,3.4rem);
+  line-height:.85;
+  letter-spacing:-.04em;
+  color:var(--rule-strong);
+  flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.inv-title{flex:1;min-width:0;}
+.territory{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--brass);
+  margin:0 0 8px;
+}
+.inv h2{margin-bottom:12px;}
+.dek{color:var(--muted);font-size:1.02rem;max-width:64ch;margin:0 0 22px;}
+
+.trajectory{
+  border-left:2px solid var(--accent);
+  padding:14px 0 14px 16px;
+  margin:0 0 30px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;
+  line-height:1.85;
+  color:var(--ink-2);
+  max-width:74ch;
+}
+.trajectory b{color:var(--muted);font-weight:500;display:block;letter-spacing:.14em;text-transform:uppercase;font-size:10px;margin-bottom:6px;}
+.trajectory em{font-style:normal;color:var(--brass);padding:0 5px;}
+
+/* ---------- answer grid ---------- */
+.answer{
+  display:grid;
+  gap:0;
+  border-top:1px solid var(--rule);
+  margin:30px 0 0;
+}
+.answer > div{
+  border-bottom:1px solid var(--rule);
+  padding:18px 0;
+  display:grid;
+  gap:4px 26px;
+}
+@media (min-width:820px){
+  .answer > div{grid-template-columns:150px minmax(0,1fr);}
+}
+.answer dt,.answer .k{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding-top:5px;
+}
+.answer .v{margin:0;}
+.answer .v p{margin-bottom:10px;}
+.answer .v p:last-child{margin-bottom:0;}
+.answer .v ul{margin-bottom:0;}
+
+/* ---------- data tables ---------- */
+.tablewrap{overflow-x:auto;margin:18px 0 8px;border:1px solid var(--rule);background:var(--surface);}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem;}
+caption{
+  text-align:left;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:14px 16px 8px;
+}
+th,td{text-align:left;padding:9px 16px;border-bottom:1px solid var(--rule);vertical-align:top;}
+thead th{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:500;
+  border-bottom:1px solid var(--rule-strong);
+}
+tbody tr:last-child td{border-bottom:0;}
+td.num,th.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:.84rem;white-space:nowrap;}
+td.k2{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;}
+
+/* ---------- scores ---------- */
+.scores{display:grid;gap:9px;margin:16px 0 6px;max-width:560px;}
+.score{display:grid;grid-template-columns:132px 1fr 30px;gap:12px;align-items:center;}
+.score .lbl{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.bar{height:6px;background:var(--surface-2);position:relative;overflow:hidden;}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);display:block;}
+.score .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink-2);}
+.overall{
+  display:inline-flex;align-items:baseline;gap:10px;
+  margin-top:16px;padding:10px 16px;
+  background:var(--accent-soft);
+  border-left:3px solid var(--accent);
+}
+.overall .lbl{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.overall .val{font-family:"Archivo",sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;}
+
+.repeat-badge{
+  display:inline-flex;align-items:baseline;gap:9px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--rule-strong);padding:6px 12px;margin-top:12px;color:var(--muted);
+}
+.repeat-badge b{font-family:"Archivo",sans-serif;font-size:1.05rem;letter-spacing:-.01em;color:var(--ink);text-transform:none;}
+
+/* ---------- callouts ---------- */
+.kill{
+  border-left:3px solid var(--bad);
+  background:var(--surface);
+  padding:16px 20px;
+  margin:20px 0;
+}
+.kill h4{margin-top:0;color:var(--bad);}
+.kill p:last-child,.kill ul:last-child{margin-bottom:0;}
+.note{
+  border-left:3px solid var(--brass);
+  background:var(--brass-soft);
+  padding:16px 20px;
+  margin:20px 0;
+}
+.note h4{margin-top:0;color:var(--brass);}
+.note p:last-child{margin-bottom:0;}
+
+.pill{
+  display:inline-block;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+  padding:2px 8px;border:1px solid var(--rule-strong);color:var(--muted);
+  vertical-align:middle;
+}
+.pill.hard{border-color:var(--bad);color:var(--bad);}
+.pill.ok{border-color:var(--good);color:var(--good);}
+.pill.mid{border-color:var(--brass);color:var(--brass);}
+
+/* ---------- ranking ---------- */
+.rank-section{padding-top:70px;border-top:2px solid var(--ink);margin-top:60px;}
+.awards{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:28px 0 0;}
+@media (min-width:820px){.awards{grid-template-columns:1fr 1fr;}}
+.award{background:var(--surface);padding:22px 24px;}
+.award .t{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--brass);margin-bottom:9px;
+}
+.award .n{font-family:"Archivo",sans-serif;font-weight:600;font-size:1.12rem;letter-spacing:-.012em;margin-bottom:8px;line-height:1.25;}
+.award p{font-size:.94rem;color:var(--ink-2);margin:0;}
+
+footer{
+  margin-top:70px;padding-top:26px;border-top:1px solid var(--rule);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;line-height:1.75;color:var(--muted);
+}
+footer a{color:var(--muted);}
+footer ul{columns:2;column-gap:36px;padding-left:16px;}
+@media (max-width:700px){footer ul{columns:1;}}
+
+/* ---- stress-test specific ---- */
+.verdict{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  padding:4px 11px;border:1px solid currentColor;
+}
+.v-rise{color:var(--good);}
+.v-hold{color:var(--muted);}
+.v-fall{color:var(--bad);}
+.move{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;}
+.move.up{color:var(--good);}
+.move.down{color:var(--bad);}
+.move.flat{color:var(--muted);}
+.tx-head{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px;
+}
+.delta{
+  display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:22px 0 8px;
+}
+@media (min-width:640px){.delta{grid-template-columns:repeat(3,1fr);}}
+.delta div{background:var(--surface);padding:15px 18px;}
+.delta .dl{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;
+}
+.delta .dv{font-family:"Archivo",sans-serif;font-weight:600;font-size:1.02rem;letter-spacing:-.01em;line-height:1.3;}
+.delta .dv.was{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px;}
+.opp{padding:46px 0 6px;border-top:1px solid var(--rule);}
+.opp:first-of-type{border-top:2px solid var(--ink);}
+.gate{
+  border-left:3px solid var(--brass);background:var(--brass-soft);
+  padding:14px 18px;margin:18px 0;
+}
+.gate h4{margin-top:0;color:var(--brass);}
+.gate p:last-child,.gate ul:last-child{margin-bottom:0;}
+.unk{
+  border-left:3px solid var(--rule-strong);background:var(--surface);
+  padding:14px 18px;margin:18px 0;
+}
+.unk h4{margin-top:0;}
+.unk p:last-child,.unk ul:last-child{margin-bottom:0;}
+</style>
+
+<div class="shell">
+<nav class="rail" aria-label="Contents">
+  <div class="rail-head">Texas ranking</div>
+  <ol>
+    <li><a href="#o04"><span class="rk">1</span><span>Ammonia PSM</span></a></li>
+    <li><a href="#o05"><span class="rk">2</span><span>Duty recovery</span></a></li>
+    <li><a href="#o06"><span class="rk">3</span><span>Water treatment</span></a></li>
+    <li><a href="#o02"><span class="rk">4</span><span>Equipment appraisal</span></a></li>
+    <li><a href="#o07"><span class="rk">5</span><span>Rail sidings</span></a></li>
+    <li><a href="#o03"><span class="rk">6</span><span>Medical gas</span></a></li>
+    <li><a href="#o08"><span class="rk">7</span><span>Comp premium</span></a></li>
+    <li><a href="#o09"><span class="rk">8</span><span>Clinic equipment</span></a></li>
+    <li><a href="#o01"><span class="rk">9</span><span>Reserve studies</span></a></li>
+    <li><a href="#o10"><span class="rk">10</span><span>Legacy controls</span></a></li>
+  </ol>
+  <div class="rail-sec">
+    <a href="#movement">Rank movement</a>
+    <a href="#startable">Startable filter</a>
+    <a href="#unresolved">Still unverified</a>
+  </div>
+</nav>
+
+<main>
+<header class="masthead">
+  <p class="eyebrow">Geography stress test &middot; Ten opportunities held fixed &middot; Texas as the only variable</p>
+  <h1>What survives contact with Texas</h1>
+  <p class="standfirst">The original ranking was built against the United States in general. Two state-sensitive assumptions have already failed under scrutiny. This re-runs all ten against Texas law, licensing, market size, competition, pricing and buyer density &mdash; and the order changes almost completely.</p>
+  <dl class="mandate">
+    <div><dt>Method</dt><dd><b>Same ten</b>No new discovery. Only the geography changed</dd></div>
+    <div><dt>Constraints</dt><dd><b>Unchanged</b>Under $25,000, evenings and weekends</dd></div>
+    <div><dt>Biggest fall</dt><dd><b>Reserve studies</b>1st &rarr; 9th</dd></div>
+    <div><dt>Biggest rise</dt><dd><b>Ammonia PSM</b>5th &rarr; 1st</dd></div>
+  </dl>
+</header>
+
+<section class="method">
+  <h2>The headline result</h2>
+  <p class="prose">Texas is not a neutral container for these ten businesses. It is one of the most regulation-light states in the country for property and community associations, and simultaneously the single most concentrated state in the country for chemical process safety, cross-border trade, industrial rail, and secured equipment lending. Those are not small adjustments. Seven of the ten opportunities moved by two or more places, and the opportunity that ranked first nationally now ranks ninth.</p>
+  <p class="prose">The pattern underneath the reshuffle is consistent: <strong>opportunities whose demand came from state mandates lost</strong>, because Texas mandates little. <strong>Opportunities whose demand came from federal rules or physical industrial concentration won</strong>, because federal rules apply here identically and the industry is denser here than anywhere else.</p>
+  <div class="funnel">
+    <span>State-mandate demand</span><i>&rarr;</i><span class="term">collapses in Texas</span><i>&nbsp;&nbsp;|&nbsp;&nbsp;</i><span>Federal-rule demand</span><i>&rarr;</i><span class="term">unchanged, and denser</span>
+  </div>
+</section>
+
+<section id="movement">
+  <h2>Rank movement</h2>
+  <p>Scored on the same weights as the original: commercial attractiveness 30%, repeatability 20%, human fit 20%, realistic accessibility 15%, wealth-building 10%, evidence quality 5%. Only the underlying dimension scores changed, and only where Texas evidence justified it.</p>
+  <div class="tablewrap">
+    <table>
+      <caption>National ranking versus Texas ranking &mdash; all ten</caption>
+      <thead><tr>
+        <th class="num">TX</th><th>Opportunity</th><th class="num">US score</th><th class="num">TX score</th><th class="num">Move</th><th>Why it moved</th>
+      </tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td><strong>04 &mdash; Ammonia refrigeration PSM</strong></td><td class="num">7.90</td><td class="num"><strong>8.70</strong></td><td class="num"><span class="move up">▲ 4</span></td><td>Texas holds more EPA RMP facilities than any state &mdash; 1,424</td></tr>
+        <tr><td class="num">2</td><td><strong>05 &mdash; Duty drawback and customs recovery</strong></td><td class="num">8.10</td><td class="num"><strong>8.60</strong></td><td class="num"><span class="move up">▲ 1</span></td><td>Laredo is the nation's top land port; Texas ranks first for trade value</td></tr>
+        <tr><td class="num">3</td><td><strong>06 &mdash; Industrial water treatment</strong></td><td class="num">8.05</td><td class="num"><strong>8.35</strong></td><td class="num"><span class="move flat">— 0</span></td><td>Enormous cooling demand, but the compliance sales hook does not exist here</td></tr>
+        <tr><td class="num">4</td><td><strong>02 &mdash; Machinery and equipment appraisal</strong></td><td class="num">7.80</td><td class="num"><strong>8.25</strong></td><td class="num"><span class="move up">▲ 2</span></td><td>90 SBA lenders, $27.4bn volume, and valuation is the named closing bottleneck</td></tr>
+        <tr><td class="num">5</td><td><strong>07 &mdash; Rail siding inspection</strong></td><td class="num">7.10</td><td class="num"><strong>7.90</strong></td><td class="num"><span class="move up">▲ 4</span></td><td>Texas fixes this model's fatal flaw: density replaces driving</td></tr>
+        <tr><td class="num">6</td><td><strong>03 &mdash; Medical gas verification</strong></td><td class="num">7.25</td><td class="num"><strong>7.60</strong></td><td class="num"><span class="move up">▲ 2</span></td><td>608 licensed ASCs, up 42% since 2019; entry gate unchanged</td></tr>
+        <tr><td class="num">7</td><td><strong>08 &mdash; Comp premium recovery</strong></td><td class="num">7.95</td><td class="num"><strong>7.55</strong></td><td class="num"><span class="move down">▼ 3</span></td><td>Survives &mdash; NCCI does operate here &mdash; but non-subscription shrinks the market</td></tr>
+        <tr><td class="num">8</td><td><strong>09 &mdash; Vet and dental equipment service</strong></td><td class="num">7.50</td><td class="num"><strong>7.50</strong></td><td class="num"><span class="move flat">— 0</span></td><td>Unchanged economics; a new state registration requirement identified</td></tr>
+        <tr><td class="num">9</td><td><strong>01 &mdash; Reserve studies</strong></td><td class="num">8.50</td><td class="num"><strong>6.80</strong></td><td class="num"><span class="move down">▼ 8</span></td><td>No Texas mandate; GSE pressure reaches condos only; pricing 25% lower</td></tr>
+        <tr><td class="num">10</td><td><strong>10 &mdash; Legacy control obsolescence</strong></td><td class="num">6.25</td><td class="num"><strong>6.55</strong></td><td class="num"><span class="move flat">— 0</span></td><td>Bigger installed base, same weak entry position</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="opp" id="o04">
+  <div class="tx-head"><span class="verdict v-rise">▲ Rises &mdash; 5th to 1st</span><span class="pill ok">strongest Texas case</span></div>
+  <h2>04 &mdash; Ammonia refrigeration process safety management</h2>
+  <p class="dek">Texas has more federally regulated chemical process facilities than any other state, by a wide margin. The opportunity that was national-average is a home-field advantage here.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">8</div><div class="dv">10</div></div>
+    <div><div class="dl">Accessibility</div><div class="dv was">6</div><div class="dv">7</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">7.90</div><div class="dv">8.70</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <ul class="prose">
+    <li><strong>Texas is first in the nation for RMP facilities: 1,424</strong>, against Illinois at 939, California at 886 and Iowa at 874. Congressional analysis also found Texas had 34 of the 89 national facilities placing more than a million people at risk. The regulated population this business serves is concentrated here more heavily than anywhere else.</li>
+    <li><strong>Houston is the largest cold storage market in Texas and one of the top three in the country</strong>, driven by port food imports, the petrochemical base, and the I-10 / I-45 / I-69 distribution corridors. Dallas–Fort Worth carries a second cluster. Both are ammonia territory.</li>
+    <li><strong>Texas is under federal OSHA</strong>, with no state plan, so 29 CFR 1910.119 applies exactly as written &mdash; no state-specific variation to learn or navigate.</li>
+    <li><strong>The travel objection largely disappears.</strong> The original report marked this down because the sites are dispersed nationally. In Texas the Gulf Coast and DFW clusters put dozens of qualifying facilities inside a day's drive of a single base.</li>
+  </ul>
+
+  <div class="gate">
+    <h4>The entry gate is unchanged and still the binding constraint</h4>
+    <p>RETA's CARO certification still carries no minimum experience requirement, which is why this remains reachable. But the credibility ramp identified in the original report is a Texas problem too: a Houston plant manager will want a consultant who has been in an engine room. Texas density helps here as well &mdash; there are more established consultants to subcontract under while building that record.</p>
+  </div>
+
+  <h3>Revised Texas view</h3>
+  <p>This is now the highest-scoring opportunity of the ten in Texas, and the reason is purely geographic: identical federal rules, applied to the densest concentration of regulated facilities in the country, with the national version's main weakness (dispersion) neutralised. Nothing about the business model changed. The map did.</p>
+</section>
+
+<section class="opp" id="o05">
+  <div class="tx-head"><span class="verdict v-rise">▲ Rises &mdash; 2nd to 2nd, stronger</span><span class="pill ok">best state in the country</span></div>
+  <h2>05 &mdash; Duty drawback and customs duty recovery</h2>
+  <p class="dek">If you were going to choose one American state from which to run a customs recovery practice, the evidence says you would choose this one.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">9</div><div class="dv">10</div></div>
+    <div><div class="dl">Accessibility</div><div class="dv was">6</div><div class="dv">7</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">8.10</div><div class="dv">8.60</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <ul class="prose">
+    <li><strong>Port Laredo handled $353.94 billion of trade in 2025</strong>, a 4.4% increase on its own prior record, and remains the nation's leading land port. Texas ranks first among states for trade commodity value and for exports.</li>
+    <li><strong>The trade mix is exactly the drawback profile.</strong> Laredo's leading imports are auto parts, vehicles and computers; its leading exports are auto parts, fuels and batteries. Manufacturing drawback requires a company that imports components and exports finished goods &mdash; the cross-border auto and electronics supply chain running through Laredo is that pattern at industrial scale.</li>
+    <li><strong>Cross-border manufacturing structures amplify it.</strong> Laredo operates seven active Foreign Trade Zone sites, and the maquiladora / IMMEX network on the other side of the bridge is built on imported inputs and exported output.</li>
+    <li><strong>Port Houston adds a second, different pool</strong> &mdash; the nation's number one port for resin exports, handling 59% of all US resin exports in 2022. Chemicals and plastics are duty-heavy and export-heavy.</li>
+    <li><strong>A dense local broker community is an accessibility asset, not just competition.</strong> The Licensed Customs Broker examination remains the federal gate, but Laredo and Houston contain more licensed brokers per square mile than anywhere in the country &mdash; which is where partnership, mentorship and early subcontract work come from.</li>
+  </ul>
+
+  <h3>Revised Texas view</h3>
+  <p>Score rises on commercial attractiveness and slightly on accessibility. The policy risk flagged in the original report is unchanged and still real &mdash; the February 2026 IEEPA ruling permanently shrank the duty base this business feeds on &mdash; but that risk is national, and it is offset here by having the country's largest concentration of qualifying importer-exporters within driving distance.</p>
+</section>
+
+<section class="opp" id="o06">
+  <div class="tx-head"><span class="verdict v-hold">— Holds 3rd, but the pitch must change</span></div>
+  <h2>06 &mdash; Industrial water treatment service routes</h2>
+  <p class="dek">Demand density goes up sharply. The compliance argument the original report built the sale around does not exist in Texas.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">8</div><div class="dv">9</div></div>
+    <div><div class="dl">Accessibility</div><div class="dv was">5</div><div class="dv">5</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">8.05</div><div class="dv">8.35</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <ul class="prose">
+    <li><strong>The data centre buildout is enormous and current.</strong> At least 335 data centres operate in Texas with roughly 225 more planned, and at least 248 projects are in the pipeline statewide. Cooling load is the defining constraint of the sector, and it is now a live political issue over water use.</li>
+    <li><strong>Climate multiplies every cooling system's duty cycle.</strong> Texas towers run harder, longer, and at higher cycles of concentration than towers in most of the country, which increases both chemical consumption and the consequences of getting chemistry wrong.</li>
+    <li><strong>Houston's petrochemical and cold storage base</strong> adds a second dense industrial pool on top of the healthcare and data centre segments.</li>
+  </ul>
+
+  <div class="gate">
+    <h4>The regulatory hook the original report used is absent here</h4>
+    <p>The national write-up proposed selling this as an ASHRAE 188 and Legionella <em>compliance programme</em>, citing cooling tower registration and quarterly testing regimes. Those regimes are New York's, not Texas's. TCEQ regulates cooling towers for air permitting (Permit by Rule 106.371) and for water use &mdash; I found no Texas mandate for cooling tower registration or Legionella testing.</p>
+    <p>The consequence is a different sale, not a smaller one: in Texas this must be sold on equipment protection, energy efficiency and downtime, to an engineer who cares about a chiller, rather than on a compliance document to an administrator who cares about a survey. Healthcare accounts remain the exception, since CMS expectations are federal.</p>
+  </div>
+
+  <h3>Revised Texas view</h3>
+  <p>Still the best recurring-revenue structure of the ten and still the only one with a documented exit multiple. Still fails the evenings-and-weekends constraint outright. Texas raises the ceiling and leaves the entry problem exactly where it was.</p>
+</section>
+
+<section class="opp" id="o02">
+  <div class="tx-head"><span class="verdict v-rise">▲ Rises &mdash; 6th to 4th</span><span class="pill ok">startable now</span></div>
+  <h2>02 &mdash; Machinery and equipment appraisal for lenders</h2>
+  <p class="dek">Texas combines one of the largest SBA lending markets in the country with one of the largest industrial equipment bases, and no state licence stands in the way.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">8</div><div class="dv">9</div></div>
+    <div><div class="dl">Accessibility</div><div class="dv was">8</div><div class="dv">9</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">7.80</div><div class="dv">8.25</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <ul class="prose">
+    <li><strong>90 SBA-approved lenders operate in Texas, having originated $27.4 billion in SBA volume.</strong> California, Texas, Florida and New York are the largest SBA loan markets in the country.</li>
+    <li><strong>Valuation is publicly identified as the bottleneck.</strong> Practitioner guidance on Texas SBA closings states plainly that the single biggest delay risk in any Texas closing is the business valuation, that it must be performed by an independent third party from a recognised professional association, and that it typically takes three to four weeks and gates the closing schedule. A service that is the named bottleneck in a $27bn lending market is a service with pricing power.</li>
+    <li><strong>The equipment base is unusually deep and unusually specialised</strong> &mdash; oilfield services, machine shops, fabrication, construction fleets, trucking, food processing and petrochemical plant. The original report recommended specialising in one or two asset families; Texas offers several with real depth.</li>
+    <li><strong>No Texas licence exists for personal property appraisal.</strong> The state licensing board covers real property appraisers; machinery and equipment appraisal is governed by USPAP and by credentials the market rather than the state demands.</li>
+  </ul>
+
+  <h3>Revised Texas view</h3>
+  <p>This is the best combination in the state of <em>ranks highly</em> and <em>can be started this month</em>. Desktop delivery means evenings and weekends genuinely work, capital stays under $12,000, and the lender density that makes panel entry hard everywhere else is sitting in the same metro. The original report's real criticism &mdash; that it builds an income rather than a sellable asset &mdash; is unchanged by geography and still stands.</p>
+</section>
+
+<section class="opp" id="o07">
+  <div class="tx-head"><span class="verdict v-rise">▲ Rises &mdash; 9th to 5th</span><span class="pill mid">flaw partly repaired</span></div>
+  <h2>07 &mdash; FRA compliance inspection for private industrial track</h2>
+  <p class="dek">The original report ranked this ninth almost entirely because the market was thin and the driving distances brutal. In Texas that specific objection largely collapses.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">6</div><div class="dv">8</div></div>
+    <div><div class="dl">Evidence</div><div class="dv was">6</div><div class="dv">8</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">7.10</div><div class="dv">7.90</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <ul class="prose">
+    <li><strong>Houston sits at the intersection of seven railroads</strong> &mdash; BNSF, CN, CPKC, CSX, Norfolk Southern, PTRA and Union Pacific &mdash; making it one of the strongest transload markets in the country. Every one of those interchanges terminates on privately owned industrial track owned by somebody who is not a railroad.</li>
+    <li><strong>Port Houston is the number one US port for resin exports</strong>, handling 59% of all US resin exports in 2022. The plastics and chemical rail-served base along the Ship Channel is the densest concentration of private industrial sidings in America.</li>
+    <li><strong>The facilities are large and rail-dependent.</strong> New rail-served distribution builds in the Houston area run to hundreds of thousands of square feet with thousands of track feet of private rail for storing and switching cars &mdash; assets whose owners carry the 49 CFR 213 obligation whether they know it or not.</li>
+    <li><strong>Density changes the economics directly.</strong> The national model assumed long drives between sparse accounts. A Ship Channel corridor route could plausibly serve several accounts per day.</li>
+  </ul>
+
+  <h3>Revised Texas view</h3>
+  <p>Rises four places, and the evidence grade improves from C+ to roughly B because Texas-specific buyer density is now documented rather than assumed. The remaining objection is unchanged and still caps it: inspection alone tops out in the low hundreds of thousands, and the large money requires a capital step into track contracting that under $25,000 cannot fund. It also still requires weekday field access, so it is not a starting point under the current constraints.</p>
+</section>
+
+<section class="opp" id="o03">
+  <div class="tx-head"><span class="verdict v-rise">▲ Rises &mdash; 8th to 6th</span><span class="pill hard">still gated</span></div>
+  <h2>03 &mdash; Independent medical gas system verification</h2>
+  <p class="dek">Texas outpatient construction is booming, which raises demand. The two-year experience prerequisite is federal-standard and Texas does nothing to soften it.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">8</div><div class="dv">9</div></div>
+    <div><div class="dl">Accessibility</div><div class="dv was">4</div><div class="dv">4</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">7.25</div><div class="dv">7.60</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <ul class="prose">
+    <li><strong>608 ambulatory surgery centres are licensed in Texas, up from 427 in 2019 &mdash; 42% growth in six years.</strong> Texas has the second-most planned or ongoing ASC projects in the country. The original report deliberately targeted outpatient rather than hospital work; Texas is the second-best state in America for exactly that segment.</li>
+    <li><strong>The licensing question resolves favourably, with a caveat.</strong> Texas's State Board of Plumbing Examiners issues a Medical Gas Piping Installation Endorsement, but it attaches to Journeyman, Master or Plumbing Inspector licences and its scope is <em>installation</em> of medical gas piping. Verification is a separate discipline under ASSE 6030, and NFPA 99 requires the verifier be independent of the installer. On the face of the rule, verification is not the endorsement's scope.</li>
+  </ul>
+
+  <div class="unk">
+    <h4>Confirm this one in writing before relying on it</h4>
+    <p>I could not find a TSBPE statement expressly addressing whether third-party verification and testing of medical gas systems falls inside or outside the plumbing licence scope in Texas. The reading above is inference from the endorsement's stated scope, not a ruling. Given the whole opportunity depends on it, this is a written question to TSBPE, not an assumption.</p>
+  </div>
+
+  <h3>Revised Texas view</h3>
+  <p>Rises two places on demand alone. Accessibility does not move at all, because the binding constraint &mdash; two years of documented hands-on verification experience before ASSE 6030 certification &mdash; is set by the certification body, not by Texas. This remains a five-year target rather than a starting point, and Texas makes it a more attractive one to eventually arrive at.</p>
+</section>
+
+<section class="opp" id="o08">
+  <div class="tx-head"><span class="verdict v-fall">▼ Falls &mdash; 4th to 7th</span><span class="pill ok">but survives</span></div>
+  <h2>08 &mdash; Workers' compensation premium recovery</h2>
+  <p class="dek">The suspicion was right that Texas is unusual, but wrong about the mechanism that matters. The rating machinery works here. The market is simply smaller.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">8</div><div class="dv">7</div></div>
+    <div><div class="dl">Accessibility</div><div class="dv was">10</div><div class="dv">9</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">7.95</div><div class="dv">7.55</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <ul class="prose">
+    <li><strong>The core assumption holds. NCCI does operate in Texas.</strong> Texas transitioned to NCCI around 2015; NCCI assigns class codes and calculates the experience modifier here, and files experience rating items with the Texas Department of Insurance for approval. The entire analytical basis of this business &mdash; class codes and mod factors computed by a third party from data the employer never audits &mdash; is intact in Texas.</li>
+    <li><strong>And there is a Texas-specific quirk that helps.</strong> The Texas experience rating formula differs from other states: the full cost of medical-only losses is reflected in the Texas calculation. A state-specific formula variation is precisely where classification and reserve errors hide, and it is a defensible specialism a generalist competitor will not have.</li>
+    <li><strong>The real Texas problem is the denominator.</strong> Texas is the only state that lets almost all private employers decline workers' compensation entirely. TDI's biennial report put non-subscribers at roughly 22% of private year-round employers in 2016, down from 33% in 2014; other sources put it nearer a third. Somewhere between a fifth and a third of Texas employers have no policy, therefore no mod, therefore nothing to recover.</li>
+    <li><strong>Scale partly compensates.</strong> Texas construction and specialty trade employment is among the largest in the country, so 70&ndash;80% of a very large market is still a very large market.</li>
+  </ul>
+
+  <div class="unk">
+    <h4>Two checks before acting on this</h4>
+    <ul>
+      <li>Whether Texas requires an <strong>insurance consultant licence</strong> from TDI to advise on insurance matters for a fee. Several states do. I did not resolve this, and it is a licensing question that gates the whole model.</li>
+      <li>Current non-subscription rate. My figures are 2014&ndash;2016 vintage from a biennial report and the trend was downward; a current number would sharpen the market sizing considerably.</li>
+    </ul>
+  </div>
+
+  <h3>Revised Texas view</h3>
+  <p>Falls three places, from fourth to seventh &mdash; a real downgrade but not a disqualification. It remains the cheapest and fastest thing on the list to test, and the Texas formula quirk arguably makes it a <em>better</em> specialism here than in a generic NCCI state. The correct adjustment is to the market size, not to the thesis.</p>
+</section>
+
+<section class="opp" id="o09">
+  <div class="tx-head"><span class="verdict v-hold">— Holds 8th</span><span class="pill mid">new state gate found</span></div>
+  <h2>09 &mdash; Veterinary and dental equipment service</h2>
+  <p class="dek">Economics unchanged. Texas metro density is favourable. A state registration requirement surfaced that the national report did not anticipate.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">7</div><div class="dv">7</div></div>
+    <div><div class="dl">Accessibility</div><div class="dv was">7</div><div class="dv">7</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">7.50</div><div class="dv">7.50</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <ul class="prose">
+    <li><strong>Texas requires registration to service radiation machines.</strong> The DSHS Radiation Control Program issues certificates of registration to X-ray service companies, and explicitly defines radiation machine services to include assembly, installation, repair, demonstrations and sales, equipment provision and consulting. New registration costs $290 plus Radiation Safety Officer qualifications.</li>
+    <li><strong>That is a low gate, but it is a real one and it has a prerequisite.</strong> $290 is trivial; the Radiation Safety Officer qualification is not automatic and must be satisfied before registration. The national report anticipated "some states require registration" &mdash; Texas is one, and the RSO requirement is the part that needs planning.</li>
+    <li><strong>The same registry is the prospect list.</strong> Every business operating a radiation machine in Texas must register with DSHS within 30 days of first use, across medical, academic, dental, veterinary and industrial categories. That is an address-level list of exactly which Texas clinics hold exactly the equipment being serviced.</li>
+    <li><strong>Metro density is strong.</strong> Dallas–Fort Worth, Houston, Austin and San Antonio give four dense metros for route economics.</li>
+  </ul>
+
+  <div class="unk">
+    <h4>Evidence gap</h4>
+    <p>I could not obtain Texas-specific counts of licensed veterinary practices or dental practices. The state boards hold this data. Since this business is built on account count rather than account size, that number is the single most important input to any Texas revenue model here, and it is currently missing.</p>
+  </div>
+
+  <h3>Revised Texas view</h3>
+  <p>Holds position. Texas neither helps nor hurts materially: favourable metro density, a modest new registration gate, and the same weekday-access problem that kept it off the startable list nationally.</p>
+</section>
+
+<section class="opp" id="o01">
+  <div class="tx-head"><span class="verdict v-fall">▼ Falls &mdash; 1st to 9th</span><span class="pill hard">largest movement of the ten</span></div>
+  <h2>01 &mdash; Reserve studies for community associations</h2>
+  <p class="dek">The national number one. In Texas, the statutory demand that carried the ranking simply does not exist, and the federal pressure that replaces it reaches a much smaller slice of the market.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">8</div><div class="dv">5</div></div>
+    <div><div class="dl">Repeatability</div><div class="dv was">9</div><div class="dv">7</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">8.50</div><div class="dv">6.80</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <ul class="prose">
+    <li><strong>Texas has no reserve study mandate at all.</strong> No statute requires a Texas HOA or condominium association to commission a reserve study or to maintain reserves at any level. Property Code Chapter 82 authorises condominium reserves and requires resale certificates to disclose the balance; Chapter 209 governs HOAs and mandates neither. The original report scoped this opportunity explicitly to "states carrying a study mandate" &mdash; Texas is not one.</li>
+    <li><strong>The GSE pressure is real, dated, and narrower than described.</strong> Fannie Mae Lender Letter LL-2026-03, issued 18 March 2026 with Freddie Mac, eliminated Limited Review for established condo projects for applications dated on or after 3 August 2026, and raises the minimum reserve allocation from 10% to 15% of annual budgeted assessment income for applications dated on or after 4 January 2027. A reserve study by an independent third party, completed within three years, remains an accepted substitute for the percentage test.</li>
+    <li><strong>But it applies to condominium projects, not single-family HOAs or PUDs</strong>, which are not subject to Full Review. The original report said "community associations" throughout and never drew that line. In Texas &mdash; a heavily single-family state with roughly 22,300 associations and 2.1 million HOA homes &mdash; the condo subset is a minority of an already-capped market.</li>
+    <li><strong>Texas pricing is below the national model.</strong> Texas proposals commonly run $3,000&ndash;$9,000, with small associations at $1,500&ndash;$4,000 and mid-sized at $2,000&ndash;$7,500, against a trade rule of thumb of roughly 1% of annual budget. The national model used $4,500 blended with a $3,000 floor; a realistic Texas blend is nearer $3,000&ndash;$3,500, roughly a 25% haircut on every revenue figure.</li>
+    <li><strong>The nationals are already staffed here.</strong> Association Reserves runs an Austin-based team; Reserve Advisors, Global Solution Partners, Reserve Data Analysis in Dallas and Lone Star Reserve Studies all serve Texas metros, alongside marketplace platforms covering DFW, Houston and Austin.</li>
+  </ul>
+
+  <div class="gate">
+    <h4>Correcting the original report: there is no day-one credential</h4>
+    <p>The national write-up offered APRA's Professional Reserve Analyst designation as a faster alternative to CAI's Reserve Specialist (36 months plus 30 completed studies plus a qualifying degree). That was wrong. The PRA also requires demonstrated experience preparing reserve studies plus peer review of completed work. <strong>Both recognised credentials require studies you have not done yet.</strong></p>
+    <p>You can still legally perform and sell reserve studies in Texas with no licence &mdash; no state licenses this anywhere, and Fannie's own language accepts professionals with "demonstrated knowledge of and experience in completing reserve studies" rather than a specific credential. But you would be bidding uncredentialed, in a state with no mandate, against credentialed national firms with local teams.</p>
+  </div>
+
+  <div class="unk">
+    <h4>One unresolved legal question</h4>
+    <p>The Texas Engineering Practice Act defines the practice of engineering unusually broadly, including consultation, investigation, evaluation, analysis and providing expert engineering opinion. TBPELS publishes no reserve-study carve-out and directs enquiries to case-by-case evaluation. Non-engineers perform this work in Texas routinely, but I found no express exemption. Worth a written enquiry to TBPELS before trading, not an assumption.</p>
+  </div>
+
+  <h3>Revised Texas view</h3>
+  <p>Falls eight places, the largest movement in the stress test. It is not dead in Texas &mdash; the January 2027 reserve increase is a genuine, dated event affecting Texas condominiums, and a practice targeting that subset could work. But the case that put it first nationally was statutory demand across thirty-plus states, and that case does not transfer.</p>
+</section>
+
+<section class="opp" id="o10">
+  <div class="tx-head"><span class="verdict v-hold">— Holds 10th</span></div>
+  <h2>10 &mdash; Legacy control system obsolescence</h2>
+  <p class="dek">Texas has one of the largest legacy industrial control installed bases in the country. It does not change the fact that the entry position available with this capital is weak.</p>
+
+  <div class="delta">
+    <div><div class="dl">Commercial</div><div class="dv was">6</div><div class="dv">7</div></div>
+    <div><div class="dl">Accessibility</div><div class="dv was">7</div><div class="dv">7</div></div>
+    <div><div class="dl">Weighted score</div><div class="dv was">6.25</div><div class="dv">6.55</div></div>
+  </div>
+
+  <h3>What Texas evidence shows</h3>
+  <p>The Gulf Coast refining and petrochemical complex, the food processing base, and Texas manufacturing generally run an enormous population of control systems installed decades ago &mdash; a larger addressable installed base than the national average implies. Commercial attractiveness rises a point on that basis.</p>
+  <p>Nothing else moves. The structural objection from the original report is geography-independent: the incumbents' moat is inventory and search visibility, under $25,000 buys neither, and brokerage margin evaporates once the customer identifies your source. A bigger market you cannot compete in is still a market you cannot compete in.</p>
+
+  <h3>Revised Texas view</h3>
+  <p>Remains last. Texas improves the demand side of an opportunity whose problem was never the demand side.</p>
+</section>
+
+<section class="rank-section" id="startable">
+  <h2>What is actually startable in Texas</h2>
+  <p>The ranking above uses the mandated weights, where accessibility is only 15%. The constraints have not changed &mdash; under $25,000, evenings and weekends &mdash; so the same second filter applies, now with Texas licensing folded in.</p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Texas ranking filtered by the actual constraints</caption>
+      <thead><tr><th class="num">TX rank</th><th>Opportunity</th><th class="num">Capital</th><th>Texas gate</th><th>Weekday access needed</th><th class="num">Start now?</th></tr></thead>
+      <tbody>
+        <tr><td class="num">4</td><td><strong>02 Equipment appraisal</strong></td><td class="num">&lt;$12k</td><td>None &mdash; no state licence exists</td><td>No, desktop delivery</td><td class="num"><strong>Yes</strong></td></tr>
+        <tr><td class="num">7</td><td><strong>08 Comp premium recovery</strong></td><td class="num">&lt;$5k</td><td>TDI insurance consultant licence — unverified</td><td>No</td><td class="num"><strong>Yes, pending check</strong></td></tr>
+        <tr><td class="num">9</td><td><strong>01 Reserve studies</strong></td><td class="num">&lt;$6k</td><td>No licence; TBPELS question open</td><td>No, weekends work</td><td class="num">Yes, but ranks 9th</td></tr>
+        <tr><td class="num">2</td><td><strong>05 Duty recovery</strong></td><td class="num">&lt;$12k</td><td>Customs Broker Licence, federal</td><td>Partly</td><td class="num">6&ndash;12 month delay</td></tr>
+        <tr><td class="num">1</td><td><strong>04 Ammonia PSM</strong></td><td class="num">&lt;$10k</td><td>None; CARO has no experience bar</td><td>Yes, for site work</td><td class="num">Credibility ramp first</td></tr>
+        <tr><td class="num">10</td><td><strong>10 Legacy controls</strong></td><td class="num">&lt;$10k</td><td>None</td><td>Partly</td><td class="num">No competitive position</td></tr>
+        <tr><td class="num">5</td><td><strong>07 Rail sidings</strong></td><td class="num">&lt;$15k</td><td>FRA 213.7 qualification</td><td>Yes</td><td class="num">No</td></tr>
+        <tr><td class="num">8</td><td><strong>09 Clinic equipment</strong></td><td class="num">$12&ndash;25k</td><td>DSHS service registration, $290 + RSO</td><td>Yes, from day one</td><td class="num">No</td></tr>
+        <tr><td class="num">3</td><td><strong>06 Water treatment</strong></td><td class="num">$15&ndash;25k</td><td>None specific to Texas</td><td>Yes, from day one</td><td class="num">No</td></tr>
+        <tr><td class="num">6</td><td><strong>03 Medical gas</strong></td><td class="num">$18&ndash;32k</td><td>ASSE 6030 two-year experience bar</td><td>Yes</td><td class="num">No</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="awards">
+    <div class="award">
+      <div class="t">Best Texas opportunity overall</div>
+      <div class="n">04 &mdash; Ammonia refrigeration PSM</div>
+      <p>Highest weighted score in the state by a clear margin, on the strongest evidence in the report: 1,424 RMP facilities, more than any state, concentrated in two metro clusters that neutralise the travel problem which held it back nationally. Federal rules, so nothing about Texas erodes the demand. The cost of entry is a credibility ramp measured in months, not a licence.</p>
+    </div>
+    <div class="award">
+      <div class="t">Best combination of strong and startable</div>
+      <div class="n">02 &mdash; Machinery and equipment appraisal</div>
+      <p>Fourth on score, first among opportunities you could begin this month. No Texas licence, under $12,000, delivered from a desk on evenings and weekends, into a $27.4bn SBA market where practitioners openly describe valuation as the gating item on closings. The trade-off is unchanged by geography: it builds an excellent income and a weak asset.</p>
+    </div>
+    <div class="award">
+      <div class="t">Largest correction to the original report</div>
+      <div class="n">01 &mdash; Reserve studies, 1st to 9th</div>
+      <p>The national ranking rested on statutory mandates in thirty-plus states plus a GSE rule I described too loosely. Texas has no mandate, the GSE rule reaches condominiums only, local pricing is roughly 25% lower, the national firms are already staffed here, and neither recognised credential is available on day one. Every one of those five findings cuts the same direction.</p>
+    </div>
+    <div class="award">
+      <div class="t">Most improved by the move</div>
+      <div class="n">07 &mdash; Rail siding inspection, 9th to 5th</div>
+      <p>Ranked ninth nationally because the market was sparse and the driving punishing. Houston is a seven-railroad interchange and the number one US resin export port, which makes the Ship Channel corridor the densest private-siding territory in the country. The ceiling objection survives; the dispersion objection does not.</p>
+    </div>
+  </div>
+
+  <h3>The practical reading</h3>
+  <p>Texas splits the ten into two clean groups. The <strong>federal-rule and industrial-density opportunities</strong> &mdash; ammonia PSM, duty recovery, equipment appraisal, rail sidings &mdash; all rose, because Texas concentrates the buyers without changing the rules. The <strong>state-mandate opportunities</strong> &mdash; reserve studies above all &mdash; fell, because Texas legislates lightly in exactly the areas that created the demand.</p>
+  <p>If a single decision has to come out of this: <strong>02 (equipment appraisal) is the one to start, and 04 (ammonia PSM) is the one to build toward.</strong> They are complementary rather than competing &mdash; both sell to industrial operators, both reward the same technical literacy, and appraisal generates cash and plant relationships on evenings and weekends while the PSM credibility record is being accumulated. That sequencing was not visible in the national report, because in the national report neither opportunity ranked near the top.</p>
+</section>
+
+<section class="rank-section" id="unresolved">
+  <h2>What this stress test did not resolve</h2>
+  <p>Three findings in this document are inferences rather than confirmations, and all three gate real decisions. They are cheap to close and should be closed before money moves.</p>
+  <div class="tablewrap">
+    <table>
+      <caption>Open questions, in order of what they block</caption>
+      <thead><tr><th>Question</th><th>Blocks</th><th>How to close it</th></tr></thead>
+      <tbody>
+        <tr><td>Does TDI require an insurance consultant licence to advise on workers' comp for a fee?</td><td>08 &mdash; the fastest-to-test opportunity</td><td>Written enquiry to Texas Department of Insurance</td></tr>
+        <tr><td>Does third-party medical gas verification fall inside Texas plumbing licence scope?</td><td>03 &mdash; entirely</td><td>Written enquiry to TSBPE</td></tr>
+        <tr><td>Does a reserve study constitute practice of engineering under the Texas Engineering Practice Act?</td><td>01 &mdash; entirely</td><td>Written enquiry to TBPELS</td></tr>
+        <tr><td>Current Texas non-subscription rate</td><td>08 market sizing</td><td>Latest TDI Division of Workers' Compensation biennial report</td></tr>
+        <tr><td>Texas counts of licensed veterinary and dental practices</td><td>09 revenue model</td><td>State veterinary and dental board licensee data</td></tr>
+        <tr><td>Texas condominium versus single-family association split</td><td>01 market sizing</td><td>CAI Foundation state data; county condominium regime filings</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <h4>A note on what this exercise proved about the method</h4>
+    <p>Two state-sensitive assumptions were suspected. The stress test found that one was worse than suspected (reserve studies, which lost eight places) and one was better (workers' comp, where the rating machinery turned out to be intact and only the market size shrank). It also found four movements nobody had flagged in advance &mdash; ammonia PSM and rail sidings rising four places each, equipment appraisal rising two, water treatment needing an entirely different sales argument. The lesson is not that the national report was careless; it is that <strong>geography was doing more work than any single-state assumption would have caught</strong>, and the only way to find that was to hold the ten fixed and change one variable.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Texas-specific sources consulted for this stress test</p>
+  <ul>
+    <li><a href="https://www.propfusion.com/law-guide/texas-reserve-study-requirements">Texas reserve study requirements &mdash; Property Code Ch. 82 and 209</a></li>
+    <li><a href="https://selling-guide.fanniemae.com/sel/b4-2.2-02/full-review-process">Fannie Mae Selling Guide B4-2.2-02 &mdash; Full Review and reserve study substitution</a></li>
+    <li><a href="https://www.pkfod.com/insights/fannie-maes-2026-condo-lending-changes-simpler-processes-higher-standards/">Fannie Mae 2026 condo lending changes &mdash; LL-2026-03</a></li>
+    <li><a href="https://selling-guide.fanniemae.com/sel/b4-2.3-01/eligibility-requirements-units-pud-projects">Fannie Mae &mdash; PUD eligibility, distinct from condo project review</a></li>
+    <li><a href="https://www.apra-usa.com/Apply-for-PRA-status">APRA &mdash; Professional Reserve Analyst requirements</a></li>
+    <li><a href="https://pels.texas.gov/eng_req.htm">TBPELS &mdash; when a Texas licensed engineer is required</a></li>
+    <li><a href="https://www.reservestudy.com/location-individual/serving-the-state-of-texas/">Association Reserves &mdash; Texas operations</a></li>
+    <li><a href="https://www.cbsnews.com/texas/news/report-texas-has-most-hazardous-chemical-plants-in-country">Texas leads nation in RMP facilities &mdash; 1,424</a></li>
+    <li><a href="https://terrapincg.com/news/cold-storage-construction-houston-tx">Houston cold storage market scale</a></li>
+    <li><a href="https://reta.com/page/caro">RETA CARO &mdash; no minimum experience requirement</a></li>
+    <li><a href="https://riosouthtexasregion.com/port-laredo-record-trade-growth-2025/">Port Laredo &mdash; $353.94bn trade, 2025</a></li>
+    <li><a href="https://www.thecentersquare.com/texas/article_6a68b42c-a847-4da5-96e1-3e0439675fbe.html">Texas ranks first for trade commodity value and exports</a></li>
+    <li><a href="https://www.laredoedc.org/site-selection/international-trade/">Laredo Foreign Trade Zone and cross-border manufacturing</a></li>
+    <li><a href="https://peersense.com/sba-lenders/state/texas">Texas SBA lenders &mdash; 90 lenders, $27.4bn volume</a></li>
+    <li><a href="https://ctacquisitions.com/sba-7a-loan-to-buy-a-business/texas/">Texas SBA closings &mdash; valuation as the gating item</a></li>
+    <li><a href="https://www.commtrex.com/transloading/tx/houston">Houston rail interchange and transload market</a></li>
+    <li><a href="https://www.trammellcrow.com/projects/plastic-bagging-and-packaging-inc">Rail-served industrial development, Houston area</a></li>
+    <li><a href="https://www.buildcentral.com/planned-ambulatory-surgery-center-construction-in-texas/">Texas ASC licensure counts and project pipeline</a></li>
+    <li><a href="https://tsbpe.texas.gov/license-types/endorsements/">TSBPE &mdash; Medical Gas Piping Installation Endorsement scope</a></li>
+    <li><a href="https://www.icwgroup.com/workers-compensation/library/icw-group-work-comp-tx-ncci-transition.pdf">Texas NCCI transition &mdash; class codes and experience rating</a></li>
+    <li><a href="https://compnow.texasmutual.com/oeduc/Experience%20Rating%20website%20info%20Final.pdf">Texas experience rating formula &mdash; medical-only loss treatment</a></li>
+    <li><a href="https://nonsubscriberalliance.org/nonsubscription-in-texas/">Texas non-subscription rates and TDI biennial reporting</a></li>
+    <li><a href="https://www.dshs.texas.gov/texas-radiation-control/x-ray-machines-x-ray-services">Texas DSHS &mdash; X-ray machine and service company registration</a></li>
+    <li><a href="https://www.texastribune.org/2026/06/26/texas-data-center-guide-what-you-need-to-know/">Texas data centre buildout &mdash; operating and planned counts</a></li>
+    <li><a href="https://www.tceq.texas.gov/permitting/air/permitbyrule/subchapter-p/cooling_towers.html">TCEQ &mdash; cooling tower permitting, Permit by Rule 106.371</a></li>
+  </ul>
+  <p style="margin-top:18px">Compiled August 2026 as a companion to the ten-investigation discovery report. The ten opportunities are unchanged; only the geography was varied. Nothing here is legal, financial or investment advice &mdash; the three open licensing questions above must be confirmed with the relevant Texas agency before trading.</p>
+</footer>
+
+</main>
+</div>
