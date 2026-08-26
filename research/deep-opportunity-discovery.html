@@ -1,0 +1,1807 @@
+<title>Ten Discovery Runs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+
+<style>
+:root{
+  --ground:#F1F2F0;
+  --surface:#FBFBF9;
+  --surface-2:#E9EBE7;
+  --ink:#16191A;
+  --ink-2:#3D4441;
+  --muted:#616965;
+  --rule:#D5D8D2;
+  --rule-strong:#B6BCB5;
+  --accent:#0D5257;
+  --accent-soft:#DCE8E7;
+  --brass:#8A5D12;
+  --brass-soft:#EDE3CE;
+  --good:#2F6B3C;
+  --warn:#8A5D12;
+  --bad:#8C3A2E;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0F1413;
+    --surface:#161B1A;
+    --surface-2:#1E2523;
+    --ink:#E7E9E5;
+    --ink-2:#C2C8C4;
+    --muted:#949C98;
+    --rule:#28302E;
+    --rule-strong:#3A4442;
+    --accent:#5FBCB6;
+    --accent-soft:#16302F;
+    --brass:#D5A244;
+    --brass-soft:#2C2415;
+    --good:#6FB37C;
+    --warn:#D5A244;
+    --bad:#D2796A;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0F1413;
+  --surface:#161B1A;
+  --surface-2:#1E2523;
+  --ink:#E7E9E5;
+  --ink-2:#C2C8C4;
+  --muted:#949C98;
+  --rule:#28302E;
+  --rule-strong:#3A4442;
+  --accent:#5FBCB6;
+  --accent-soft:#16302F;
+  --brass:#D5A244;
+  --brass-soft:#2C2415;
+  --good:#6FB37C;
+  --warn:#D5A244;
+  --bad:#D2796A;
+}
+
+*{box-sizing:border-box;}
+body{
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.62;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent);text-underline-offset:2px;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+.shell{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+  max-width:1420px;
+  margin:0 auto;
+  padding:0 20px 120px;
+}
+@media (min-width:1120px){
+  .shell{grid-template-columns:210px minmax(0,1fr);gap:56px;padding:0 40px 140px;}
+}
+
+/* ---------- index rail ---------- */
+.rail{display:none;}
+@media (min-width:1120px){
+  .rail{
+    display:block;
+    position:sticky;
+    top:0;
+    align-self:start;
+    max-height:100vh;
+    overflow-y:auto;
+    padding:48px 0 40px;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;
+    font-size:11.5px;
+    line-height:1.45;
+  }
+}
+.rail-head{
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--muted);
+  padding-bottom:10px;
+  border-bottom:1px solid var(--rule);
+  margin-bottom:14px;
+}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
+.rail a{text-decoration:none;color:var(--ink-2);display:flex;gap:9px;align-items:baseline;}
+.rail a:hover{color:var(--accent);}
+.rail .rk{color:var(--brass);font-weight:600;flex:none;width:20px;}
+.rail-sec{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-direction:column;gap:9px;}
+.rail-sec a{color:var(--muted);}
+
+/* ---------- masthead ---------- */
+.masthead{padding:64px 0 0;}
+.eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--brass);
+  margin:0 0 22px;
+}
+h1{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(2.6rem,6.2vw,4.6rem);
+  line-height:.98;
+  letter-spacing:-.032em;
+  margin:0 0 26px;
+  text-wrap:balance;
+  max-width:16ch;
+}
+.standfirst{
+  font-size:1.24rem;
+  line-height:1.55;
+  color:var(--ink-2);
+  max-width:62ch;
+  margin:0 0 40px;
+}
+.mandate{
+  border-top:2px solid var(--ink);
+  border-bottom:1px solid var(--rule);
+  padding:22px 0 26px;
+  display:grid;
+  gap:22px;
+  margin-bottom:60px;
+}
+@media (min-width:760px){.mandate{grid-template-columns:repeat(4,1fr);gap:28px;}}
+.mandate dt{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+.mandate dd{margin:0;font-size:.96rem;line-height:1.45;color:var(--ink);}
+.mandate dd b{font-family:"Archivo",sans-serif;font-weight:600;font-size:1.06rem;display:block;letter-spacing:-.01em;}
+
+/* ---------- generic sections ---------- */
+main{min-width:0;}
+section{scroll-margin-top:24px;}
+h2{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:700;
+  font-size:clamp(1.5rem,3vw,2.1rem);
+  letter-spacing:-.022em;
+  line-height:1.1;
+  margin:0 0 18px;
+  text-wrap:balance;
+}
+h3{
+  font-family:"Archivo",system-ui,sans-serif;
+  font-weight:600;
+  font-size:1.06rem;
+  letter-spacing:-.008em;
+  margin:34px 0 10px;
+}
+h4{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-weight:600;
+  font-size:11px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:26px 0 8px;
+}
+p{margin:0 0 15px;max-width:68ch;}
+.prose li{max-width:66ch;}
+ul,ol{padding-left:20px;margin:0 0 15px;}
+li{margin-bottom:7px;}
+strong{font-weight:600;}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.86em;}
+
+.divider{border:0;border-top:1px solid var(--rule);margin:0;}
+
+/* ---------- method block ---------- */
+.method{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  padding:30px 28px;
+  margin:0 0 64px;
+}
+.method h2{font-size:1.35rem;margin-bottom:14px;}
+.funnel{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;
+  line-height:2.1;
+  color:var(--ink-2);
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 0;
+  align-items:center;
+  margin:18px 0 4px;
+}
+.funnel span{
+  background:var(--surface-2);
+  border:1px solid var(--rule);
+  padding:3px 9px;
+  white-space:nowrap;
+}
+.funnel i{color:var(--brass);font-style:normal;padding:0 7px;}
+.funnel span.term{background:var(--accent);border-color:var(--accent);color:var(--surface);}
+:root[data-theme="dark"] .funnel span.term,
+html:not([data-theme="light"]) .funnel span.term{color:var(--ground);}
+
+/* ---------- investigation ---------- */
+.inv{padding:56px 0 8px;border-top:1px solid var(--rule);}
+.inv:first-of-type{border-top:2px solid var(--ink);}
+.inv-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:8px;}
+.inv-num{
+  font-family:"Archivo",sans-serif;
+  font-weight:700;
+  font-size:clamp(2.4rem,5vw,3.4rem);
+  line-height:.85;
+  letter-spacing:-.04em;
+  color:var(--rule-strong);
+  flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.inv-title{flex:1;min-width:0;}
+.territory{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--brass);
+  margin:0 0 8px;
+}
+.inv h2{margin-bottom:12px;}
+.dek{color:var(--muted);font-size:1.02rem;max-width:64ch;margin:0 0 22px;}
+
+.trajectory{
+  border-left:2px solid var(--accent);
+  padding:14px 0 14px 16px;
+  margin:0 0 30px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11.5px;
+  line-height:1.85;
+  color:var(--ink-2);
+  max-width:74ch;
+}
+.trajectory b{color:var(--muted);font-weight:500;display:block;letter-spacing:.14em;text-transform:uppercase;font-size:10px;margin-bottom:6px;}
+.trajectory em{font-style:normal;color:var(--brass);padding:0 5px;}
+
+/* ---------- answer grid ---------- */
+.answer{
+  display:grid;
+  gap:0;
+  border-top:1px solid var(--rule);
+  margin:30px 0 0;
+}
+.answer > div{
+  border-bottom:1px solid var(--rule);
+  padding:18px 0;
+  display:grid;
+  gap:4px 26px;
+}
+@media (min-width:820px){
+  .answer > div{grid-template-columns:150px minmax(0,1fr);}
+}
+.answer dt,.answer .k{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding-top:5px;
+}
+.answer .v{margin:0;}
+.answer .v p{margin-bottom:10px;}
+.answer .v p:last-child{margin-bottom:0;}
+.answer .v ul{margin-bottom:0;}
+
+/* ---------- data tables ---------- */
+.tablewrap{overflow-x:auto;margin:18px 0 8px;border:1px solid var(--rule);background:var(--surface);}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem;}
+caption{
+  text-align:left;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:14px 16px 8px;
+}
+th,td{text-align:left;padding:9px 16px;border-bottom:1px solid var(--rule);vertical-align:top;}
+thead th{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:500;
+  border-bottom:1px solid var(--rule-strong);
+}
+tbody tr:last-child td{border-bottom:0;}
+td.num,th.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:.84rem;white-space:nowrap;}
+td.k2{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;}
+
+/* ---------- scores ---------- */
+.scores{display:grid;gap:9px;margin:16px 0 6px;max-width:560px;}
+.score{display:grid;grid-template-columns:132px 1fr 30px;gap:12px;align-items:center;}
+.score .lbl{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);}
+.bar{height:6px;background:var(--surface-2);position:relative;overflow:hidden;}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);display:block;}
+.score .n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink-2);}
+.overall{
+  display:inline-flex;align-items:baseline;gap:10px;
+  margin-top:16px;padding:10px 16px;
+  background:var(--accent-soft);
+  border-left:3px solid var(--accent);
+}
+.overall .lbl{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.overall .val{font-family:"Archivo",sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;}
+
+.repeat-badge{
+  display:inline-flex;align-items:baseline;gap:9px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--rule-strong);padding:6px 12px;margin-top:12px;color:var(--muted);
+}
+.repeat-badge b{font-family:"Archivo",sans-serif;font-size:1.05rem;letter-spacing:-.01em;color:var(--ink);text-transform:none;}
+
+/* ---------- callouts ---------- */
+.kill{
+  border-left:3px solid var(--bad);
+  background:var(--surface);
+  padding:16px 20px;
+  margin:20px 0;
+}
+.kill h4{margin-top:0;color:var(--bad);}
+.kill p:last-child,.kill ul:last-child{margin-bottom:0;}
+.note{
+  border-left:3px solid var(--brass);
+  background:var(--brass-soft);
+  padding:16px 20px;
+  margin:20px 0;
+}
+.note h4{margin-top:0;color:var(--brass);}
+.note p:last-child{margin-bottom:0;}
+
+.pill{
+  display:inline-block;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+  padding:2px 8px;border:1px solid var(--rule-strong);color:var(--muted);
+  vertical-align:middle;
+}
+.pill.hard{border-color:var(--bad);color:var(--bad);}
+.pill.ok{border-color:var(--good);color:var(--good);}
+.pill.mid{border-color:var(--brass);color:var(--brass);}
+
+/* ---------- ranking ---------- */
+.rank-section{padding-top:70px;border-top:2px solid var(--ink);margin-top:60px;}
+.awards{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:28px 0 0;}
+@media (min-width:820px){.awards{grid-template-columns:1fr 1fr;}}
+.award{background:var(--surface);padding:22px 24px;}
+.award .t{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--brass);margin-bottom:9px;
+}
+.award .n{font-family:"Archivo",sans-serif;font-weight:600;font-size:1.12rem;letter-spacing:-.012em;margin-bottom:8px;line-height:1.25;}
+.award p{font-size:.94rem;color:var(--ink-2);margin:0;}
+
+footer{
+  margin-top:70px;padding-top:26px;border-top:1px solid var(--rule);
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;line-height:1.75;color:var(--muted);
+}
+footer a{color:var(--muted);}
+footer ul{columns:2;column-gap:36px;padding-left:16px;}
+@media (max-width:700px){footer ul{columns:1;}}
+</style>
+
+<div class="shell">
+<nav class="rail" aria-label="Contents">
+  <div class="rail-head">Investigations</div>
+  <ol>
+    <li><a href="#inv1"><span class="rk">01</span><span>Reserve studies</span></a></li>
+    <li><a href="#inv2"><span class="rk">02</span><span>Equipment appraisal</span></a></li>
+    <li><a href="#inv3"><span class="rk">03</span><span>Medical gas</span></a></li>
+    <li><a href="#inv4"><span class="rk">04</span><span>Ammonia PSM</span></a></li>
+    <li><a href="#inv5"><span class="rk">05</span><span>Duty recovery</span></a></li>
+    <li><a href="#inv6"><span class="rk">06</span><span>Water treatment</span></a></li>
+    <li><a href="#inv7"><span class="rk">07</span><span>Rail sidings</span></a></li>
+    <li><a href="#inv8"><span class="rk">08</span><span>Comp premium</span></a></li>
+    <li><a href="#inv9"><span class="rk">09</span><span>Clinic equipment</span></a></li>
+    <li><a href="#inv10"><span class="rk">10</span><span>Legacy controls</span></a></li>
+  </ol>
+  <div class="rail-sec">
+    <a href="#antibias">Anti-bias audit</a>
+    <a href="#ranking">Final ranking</a>
+    <a href="#constraint">Constraint re-sort</a>
+    <a href="#evidence">Evidence quality</a>
+  </div>
+</nav>
+
+<main>
+<header class="masthead">
+  <p class="eyebrow">Zero-base opportunity discovery &middot; Ten independent runs</p>
+  <h1>Ten separate searches through the American economy</h1>
+  <p class="standfirst">Each run below started at macroeconomic activity, not at a business idea. Each narrowed independently through thirteen stages until it hit one buyer, one offer, one price. Personal fit was applied at stage twelve — never at stage one.</p>
+  <dl class="mandate">
+    <div><dt>Economy</dt><dd><b>United States</b>Federal and state mandates, USD pricing</dd></div>
+    <div><dt>Capital</dt><dd><b>Under $25,000</b>First twelve months</dd></div>
+    <div><dt>Time</dt><dd><b>Evenings &amp; weekends</b>Transitioning to full-time</dd></div>
+    <div><dt>Search rule</dt><dd><b>No prior history</b>Nothing previously explored was used, favoured, or excluded</dd></div>
+  </dl>
+</header>
+
+<section class="method">
+  <h2>How each run was conducted</h2>
+  <p class="prose">Every investigation began at the same place — where money moves in volume — and was pushed downward until it terminated in a specific transaction. Commercial attractiveness was established <em>before</em> the subject was considered at all. Nine of the ten runs terminated in a market the subject has, as far as this research is concerned, no history with.</p>
+  <div class="funnel">
+    <span>Economic activity</span><i>&rarr;</i><span>Where money moves</span><i>&rarr;</i><span>Where it moves inefficiently</span><i>&rarr;</i><span>Friction that causes spending</span><i>&rarr;</i><span>Identifiable buyer</span><i>&rarr;</i><span>New-entrant access</span><i>&rarr;</i><span>Attractive economics</span><i>&rarr;</i><span class="term">One offer, one price</span>
+  </div>
+  <h4>What counted as evidence</h4>
+  <p class="prose">Priority went to mandates with statutory citations, published registries that constitute literal prospect lists, enforcement actions with dollar penalties, transacted pricing published by practitioners, and acquisition multiples paid for these businesses. Trend articles about "fast-growing industries" were given no weight. Where a number is an estimate rather than a sourced figure, it is marked as such — the <a href="#evidence">evidence audit</a> at the end grades each run honestly.</p>
+</section>
+
+<section class="inv" id="inv1">
+  <div class="inv-head">
+    <div class="inv-num">01</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; Property &amp; regulatory</p>
+      <h2>Reserve studies and capital funding plans for community associations</h2>
+    </div>
+  </div>
+  <p class="dek">A mortgage-eligibility rule quietly converted a discretionary accounting exercise into a condition of a building's property values. Roughly 375,000 corporations now need a technical report they cannot produce themselves, on a statutory clock.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    US housing stock <em>&rarr;</em> one third of it sits inside community associations <em>&rarr;</em> associations are corporations with mandatory capital obligations <em>&rarr;</em> Surfside triggered a state-by-state legislative cascade <em>&rarr;</em> 2026 Fannie/Freddie standards tie loan eligibility to reserve adequacy <em>&rarr;</em> underfunded association = unsellable units <em>&rarr;</em> board must commission an outside study <em>&rarr;</em> who supplies it?
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <p>Three independent forces are pushing on the same door at once, and the third one is the reason this run terminates where it does.</p>
+  <ul class="prose">
+    <li><strong>Scale is fixed and countable.</strong> The Foundation for Community Association Research puts the national total at roughly 373,000 associations at the end of 2025, growing toward 377,000 in 2026, with 3,000&ndash;4,000 new communities added annually. Associations hold about a third of US housing stock and house nearly 80 million people.</li>
+    <li><strong>The mandate is statutory, not advisory.</strong> More than 30 states now address reserve studies or reserve funding in statute. New Jersey (S2760) requires a capital reserve study, kept current, with funding thresholds. Maryland requires updates at least every five years for both condominiums and HOAs. Washington ties RCW 64.34.380 into RCW 64.90.545 with a recurring update schedule. Colorado requires developers to commission an independent 30-year study before turnover.</li>
+    <li><strong>The forcing function is financial, not legal.</strong> New Fannie Mae and Freddie Mac standards tie mortgage eligibility to community reserve levels. This is the signal that matters. A statute produces a fine; a GSE eligibility rule produces unsellable units and angry owners. Boards defer fines. Boards do not defer property values.</li>
+    <li><strong>Transacted pricing is published.</strong> $3,000&ndash;$8,000 for communities of 10&ndash;75 units; $8,000&ndash;$15,000+ for larger or complex developments; $10,000&ndash;$40,000 for New York City condominiums where height and building systems drive labour.</li>
+  </ul>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p>Level I and Level II reserve studies, plus the statutory update cycle that follows them, for <strong>condominium and townhome associations of 30&ndash;250 units in states carrying a study mandate</strong> &mdash; concentrated on associations currently running on a self-prepared spreadsheet or a study more than three years stale. Not new-construction developer studies (a different, lumpier sale) and not Florida's Structural Integrity Reserve Study, which statute reserves to licensed engineers and architects.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>Community associations are private corporations that levy compulsory assessments and own depreciating physical plant &mdash; roofs, pavement, elevators, boilers, pools, siding, plumbing risers. The reserve study is the bridge between the physical asset and the balance sheet: it inventories components, assigns remaining useful life and replacement cost, and produces a 30-year funding model that sets the monthly assessment.</p>
+      <p>At a mid-point of roughly $4,500 per study across 375,000 associations on a three-to-five-year cycle, the recurring national spend is plausibly in the $340&ndash;560 million range annually. That is an estimate built from published price ranges and association counts, not a sourced market figure &mdash; but the two inputs behind it are both solid.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <p>A fixed-fee deliverable, not an hourly engagement:</p>
+      <ul>
+        <li><strong>Level I full study</strong> &mdash; on-site component inventory built from visual observation and measurement, condition assessment, remaining and total useful life, current replacement cost, 30-year cash-flow and component models, funding-plan alternatives at three assessment levels, plus a board presentation. <span class="mono">$3,000&ndash;$9,000</span></li>
+        <li><strong>Level III update, no site visit</strong> &mdash; annual roll-forward of the funding model against actual spend and inflation. <span class="mono">$800&ndash;$1,800</span></li>
+        <li><strong>Level II update with site visit</strong> &mdash; every third year. <span class="mono">$1,800&ndash;$4,000</span></li>
+        <li><strong>Insurance replacement-cost appraisal</strong> as an attach product on the same site visit. <span class="mono">$1,200&ndash;$3,500</span></li>
+      </ul>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>The association pays from operating funds. The decision runs on a fixed chain: the <strong>community association manager</strong> at the management company recommends and collects bids &rarr; the <strong>board treasurer</strong> reviews &rarr; the <strong>full board votes</strong> at a scheduled meeting. In self-managed associations the board president is the whole chain.</p>
+      <p>The commercially important actor is the manager, not the board. A single management company holds 30&ndash;300 associations, and one approved-vendor relationship converts into a decade of order flow without any further selling.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p>A prospect list is directly constructible, address by address:</p>
+      <ul>
+        <li>State condominium registries and corporate filings (NJ DCA, NC, VA, WA and others) &mdash; name, address, unit count, registered agent</li>
+        <li>County property records, which identify condominium regimes and their creation dates &mdash; a 1985 regime with a 40-year-old roof is the highest-priority call in the county</li>
+        <li>Management company portfolios, which most firms publish on their own websites</li>
+        <li>Local CAI chapter member and business-partner directories</li>
+      </ul>
+      <p>Ideal customer: a 60&ndash;180 unit condominium built 1980&ndash;2005, professionally managed, in a mandate state, with no study on file or one dated before 2021.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p><strong>Why:</strong> statute compels the update, and the GSE eligibility rule compels the funding plan behind it. <strong>How often:</strong> annual or triennial updates, full restudy every 5&ndash;7 years. <strong>Same customer:</strong> yes, and effectively permanently &mdash; the incumbent provider holds the component database, which makes switching genuinely painful. <strong>Account growth:</strong> yes, through insurance appraisals, funding-plan revisions after a special assessment vote, and transition studies. <strong>Recurring revenue:</strong> real. By year five a mature practice should see 55&ndash;70% of revenue arriving from updates on an installed base rather than from new logos.</p>
+      <div class="repeat-badge">Repeatability <b>9/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 01</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>$4,500 blended per study; $1,400 per update</td></tr>
+        <tr><td class="k2">Gross margin</td><td>85%+ &mdash; labour plus software; no cost of goods</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>30&ndash;40% with salaried analysts and field staff</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td>Moderate. Channel-led through managers; low once inside a portfolio</td></tr>
+        <tr><td class="k2">Sales cycle</td><td>30&ndash;90 days, governed by board meeting cadence</td></tr>
+        <tr><td class="k2">Startup capital</td><td>Under $6,000 &mdash; laser distance meter, moisture meter, measuring wheel, reserve software, E&amp;O insurance</td></tr>
+        <tr><td class="k2">Working capital</td><td>Minimal. Deposit at engagement, balance on delivery</td></tr>
+        <tr><td class="k2">Operational complexity</td><td>Low. One site visit, one model, one presentation</td></tr>
+        <tr><td class="k2">Regulatory burden</td><td>Low in most states. Some require RS, PRA or PE credentials &mdash; check statute before choosing territory</td></tr>
+        <tr><td class="k2">Competition</td><td>Fragmented. Three or four nationals, hundreds of one-person practices</td></tr>
+        <tr><td class="k2">Scalability</td><td>Good. Field/analyst split; the model work is systematisable</td></tr>
+        <tr><td class="k2">Defensibility</td><td>Moderate. Component database plus manager relationships</td></tr>
+        <tr><td class="k2">Geographic limits</td><td>Regional for site visits; updates deliverable nationally once a baseline exists</td></tr>
+        <tr><td class="k2">Dependence on staff</td><td>Moderate &mdash; grows only with trained analysts</td></tr>
+        <tr><td class="k2">Dependence on advertising</td><td>Very low. Relationship and referral driven</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 01</caption>
+      <thead><tr><th>Scenario</th><th class="num">Annual revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good customer<br><span class="mono" style="color:var(--muted)">= 1 management company, 60 associations</span></td><td class="num">$85,000&ndash;$110,000</td><td>~20 studies per year drawn from one portfolio</td></tr>
+        <tr><td>10 good customers</td><td class="num">$550,000&ndash;$900,000</td><td>Requires 3&ndash;4 field staff and an analyst</td></tr>
+        <tr><td>50 direct associations</td><td class="num">$225,000 initial + ~$70,000 recurring</td><td>Illustrates the annuity behind the installed base</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$250,000&ndash;$500,000</td><td>Solo plus one; $1M+ EBITDA at a 10&ndash;14 person regional firm</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <ul>
+      <li><strong>Credential chicken-and-egg.</strong> CAI's Reserve Specialist designation requires 36 months of experience and 30 completed studies, at least 20 at Level I or II, plus a relevant bachelor's degree or an alternative qualifying route. You cannot hold it on day one. Some states and many management companies specify a credentialled preparer. The workaround &mdash; APRA's PRA designation, or operating first in states with no credential requirement &mdash; is real but it constrains territory selection in year one.</li>
+      <li><strong>Florida's largest slice is closed.</strong> The SIRS regime routes the highest-value work to licensed engineers and architects. Do not build a plan around Florida.</li>
+      <li><strong>Commoditisation pressure.</strong> Reserve software has made the modelling half of the job substantially mechanical. National firms bid low on volume portfolios. Differentiation has to come from the observation and the board presentation, not the spreadsheet.</li>
+      <li><strong>Liability is genuine.</strong> Understate a component's remaining life, watch it fail, and you are named in the litigation. E&amp;O coverage is non-negotiable, not optional.</li>
+      <li><strong>Boards are slow and price-sensitive.</strong> A three-bid process against incumbents, resolved at a meeting that happens once a month, is the normal sales experience.</li>
+    </ul>
+    <p><strong>Survives review.</strong> The failure modes are cost-of-doing-business, not structural. Nothing here undermines the demand mechanism.</p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">8.5 / 10</span></div>
+  <p style="margin-top:16px">The work is: walk a property and read its physical condition, understand how building systems age, translate that into a 30-year financial model, then stand in front of a room of non-technical people and defend the number. That sequence maps onto mechanical aptitude, drawings literacy, systems thinking, and consultative communication in almost exactly the proportions described. It is also one of the few opportunities here that genuinely fits an evenings-and-weekends start &mdash; site visits happen on Saturdays, board meetings happen on weeknights, and the modelling is desk work.</p>
+</section>
+
+<section class="inv" id="inv2">
+  <div class="inv-head">
+    <div class="inv-num">02</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; Finance &amp; collateral</p>
+      <h2>Machinery and equipment appraisal for small-business lenders</h2>
+    </div>
+  </div>
+  <p class="dek">Every secured loan against something that is not real estate needs a number attached to the collateral. The people who supply that number are few, ageing, credentialled, and mostly uninterested in the small deals that generate the most volume.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    Credit markets <em>&rarr;</em> lending secured by non-real-estate collateral <em>&rarr;</em> SBA acquisition lending, equipment finance, asset-based revolvers <em>&rarr;</em> each requires an independent third-party valuation <em>&rarr;</em> no state licensure exists for personal property appraisal <em>&rarr;</em> supply is gated by credential and lender trust, not by law <em>&rarr;</em> the gate is knowledge, and knowledge is purchasable
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <ul class="prose">
+    <li><strong>The requirement is procedural and unavoidable.</strong> SBA's operating procedures require an independent appraisal where the value of non-real-estate assets being financed in a change of ownership exceeds a defined threshold. Lenders cannot close without it. This is not a nice-to-have line item; it is a condition precedent.</li>
+    <li><strong>Transacted pricing is published by practitioners.</strong> Desktop appraisals from equipment lists, photographs and specifications run $2,000&ndash;$5,000. Industrial machinery assignments run $2,000&ndash;$10,000+, with medical equipment and heavy industrial typically $3,000&ndash;$8,000. Complex, high-value or litigation work sits at $3,000&ndash;$10,000 and above.</li>
+    <li><strong>There is no standard fee.</strong> Practitioners state plainly that every assignment is quoted individually on asset type, record quality, inspection requirement, value premise and reporting standard. Undifferentiated pricing is a hallmark of a market where the buyer cannot easily comparison-shop &mdash; which protects margin.</li>
+    <li><strong>The credential is the moat and the obstacle.</strong> The ASA's Machinery &amp; Technical Specialties designation requires testing, verified work experience and peer review of a submitted report, with five years of experience for the senior rank. That barrier is exactly why the supply pool stays thin.</li>
+  </ul>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p>USPAP-compliant desktop and limited-scope machinery and equipment appraisals for <strong>SBA 7(a) change-of-ownership lenders</strong>, restricted to one or two asset families the appraiser genuinely knows &mdash; metalworking and CNC machine shops, commercial printing, food processing lines, or construction fleets. Depth in one asset class beats breadth across all of them, because credibility with a credit committee is asset-specific.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>Roughly 60&ndash;70% of small business acquisitions in the US touch SBA financing, and a large share of those involve equipment above the appraisal threshold. Add equipment lessors underwriting residual values, asset-based lenders monitoring borrowing bases (which re-appraise annually by covenant), bankruptcy trustees, insurance carriers, matrimonial and estate attorneys, and CPAs doing ASC 805 purchase price allocation. The valuation is a small, mandatory line inside a much larger transaction, which makes the buyer almost entirely price-insensitive and entirely turnaround-sensitive.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <p>A signed USPAP-compliant appraisal report stating value under explicitly defined premises &mdash; Fair Market Value in Continued Use, Orderly Liquidation Value, and Forced Liquidation Value &mdash; supported by an asset-by-asset schedule, comparable sales research from auction and dealer data, and a stated effective date. Desktop with client-supplied photographs for smaller deals; on-site inspection above roughly $750,000 of equipment. Ten business day standard turnaround, five-day rush at a 40% premium.</p>
+      <p>The recurring attachment is the <strong>annual collateral re-appraisal</strong> for asset-based lending facilities, which is contractually required by the loan agreement rather than by the borrower's choice.</p>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>The lender orders and usually the borrower pays, which is an unusually good structure: the person choosing you is not the person paying you. Decision-makers are the <strong>SBA credit analyst</strong>, the <strong>closing coordinator</strong>, and the <strong>credit manager</strong> who controls the approved-vendor panel. Getting onto that panel is the entire sale; after that, orders arrive by email without further selling.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p>The prospect list is public and precisely rankable. SBA publishes 7(a) and 504 loan-level data including lender name and loan purpose, which means every lender in the country can be sorted by change-of-ownership volume. Roughly 100 institutions do the majority of it. Add the non-bank SBLCs, the equipment finance association membership, and regional ABL groups, and the total universe is a few hundred names &mdash; small enough to work personally and completely.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p><strong>Why:</strong> the lender's deal flow is continuous, and each deal regenerates the requirement. <strong>How often:</strong> an active mid-sized SBA lender generates 20&ndash;60 qualifying appraisals a year. <strong>Same customer:</strong> yes &mdash; panel positions are sticky in both directions, which is a barrier on the way in and an annuity once through. <strong>Account growth:</strong> yes, as you take a larger share of one lender's panel. <strong>Recurring revenue:</strong> behaviourally recurring rather than contractual, except for ABL re-appraisals, which are genuinely annual and covenant-driven.</p>
+      <div class="repeat-badge">Repeatability <b>8/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 02</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>$3,500 blended; $2,500 desktop, $6,500 on-site</td></tr>
+        <tr><td class="k2">Gross margin</td><td>85&ndash;90%. Data subscriptions are the only real input cost</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>50&ndash;65% solo; 35&ndash;45% with staff appraisers</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td>High to start (panel entry), then near zero</td></tr>
+        <tr><td class="k2">Sales cycle</td><td>3&ndash;12 months to panel approval; hours per subsequent order</td></tr>
+        <tr><td class="k2">Startup capital</td><td>Under $12,000 &mdash; USPAP course, ASA coursework, auction comp data subscriptions, E&amp;O</td></tr>
+        <tr><td class="k2">Working capital</td><td>Low. 30&ndash;45 day receivables from institutions</td></tr>
+        <tr><td class="k2">Operational complexity</td><td>Low. One analyst, one report, no field crew</td></tr>
+        <tr><td class="k2">Regulatory burden</td><td>No state licence exists. USPAP compliance and credential are self-imposed market requirements</td></tr>
+        <tr><td class="k2">Competition</td><td>Moderate. Nationals ignore sub-$5,000 assignments</td></tr>
+        <tr><td class="k2">Scalability</td><td>Constrained &mdash; the signing appraiser carries liability, which limits leverage</td></tr>
+        <tr><td class="k2">Defensibility</td><td>Panel position and reputation. Not structural</td></tr>
+        <tr><td class="k2">Geographic limits</td><td>None for desktop work. National from day one</td></tr>
+        <tr><td class="k2">Dependence on expertise</td><td class="mono">Very high &mdash; the primary structural weakness</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 02</caption>
+      <thead><tr><th>Scenario</th><th class="num">Annual revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good lender</td><td class="num">$87,500</td><td>25 assignments at $3,500</td></tr>
+        <tr><td>10 good lenders</td><td class="num">$875,000</td><td>Needs 3&ndash;4 appraisers; signer bottleneck begins to bind</td></tr>
+        <tr><td>50 good lenders</td><td class="num">$4,000,000+</td><td>A real firm: 8&ndash;12 appraisers, multiple signers</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$180,000&ndash;$300,000 solo</td><td>$500,000&ndash;$900,000 leading a team of five</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <ul>
+      <li><strong>It may not build an asset.</strong> The value sits in the signer's credential and reputation. That is a very good income and a poor business to sell. For a subject who explicitly wants to own something rather than sell hours, this is a material strike.</li>
+      <li><strong>Credential timing.</strong> ASA's accredited ranks require years of documented experience. You can appraise without the letters &mdash; no law forbids it &mdash; but a credit committee may not accept the report, which is the only thing that matters.</li>
+      <li><strong>Cyclicality.</strong> Volume is a direct function of small-business M&amp;A and credit availability. A tightening cycle halves the market with no warning.</li>
+      <li><strong>Data compression risk.</strong> Desktop appraisal is exactly the shape of work that auction-data aggregation and automation attacks first. Five years out, the $2,500 desktop report is the segment most likely to be repriced downward.</li>
+    </ul>
+    <p><strong>Survives review, with a caveat.</strong> Excellent income, thin ownership upside.</p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:60%"></i></span><span class="n">6</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">8.0 / 10</span></div>
+  <p style="margin-top:16px">This is the strongest pure match on the list between a subject's mechanical literacy and a market that pays specifically for it. Knowing what a five-axis machining centre is, what condition it is in from photographs, and what it will actually fetch is the entire product. Desktop delivery makes it the most compatible of the ten with an evenings-and-weekends start.</p>
+</section>
+
+<section class="inv" id="inv3">
+  <div class="inv-head">
+    <div class="inv-num">03</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; Healthcare infrastructure</p>
+      <h2>Independent medical gas system verification under NFPA 99</h2>
+    </div>
+  </div>
+  <p class="dek">A code requirement that the tester must be independent of the installer created, by regulation, a market that the installers are structurally forbidden from serving. The supply of people permitted to do the work is measured in low thousands nationally.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    Healthcare capital spending <em>&rarr;</em> every renovation touching piped oxygen, nitrous, medical air or vacuum <em>&rarr;</em> NFPA 99 requires verification before patient use <em>&rarr;</em> the verifier must be independent of the installing contractor <em>&rarr;</em> occupancy is gated on the certificate <em>&rarr;</em> certification requires ASSE 6030 <em>&rarr;</em> ASSE 6030 requires two years of prior verification experience <em>&rarr;</em> supply is structurally capped
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <ul class="prose">
+    <li><strong>The independence rule is the whole opportunity.</strong> NFPA 99 requires that verification be performed by a qualified party holding ASSE 6030 who is independent of the installer. The mechanical contractor who built the system is legally barred from certifying it, and must therefore purchase the service from someone else. Demand is created by the same rule that limits who can supply it.</li>
+    <li><strong>Supply is capped by a hard prerequisite.</strong> ASSE 6030 candidates need at least two years of hands-on verification experience plus a specialised course (typically 32 hours) before written and practical examination. Training runs from about $2,150 with exams around $400. The money is trivial; the two years is not.</li>
+    <li><strong>The work is non-deferrable.</strong> A hospital wing or surgery centre cannot open without the certificate. That places the service on the critical path of a multi-million-dollar construction schedule, where a day of delay costs far more than the entire verification fee.</li>
+    <li><strong>Published pricing is thin.</strong> Verification companies do not publish rate cards; pricing is quoted per project on outlet count and mobilisation. Figures below are practitioner-range estimates, and are marked accordingly.</li>
+  </ul>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p>Third-party verification of medical gas and vacuum systems for <strong>outpatient facilities</strong> &mdash; ambulatory surgery centres, oral and maxillofacial surgery practices, dialysis clinics, imaging suites, veterinary specialty hospitals, and physician offices with piped nitrous &mdash; inside a 200-mile radius, paired with periodic inspection contracts on existing systems. Outpatient rather than hospital because the projects are smaller, more numerous, faster to mobilise on, and largely ignored by the national verification firms.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>Two distinct revenue pools sit behind one certification. The first is construction-driven and lumpy: every new build, renovation, addition or system repair triggers a verification. The second is operational and recurring: existing systems require periodic inspection and testing driven by Joint Commission surveys, CMS conditions of participation, and state licensing authorities. The second pool is smaller per event but arrives on a calendar rather than on a construction cycle, which is what makes the business bankable.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <ul>
+        <li><strong>New and renovation verification</strong> &mdash; cross-connection testing, valve and zone verification, alarm testing, piping purge and purity, particulate, dew point, source equipment performance, outlet flow and pressure, labelling audit, and a code-referenced report. Priced on outlet count plus mobilisation. <span class="mono">$2,500&ndash;$25,000 per project (estimated)</span></li>
+        <li><strong>Annual inspection contract</strong> on existing systems, with documentation formatted for survey. <span class="mono">$3,000&ndash;$15,000 per facility per year (estimated)</span></li>
+        <li><strong>Source and alarm annual verification</strong> as a standalone attach.</li>
+      </ul>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>Most frequently the <strong>mechanical contractor</strong>, who is compelled by code to hire an outsider and who will use the same verifier on every job for a decade if the scheduling is reliable. Then the <strong>general contractor</strong> on design-build work, the <strong>facilities or plant operations director</strong> at hospitals, and the <strong>administrator or owner-surgeon</strong> at outpatient centres, who signs personally.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p>Constructible from four public sources: state ASC licensure registries; CMS provider enrolment files; state dental board rosters filtered to sedation and general-anaesthesia permit holders, who by definition have piped gases; and municipal construction permit records filtered to medical occupancy classes, which surface projects months before the verification is needed. Add the local mechanical contractors association membership &mdash; a list of perhaps 40 firms that collectively control most of the project flow.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p><strong>Why:</strong> contractors repeat, and code repeats. <strong>How often:</strong> a mid-sized mechanical contractor generates 10&ndash;20 medical projects annually; each facility with an annual inspection contract generates one scheduled visit plus incidental repairs. <strong>Same customer:</strong> overwhelmingly &mdash; verifier switching is rare because scheduling reliability is worth more than price. <strong>Account growth:</strong> yes, as facilities add systems and as contractors expand. <strong>Recurring revenue:</strong> the annual inspection book is genuine contracted recurring revenue and should be the deliberate strategic emphasis, with project work treated as the customer-acquisition channel for it.</p>
+      <div class="repeat-badge">Repeatability <b>8/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 03</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>$4,500 blended per project; $5,000 per annual contract <span class="pill">estimated</span></td></tr>
+        <tr><td class="k2">Gross margin</td><td>70&ndash;80% after instrument amortisation and calibration</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>25&ndash;35% with employed verifiers</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td>Low once certified &mdash; the buyer is compelled and the supplier pool is small</td></tr>
+        <tr><td class="k2">Sales cycle</td><td>Days to weeks. Contractors buy on availability</td></tr>
+        <tr><td class="k2">Startup capital</td><td>$18,000&ndash;$32,000 &mdash; course, exams, calibrated analysers, particulate and dew point instruments, flow test equipment</td></tr>
+        <tr><td class="k2">Working capital</td><td>Moderate. Contractor payment terms run 45&ndash;75 days</td></tr>
+        <tr><td class="k2">Regulatory burden</td><td>Certification only, renewed on a three-year cycle. No installation work permitted &mdash; independence is mandatory</td></tr>
+        <tr><td class="k2">Competition</td><td>Thin. This is the least contested market in the ten</td></tr>
+        <tr><td class="k2">Scalability</td><td>Good &mdash; hire and certify verifiers, but each carries the same two-year prerequisite</td></tr>
+        <tr><td class="k2">Defensibility</td><td>Strong. The certification requirement is the moat, and it is enforced by code</td></tr>
+        <tr><td class="k2">Barrier to entry</td><td class="mono">Two years documented experience <span class="pill hard">blocking</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 03</caption>
+      <thead><tr><th>Scenario</th><th class="num">Annual revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good customer<br><span class="mono" style="color:var(--muted)">= 1 mechanical contractor, 15 projects</span></td><td class="num">$60,000&ndash;$70,000</td><td>One relationship, no marketing</td></tr>
+        <tr><td>10 good customers</td><td class="num">$600,000</td><td>Two verifiers plus scheduling support</td></tr>
+        <tr><td>50 good customers</td><td class="num">$2,000,000&ndash;$3,000,000</td><td>Mixed project and annual-contract book, 6&ndash;8 verifiers</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$150,000&ndash;$250,000 solo</td><td>$600,000+ at 6&ndash;8 certified verifiers</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <p>This is the opportunity with the best economics and the worst accessibility on the entire list, and the two facts are the same fact.</p>
+    <ul>
+      <li><strong>The two-year prerequisite is disqualifying under the stated constraints.</strong> ASSE 6030 requires documented hands-on verification experience that can realistically only be accumulated as an employee of a verification firm or medical gas contractor. That is a full-time daytime detour of two years, which is directly incompatible with an evenings-and-weekends start. There is no clever way around it; the requirement exists precisely to stop clever ways around it.</li>
+      <li><strong>Independence cuts both ways.</strong> You may never install, repair, or sell the systems you verify. The obvious adjacent revenue is closed to you by the same rule that protects you.</li>
+      <li><strong>Liability is at the top of the scale.</strong> A missed cross-connection delivers nitrous where oxygen should be. The consequences are fatal and the litigation is existential.</li>
+      <li><strong>Instrument calibration is a permanent operating cost</strong>, and out-of-calibration instruments invalidate work already performed.</li>
+    </ul>
+    <p><strong>Survives on economics, fails on immediate accessibility.</strong> Ranked accordingly &mdash; and worth revisiting as a five-year target rather than a starting point.</p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:60%"></i></span><span class="n">6</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">7.8 / 10</span></div>
+  <p style="margin-top:16px">Procedural, instrumented, drawings-heavy, high-stakes, and conducted alongside contractors and facility engineers &mdash; the day-to-day would suit the profile almost perfectly. The execution score is depressed entirely by the entry gate, not by the work.</p>
+</section>
+
+<section class="inv" id="inv4">
+  <div class="inv-head">
+    <div class="inv-num">04</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; Food supply &amp; process safety</p>
+      <h2>Outsourced process safety management for ammonia refrigeration sites</h2>
+    </div>
+  </div>
+  <p class="dek">Roughly 11,700 facilities file a federal risk management plan. A large share are food plants and cold stores carrying an ammonia charge, too big to ignore a fourteen-element compliance regime and too small to employ anyone to run it.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    Food supply chain <em>&rarr;</em> refrigerated production and storage <em>&rarr;</em> anhydrous ammonia above 10,000 lb <em>&rarr;</em> OSHA PSM 1910.119 and EPA RMP Part 68 both attach <em>&rarr;</em> fourteen mandatory elements, five-year hazard analysis revalidation, mechanical integrity programme <em>&rarr;</em> enforcement is documented and monetary <em>&rarr;</em> single-site operators have nobody to run it <em>&rarr;</em> the work is outsourced or it does not happen
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <ul class="prose">
+    <li><strong>The regulated population is enumerated and public.</strong> Approximately 11,740 facilities have current risk management plans filed with EPA. The population explicitly includes food manufacturers, packing plants and cold storage facilities with ammonia refrigeration, alongside refineries, water and wastewater systems, and agricultural chemical distributors.</li>
+    <li><strong>The obligations are calendar-driven.</strong> Any facility above 10,000 lb of ammonia must have a PSM programme in place before ammonia is introduced. Process hazard analyses must be revalidated every five years. A thorough independent visual inspection of the system is required on a five-year cycle. RMP resubmission runs on its own five-year clock. This is a business built on other people's statutory calendars.</li>
+    <li><strong>Enforcement is real, not theoretical.</strong> EPA RMP citations against food facilities with ammonia systems appear in the public enforcement record with penalties in the tens to low hundreds of thousands of dollars. Actual penalties are stronger evidence than any consultant's claim about "growing regulatory pressure".</li>
+    <li><strong>The labour shortage is documented.</strong> Cold storage operators face a shortage of technicians with the specialised expertise to run these systems safely, against warehouse turnover reported as high as 150%. Natural refrigerants require operators who understand what they are handling &mdash; and those people are scarce.</li>
+    <li><strong>Regulatory change is itself the demand driver.</strong> EPA published a proposed rule on 24 February 2026 &mdash; the "Common Sense Approach to Chemical Accident Prevention" &mdash; addressing 14 substantive issues and substantially deregulating RMP. The 2024 rule remains in force until finalised, several major deadlines land 10 May 2027, and the final rule is anticipated late 2026 with three-year compliance windows. Whichever direction it lands, every regulated site needs somebody to tell it what changed.</li>
+    <li><strong>The entry credential has no experience prerequisite.</strong> RETA's CARO certification is explicitly an entry-level examination with no minimum experience requirement. Compare this directly against Investigation 03's two-year gate &mdash; it is the single most important accessibility difference in the ten.</li>
+  </ul>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p>Outsourced PSM and RMP programme administration for <strong>single-site and two-site food plants and cold storages carrying 10,000&ndash;75,000 lb of ammonia</strong>. Above roughly 100,000 lb the operator employs a PSM coordinator and buys only specialist project work; below 10,000 lb the rule does not attach. The band between is the market, and it is the band the large engineering firms find uneconomic to serve.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>Compliance spend at these sites is mandatory, budgeted annually, and survives cost-cutting because the alternative is a citation, a shutdown, or a fatality. The spending is split across programme maintenance (continuous), hazard analysis revalidation (five-year), compliance audits (three-year), mechanical integrity inspection and testing (continuous, with five-year deep inspections), and operator training. A single site consumes $30,000&ndash;$120,000 of compliance labour annually across those categories, whether it employs someone or buys it.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <ul>
+        <li><strong>Annual PSM/RMP retainer</strong> &mdash; document control, management-of-change administration, operating procedure maintenance, contractor qualification, training records, incident investigation support, audit readiness. <span class="mono">$18,000&ndash;$45,000 per site per year</span></li>
+        <li><strong>Five-year PHA revalidation</strong>, facilitated on-site with the plant team. <span class="mono">$12,000&ndash;$35,000</span></li>
+        <li><strong>Triennial compliance audit</strong> against all fourteen elements. <span class="mono">$8,000&ndash;$20,000</span></li>
+        <li><strong>Mechanical integrity programme build</strong> &mdash; equipment register, inspection/testing/preventive maintenance task schedule, deficiency tracking. <span class="mono">$15,000&ndash;$60,000</span></li>
+        <li><strong>RMP resubmission</strong> and offsite consequence analysis. <span class="mono">$4,000&ndash;$12,000</span></li>
+      </ul>
+      <p class="mono" style="color:var(--muted);font-size:.82rem">Pricing above is a practitioner-range estimate; published rate cards do not exist in this trade.</p>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>At a single-site operation, the <strong>plant manager</strong> or <strong>maintenance manager</strong> decides and the owner or controller signs. At multi-plant food companies, the <strong>corporate EHS director</strong> holds the budget and can standardise you across every site in one decision &mdash; which is where the account growth lives. At third-party cold storage, the <strong>refrigeration manager</strong> is the technical buyer and the regional operations director is the economic one.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p><strong>The EPA RMP database is public and downloadable.</strong> It contains every facility that has filed, with the chemical held, the quantity, the process, the NAICS code and the address. This is not a proxy for a prospect list &mdash; it <em>is</em> the prospect list, complete, for the entire national market, filterable to ammonia, to food NAICS codes, to quantity band, and to state. Very few markets hand a new entrant a total addressable market file. This one does.</p>
+      <p>Ideal customer: a food plant or public refrigerated warehouse holding 15,000&ndash;60,000 lb of ammonia, single site, under 400 employees, no corporate EHS function, within a day's drive.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p><strong>Why:</strong> the regulation never completes. Every element requires ongoing maintenance and the major deliverables recur on statutory clocks. <strong>How often:</strong> monthly retainer work, triennial audits, five-year PHA and RMP cycles. <strong>Same customer:</strong> yes, for as long as the plant runs ammonia &mdash; which is decades. <strong>Account growth:</strong> strong, because multi-site companies replicate the engagement plant by plant. <strong>Recurring revenue:</strong> yes, contractually. Switching cost is unusually high, because the consultant who holds and maintains a plant's PSM documentation is genuinely painful to replace mid-cycle.</p>
+      <div class="repeat-badge">Repeatability <b>9/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 04</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>$28,000 average annual retainer; project work on top</td></tr>
+        <tr><td class="k2">Gross margin</td><td>60&ndash;75%. Travel is the dominant cost of delivery</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>25&ndash;35% on a utilisation model</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td>Moderate&ndash;high. Safety budgets need a cycle, a citation, or an incident</td></tr>
+        <tr><td class="k2">Sales cycle</td><td>3&ndash;9 months &mdash; the longest on the list</td></tr>
+        <tr><td class="k2">Startup capital</td><td>Under $10,000 &mdash; RETA CARO then CIRO certification, PSM coursework, travel float</td></tr>
+        <tr><td class="k2">Working capital</td><td>Moderate. Retainers bill monthly in advance once established</td></tr>
+        <tr><td class="k2">Operational complexity</td><td>Moderate. Document-heavy, deadline-driven, travel-scheduled</td></tr>
+        <tr><td class="k2">Regulatory burden on you</td><td>None &mdash; no licence exists. Competence liability is nonetheless serious</td></tr>
+        <tr><td class="k2">Competition</td><td>Fragmented regional consultancies plus refrigeration contractors who bundle</td></tr>
+        <tr><td class="k2">Scalability</td><td>Good. Hire and certify PSM specialists against a growing retainer book</td></tr>
+        <tr><td class="k2">Defensibility</td><td>Strong &mdash; incumbency over a plant's compliance record is sticky</td></tr>
+        <tr><td class="k2">Dependence on advertising</td><td>None. Direct outreach against a public database</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 04</caption>
+      <thead><tr><th>Scenario</th><th class="num">Annual revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good customer<br><span class="mono" style="color:var(--muted)">= 3-plant food company</span></td><td class="num">$84,000</td><td>Plus periodic PHA and audit work in cycle years</td></tr>
+        <tr><td>10 single-site customers</td><td class="num">$280,000</td><td>Achievable solo at full utilisation</td></tr>
+        <tr><td>50 sites</td><td class="num">$1,400,000</td><td>6&ndash;8 consultants; regional coverage</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$200,000&ndash;$350,000</td><td>At 10&ndash;15 sites solo plus one; $700,000&ndash;$1.2M at 40&ndash;60 sites</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <ul>
+      <li><strong>Regulatory direction is genuinely uncertain.</strong> EPA's February 2026 proposal is explicitly deregulatory and aims to align RMP more closely with OSHA PSM. If finalised, some RMP-specific demand contracts. The mitigation is that OSHA PSM &mdash; unchanged, and the larger driver for these sites &mdash; is not part of that proceeding. But an honest reading is that the tailwind is weaker than it was two years ago.</li>
+      <li><strong>The credibility gap is severe.</strong> A plant manager wants a consultant who has stood in an engine room during an ammonia release. CARO certification with no experience requirement gets you in the door; it does not get you the retainer. Realistically the first 12&ndash;18 months are spent buying credibility &mdash; certification, plant time, and probably subcontracting under an established consultant.</li>
+      <li><strong>Sales cycles punish the undercapitalised.</strong> Three to nine months from first contact to signed retainer, with no capital and evenings only, is a hard first year.</li>
+      <li><strong>Incumbent contractors bundle it near-free.</strong> Refrigeration service contractors offer PSM support as a loss leader to defend a service contract worth ten times more. Competing against free requires a genuinely better product and an independence argument.</li>
+      <li><strong>Travel-heavy by nature.</strong> The sites are where the food is, which is not where the people are.</li>
+    </ul>
+    <p><strong>Survives review.</strong> The credibility ramp is the real cost of entry, and it is longer than the capital requirement suggests.</p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">8.0 / 10</span></div>
+  <p style="margin-top:16px">Piping and instrumentation diagrams, pressure systems, procedures, plant managers, and consequences that are measured in lives rather than dollars. The profile's stated preference for concrete problems, defined objectives, and meaningful stakes describes this work almost literally.</p>
+</section>
+
+<section class="inv" id="inv5">
+  <div class="inv-head">
+    <div class="inv-num">05</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; International trade</p>
+      <h2>Duty drawback and customs duty recovery for mid-market manufacturers</h2>
+    </div>
+  </div>
+  <p class="dek">About $15 billion of legally refundable import duty goes unclaimed every year because the filing process was built for companies with compliance departments. The recovery is retroactive five years, and the fee is contingent, which removes every objection a CFO has.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    Goods trade <em>&rarr;</em> duty collected at the border <em>&rarr;</em> statute provides refund mechanisms for duty on goods later exported <em>&rarr;</em> the mechanism is administratively hostile <em>&rarr;</em> only about one fifth of eligible refunds are claimed <em>&rarr;</em> the unclaimed remainder is legally the importer's money <em>&rarr;</em> nobody has to be persuaded to want their own money back
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <ul class="prose">
+    <li><strong>The gap is quantified and enormous.</strong> An estimated $15 billion in eligible duty refunds goes unclaimed annually in the US; only about 20% of eligible drawback is actually claimed. The stated reason is not ineligibility &mdash; it is that the process is slow, opaque, and built for large compliance teams.</li>
+    <li><strong>The claim window is retroactive and rolling.</strong> Drawback reaches back five years from each import entry, rolling forward continuously. A client signed today recovers five years of history, then files forward indefinitely. That structure produces a large first-year fee followed by an annuity.</li>
+    <li><strong>The commercial model is already established.</strong> Contingency is the norm: no upfront fee, payment from funds recovered. That is a fully de-risked offer to the buyer, which collapses the sales cycle.</li>
+    <li><strong>A live, dateable event is reshaping the market.</strong> Following the Supreme Court's February 2026 ruling that IEEPA does not authorise the tariffs, CBP launched the CAPE tool in the ACE portal on 20 April 2026 for consolidated refund claims. Phase 1 covered roughly 63% of affected entries; Phase 2 launched 29 June 2026. Refunds issue in approximately 60&ndash;90 days including statutory interest. Every importer in America currently has money at the border.</li>
+  </ul>
+
+  <div class="note">
+    <h4>Read this signal carefully &mdash; it cuts both ways</h4>
+    <p>The CAPE refund wave is a one-time event, and the ruling that created it also <em>removed</em> a large tranche of future duty. A smaller duty base means a smaller future drawback pool. The correct reading is that CAPE is an unusually good door-opener into CFO offices right now, and ordinary manufacturing drawback is the durable business behind it. Building the venture on CAPE alone would be building on a closing window.</p>
+  </div>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p><strong>Manufacturing drawback</strong> (19 USC 1313(a) and (b)) for US manufacturers that both import components and export finished goods, with $2&ndash;$50 million of annual duty exposure, and that have never filed a claim. Manufacturing drawback is deliberately chosen over the simpler unused-merchandise variety because it requires a bill-of-materials and manufacturing-ratio analysis that the volume providers find unattractive &mdash; which is exactly why those clients remain unserved.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>Every dollar of recovered duty is pure found money to the client &mdash; it does not compete with a budget, require a business case, or displace another vendor. The service therefore sells against no alternative except inaction. Adjacent recovery levers extend the same engagement: tariff classification review, first-sale valuation, exclusion refunds, and the CAPE filings.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <ul>
+        <li><strong>Eligibility and quantification analysis</strong> &mdash; free, and it is the sales tool. Import and export data reconciled to identify the recoverable pool.</li>
+        <li><strong>Privileges application</strong> &mdash; accelerated payment and waiver of prior notice, which is what makes cash arrive in months rather than years.</li>
+        <li><strong>Retroactive claim filing</strong> across the five-year window, on a contingency of typically 15&ndash;25% of duty recovered.</li>
+        <li><strong>Ongoing quarterly claim service</strong> at a reduced percentage or a fixed annual fee &mdash; this is the annuity.</li>
+        <li><strong>Attach services</strong>: HTS classification audit, first-sale programme design, CAPE refund filing.</li>
+      </ul>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>The <strong>CFO</strong> or <strong>Controller</strong> at a mid-market manufacturer, sometimes the <strong>VP of Supply Chain</strong> or a <strong>Director of Trade Compliance</strong> where one exists. In a company of this size the decision is genuinely made in one meeting, because a contingency engagement requires no capital approval, no budget line, and no procurement process.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p>US import and export activity is commercially available at shipment level through bill-of-lading data providers. You can identify, by name, companies that import components under dutiable HTS codes <em>and</em> export finished goods &mdash; which is the exact qualifying condition. Filter by duty volume and by industry (chemicals, automotive components, medical devices, industrial equipment, apparel), and the qualified prospect list is a spreadsheet, not a guess.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p><strong>Why:</strong> once privileges are granted and the ruling is in place, claims file quarterly for as long as the client imports and exports. <strong>How often:</strong> quarterly, indefinitely. <strong>Same customer:</strong> yes &mdash; and switching providers means re-establishing rulings, which nobody does casually. <strong>Account growth:</strong> tracks the client's trade volume, plus attach services. <strong>Recurring revenue:</strong> yes, though the shape is unusual &mdash; a very large one-time retroactive fee followed by a much smaller perpetual stream.</p>
+      <div class="repeat-badge">Repeatability <b>8/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 05</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>15&ndash;25% of duty recovered. Typical first engagement $80,000&ndash;$600,000</td></tr>
+        <tr><td class="k2">Gross margin</td><td>Very high. Analysis and filing labour only</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>40&ndash;55%</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td>Low on offer structure, high on credibility &mdash; CFOs screen hard for competence here</td></tr>
+        <tr><td class="k2">Sales cycle</td><td>2&ndash;6 months</td></tr>
+        <tr><td class="k2">Startup capital</td><td>Under $12,000 &mdash; licence exam preparation, trade data access, professional liability</td></tr>
+        <tr><td class="k2">Working capital</td><td class="mono">Significant. You work first and are paid when CBP pays <span class="pill mid">watch this</span></td></tr>
+        <tr><td class="k2">Regulatory burden</td><td class="mono">Customs Broker Licence needed to file for others <span class="pill hard">gate</span></td></tr>
+        <tr><td class="k2">Competition</td><td>Established specialists and law firms, focused on large accounts. Mid-market is thin</td></tr>
+        <tr><td class="k2">Scalability</td><td>Excellent &mdash; analysts scale, and delivery cost per recovered dollar falls</td></tr>
+        <tr><td class="k2">Defensibility</td><td>Moderate. Rulings and privileges create switching cost; the method does not</td></tr>
+        <tr><td class="k2">Geographic limits</td><td>None. Entirely remote</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 05</caption>
+      <thead><tr><th>Scenario</th><th class="num">Revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good customer</td><td class="num">$150,000&ndash;$600,000 first engagement</td><td>Then $40,000&ndash;$120,000 per year ongoing</td></tr>
+        <tr><td>10 good customers</td><td class="num">$1.5M&ndash;$3M cumulative</td><td>Plus $500,000&ndash;$1M annually recurring</td></tr>
+        <tr><td>50 good customers</td><td class="num">$5,000,000+ annually</td><td>Requires a firm with licensed filing capacity</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$300,000&ndash;$1,000,000+</td><td>Highest credible ceiling in the ten</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <ul>
+      <li><strong>Policy just shrank the market.</strong> The February 2026 IEEPA ruling removed a large tranche of collected duty. Less duty collected means less duty recoverable in future years. Anyone modelling this business on 2024&ndash;2025 duty levels is modelling a market that no longer exists.</li>
+      <li><strong>The licence is a real gate.</strong> Filing on behalf of others generally requires a Customs Broker Licence. The examination is difficult and offered infrequently. It is genuinely passable on evenings and weekends &mdash; which is why this opportunity survives the constraint filter where Investigation 03 does not &mdash; but it is a 6&ndash;12 month precondition, and the alternative (partnering with a licensed broker) hands away margin and control.</li>
+      <li><strong>Not all duty is drawback-eligible.</strong> Eligibility varies materially by duty programme. Quoting a client a recovery number before confirming eligibility programme by programme is the fastest way to destroy a reputation in this trade.</li>
+      <li><strong>Client concentration risk is severe.</strong> Three clients can be 80% of revenue, and a client that stops exporting stops paying.</li>
+      <li><strong>This is the most software-attackable business on the list.</strong> The analysis is data reconciliation. A funded competitor automating it would compress contingency rates industry-wide.</li>
+      <li><strong>Cash flow is brutal at the start.</strong> Contingency means months of unpaid work before the first refund lands &mdash; the hardest possible profile for a business starting with under $25,000.</li>
+    </ul>
+    <p><strong>Survives review, with the highest variance of the ten.</strong> Best ceiling, most policy exposure.</p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">7.8 / 10</span></div>
+  <p style="margin-top:16px">This run rewards analytical ability, tolerance for regulatory complexity, and consultative conversations with finance executives. It uses the mechanical and drawings aptitude not at all &mdash; which is precisely why it belongs in a zero-base search. It scores highest of the ten on autonomy and income ceiling and lowest on any use of hands.</p>
+</section>
+
+<section class="inv" id="inv6">
+  <div class="inv-head">
+    <div class="inv-num">06</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; Industrial services &amp; chemicals</p>
+      <h2>Industrial water treatment service routes for critical facilities</h2>
+    </div>
+  </div>
+  <p class="dek">The only run of the ten that terminates in a business that reliably sells for a multiple of earnings. Monthly, contractual, chemistry-gated, relationship-defended &mdash; and the slowest of all ten to start.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    Built environment and industry <em>&rarr;</em> every cooling tower, boiler and closed loop in the country <em>&rarr;</em> water chemistry causes scale, corrosion, fouling and Legionella <em>&rarr;</em> failure is expensive and in healthcare it is fatal <em>&rarr;</em> treatment is monthly, chemical, and never finished <em>&rarr;</em> the relationship sits with one service rep <em>&rarr;</em> the resulting book of accounts is an asset that trades
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <ul class="prose">
+    <li><strong>These businesses trade at real multiples.</strong> Regional platforms with $4&ndash;10M+ of EBITDA in commercial industrial water transact at roughly 6&ndash;9&times; EBITDA. That is the clearest evidence in the entire report that a specific business model builds a saleable asset rather than a job &mdash; buyers are paying, and the price is published.</li>
+    <li><strong>The premium segment is explicitly named.</strong> Cooling tower, boiler feedwater, food and beverage, and healthcare water systems are identified as the premium commercial segment. Residential and light commercial are not.</li>
+    <li><strong>Recurring revenue is the stated value driver.</strong> The advice given to owners preparing to sell is to build recurring service revenue toward 40%+ of the total. When acquirers price a business on its recurring proportion, recurring revenue is not an aspiration &mdash; it is the product.</li>
+    <li><strong>Chemical gross margins in this trade are structurally high</strong> because the customer buys a treated outcome and a compliance record, not a drum of product.</li>
+  </ul>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p>Cooling tower, closed loop and boiler water treatment for <strong>hospitals, data centres and food plants in a single metropolitan area</strong>, sold as a Legionella risk-management and compliance programme with chemistry attached &mdash; rather than as chemicals with service attached. The reframing matters commercially: compliance programmes are bought by a different person, at a different price, on a different renewal logic than commodity chemicals.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>Three overlapping obligations drive spend: mechanical (protect a $400,000 chiller from scale and a boiler from corrosion), energy (fouling degrades efficiency continuously and measurably), and regulatory (ASHRAE 188 water management plans, CMS expectations for healthcare facilities, and cooling tower registration and quarterly testing regimes in states such as New York). The third obligation is what converts a discretionary chemical purchase into a documented, audited, non-cancellable programme.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <p>A monthly service agreement, 12&ndash;36 month term, auto-renewing:</p>
+      <ul>
+        <li>Scheduled on-site testing and system inspection with a written service report</li>
+        <li>Chemical supply and feed equipment maintenance, calibration and repair</li>
+        <li>Corrosion coupon monitoring and trend reporting</li>
+        <li>ASHRAE 188 water management plan authorship and ongoing administration</li>
+        <li>Logbooks and documentation formatted for Joint Commission survey and state registration</li>
+      </ul>
+      <p><span class="mono">$600&ndash;$4,000 per site per month</span>, plus annual system cleaning, disinfection and passivation projects at <span class="mono">$5,000&ndash;$40,000</span>.</p>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>The <strong>facilities director</strong> or <strong>chief engineer</strong> at a hospital; the <strong>plant engineer</strong> at a food plant; the <strong>critical facilities manager</strong> at a colocation data centre. Below roughly $50,000 of annual spend these people typically hold signing authority outright, which keeps the sale to one relationship rather than a procurement process.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p>Constructible with unusual precision. New York State and New York City maintain <strong>public cooling tower registries with addresses</strong> &mdash; a literal equipment-level list of every prospect in the territory. Elsewhere: CMS hospital files, data centre directories, FDA food facility registrations, and county mechanical permit records for cooling tower and boiler installations. Ideal customer: a facility with 2&ndash;8 towers, an in-house engineering staff, a compliance obligation, and an incumbent whose rep has changed twice in three years.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p>The strongest of the ten and the only one to score full marks. <strong>Why:</strong> water is consumed and treated continuously; the obligation is perpetual. <strong>How often:</strong> monthly, contractually. <strong>Same customer:</strong> yes &mdash; well-served accounts commonly run a decade or more. <strong>Account growth:</strong> yes, through added systems, added buildings, and annual project work. <strong>Recurring revenue:</strong> near-total. This is a subscription business wearing work boots, and the recurring proportion is precisely what an acquirer pays 6&ndash;9&times; EBITDA for.</p>
+      <div class="repeat-badge">Repeatability <b>10/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 06</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>$1,500 per site per month = $18,000 per site per year</td></tr>
+        <tr><td class="k2">Gross margin</td><td>65&ndash;75% on programme revenue</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>15&ndash;25% after route labour and vehicles</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td class="mono">High &mdash; every sale displaces an incumbent</td></tr>
+        <tr><td class="k2">Sales cycle</td><td>2&ndash;6 months, often timed to a contract anniversary</td></tr>
+        <tr><td class="k2">Startup capital</td><td>$15,000&ndash;$25,000 using a private-label blender, own vehicle, and test kit</td></tr>
+        <tr><td class="k2">Working capital</td><td class="mono">The binding constraint &mdash; inventory plus 45-day receivables</td></tr>
+        <tr><td class="k2">Operational complexity</td><td>Moderate. Route scheduling, chemical handling, DOT for transport</td></tr>
+        <tr><td class="k2">Competition</td><td>Heavy &mdash; global majors plus hundreds of independents. Independents nonetheless thrive on service quality</td></tr>
+        <tr><td class="k2">Scalability</td><td>Strong. Route density compounds; territory expands by hiring</td></tr>
+        <tr><td class="k2">Defensibility</td><td>Strong at the account level. Switching means new chemistry and new documentation</td></tr>
+        <tr><td class="k2">Exit value</td><td class="mono">6&ndash;9&times; EBITDA at regional scale <span class="pill ok">sourced</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 06</caption>
+      <thead><tr><th>Scenario</th><th class="num">Annual revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good customer</td><td class="num">$18,000&ndash;$50,000</td><td>Multi-tower healthcare or industrial site</td></tr>
+        <tr><td>10 good customers</td><td class="num">$180,000&ndash;$500,000</td><td>One person's route, fully loaded</td></tr>
+        <tr><td>50 good customers</td><td class="num">$900,000&ndash;$2,500,000</td><td>3&ndash;4 route technicians plus a service manager</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$150,000&ndash;$300,000 at 50 accounts</td><td>Plus an asset worth $1.5M&ndash;$3M; $400,000+ and a $5M&ndash;$8M asset at 150 accounts</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <ul>
+      <li><strong>It fails the stated time constraint outright.</strong> This is a daytime route business requiring weekday site access from the first account. Evenings and weekends will not build it. That is the single largest strike against an otherwise outstanding opportunity.</li>
+      <li><strong>Displacement selling is genuinely punishing.</strong> Every account belongs to somebody. Incumbents cut price the moment they are threatened, and the buyer's default is to stay. Expect a low single-digit conversion rate for the first year.</li>
+      <li><strong>Working capital drag is structural</strong>, not a startup phase. Growth consumes cash permanently: chemicals bought, delivered, then invoiced on terms.</li>
+      <li><strong>National contracts lock up the best logos.</strong> Large hospital systems frequently buy at the system level, closing the door on individual facilities regardless of local service quality.</li>
+      <li><strong>Slowest ramp of the ten.</strong> Realistically 24&ndash;36 months to a livable income, versus 6&ndash;12 for the desk-based runs.</li>
+    </ul>
+    <p><strong>Survives on commercial merit, strains hard against the constraints.</strong> The correct read is that this is the best <em>destination</em> on the list and a poor <em>starting point</em> from a standing start with under $25,000 and no weekday availability.</p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">7.8 / 10</span></div>
+  <p style="margin-top:16px">Learnable chemistry, real mechanical equipment, consultative technical selling, and a stated ambition to build an asset rather than sell hours &mdash; this run scores highest of the ten on wealth-building because it is the one where the exit is documented rather than hypothesised.</p>
+</section>
+
+<section class="inv" id="inv7">
+  <div class="inv-head">
+    <div class="inv-num">07</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; Transportation &amp; logistics</p>
+      <h2>FRA compliance inspection for privately owned industrial rail track</h2>
+    </div>
+  </div>
+  <p class="dek">Federal track safety standards attach to private sidings whenever a railroad operates over them. Most plant managers who own a mile of track do not know this, and almost nobody has organised to tell them.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    Freight movement <em>&rarr;</em> nearly every carload terminates on privately owned track <em>&rarr;</em> 49 CFR 213 applies when a carrier operates over it <em>&rarr;</em> the industrial owner, not the railroad, carries the obligation <em>&rarr;</em> the owner has no rail department <em>&rarr;</em> the asset under it cost $300,000&ndash;$600,000 per mile <em>&rarr;</em> the compliance service pool is almost empty
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <ul class="prose">
+    <li><strong>The obligation reaches further than owners realise.</strong> FRA Track Safety Standards under 49 CFR Part 213 apply to far more track than most industrial operators recognise: if a Class I railroad or short line operates over private track &mdash; even infrequently &mdash; that track is subject to FRA standards.</li>
+    <li><strong>The frequency requirement is demanding.</strong> Class 1 track requires walking inspection at minimum twice per week where cars are moving, alongside longer-cycle geometry and rail integrity requirements. That cadence is beyond what a maintenance department absorbs casually.</li>
+    <li><strong>There is an explicit make-or-buy decision, already framed by the industry.</strong> The shipper either trains an internal inspector qualified under FRA rules, or contracts an outside inspection service. Both halves of that sentence are revenue &mdash; the training and the service.</li>
+    <li><strong>The protected asset is expensive.</strong> A routine industrial spur runs roughly $300,000&ndash;$600,000 per mile in materials and labour, with $10,000&ndash;$25,000 per mile per year of routine maintenance for surfacing, tie replacement, vegetation, drainage and switch work. Preventive inspection against those numbers is trivially justifiable.</li>
+    <li><strong>The consequence is operational, not just regulatory.</strong> Violations trigger restricted operations or forced remediation on a federal timeline, and catching a wide-gauge condition early is far cheaper than emergency repair after a derailment or a forced shutdown.</li>
+  </ul>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p>Scheduled FRA-format track inspection, defect reporting and capital planning for <strong>privately owned sidings and plant spurs</strong> at grain elevators, plastics and chemical plants, transload yards, lumber and building-products yards, ethanol plants, scrap and metals processors, and multi-tenant industrial parks &mdash; across a defined two or three state territory.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>Structurally under-served for a specific reason: the firms qualified to do this work are rail contractors, and rail contractors would rather build track at $300,000&ndash;$600,000 per mile than inspect it at $1,200 a visit. Inspection is treated as a loss-leader to win construction, which means nobody is building a business around the recurring half. That is a classic neglected-segment signal &mdash; a mandatory, recurring service that the natural incumbents actively deprioritise.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <ul>
+        <li><strong>Scheduled inspection service</strong> &mdash; walking inspection to 49 CFR 213, gauge, alignment, surface, crossties, joint bars, switches and derails, with a written FRA-format report, photographs, prioritised defect list and repair cost estimates. <span class="mono">$800&ndash;$2,500 per visit, monthly or quarterly (estimated)</span></li>
+        <li><strong>Annual track condition assessment and five-year capital plan</strong> &mdash; the document a plant manager uses to get money approved. <span class="mono">$3,500&ndash;$12,000</span></li>
+        <li><strong>FRA 213 qualification training</strong> for the customer's own maintenance staff. <span class="mono">$1,500&ndash;$3,000 per person</span></li>
+        <li><strong>Repair project management</strong> &mdash; specify, tender and supervise the work you identified, at 10&ndash;15% of project value, without owning any equipment.</li>
+      </ul>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>The <strong>plant manager</strong> or <strong>maintenance manager</strong> at the industrial facility &mdash; usually the same person who has just been told by a railroad that cars will not be spotted until a defect is fixed. Also the <strong>logistics manager</strong> at transload operators, the <strong>asset manager</strong> at industrial park owners with shared track, and short lines outsourcing inspection on leased branches.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p>Directly constructible, which is unusual for a market this obscure. Class I railroads publish rail-served site and transload directories for economic development purposes &mdash; BNSF, Union Pacific, Norfolk Southern and CSX all maintain searchable databases of rail-served industrial properties with addresses. State DOT rail plans enumerate rail-served industries by county. Between them you can build a near-complete list of every facility in a territory that owns track.</p>
+      <p>Ideal customer: a single-plant operation receiving 50&ndash;500 carloads a year over half a mile to two miles of owned track, with no rail-qualified staff.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p><strong>Why:</strong> the inspection frequency is set by federal rule and by how often cars move &mdash; not by the customer's preference. <strong>How often:</strong> monthly or quarterly, contractually. <strong>Same customer:</strong> yes, indefinitely; the track does not go away. <strong>Account growth:</strong> yes &mdash; each inspection generates a defect list, and defect lists generate managed repair projects at a percentage fee. <strong>Recurring revenue:</strong> genuinely contracted and calendar-driven, with project fees layered on top.</p>
+      <div class="repeat-badge">Repeatability <b>9/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 07</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>$1,200 per visit; $5,000&ndash;$15,000 per account per year <span class="pill">estimated</span></td></tr>
+        <tr><td class="k2">Gross margin</td><td>70%+ &mdash; time, truck and hand tools</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>25&ndash;35%</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td>Moderate. The market often does not know it has the obligation, so you sell education first</td></tr>
+        <tr><td class="k2">Sales cycle</td><td>1&ndash;4 months; days if a railroad has just refused service</td></tr>
+        <tr><td class="k2">Startup capital</td><td>Under $15,000 &mdash; track gauge, string line, level board, inspector training, insurance</td></tr>
+        <tr><td class="k2">Working capital</td><td>Low. Monthly invoicing on contract</td></tr>
+        <tr><td class="k2">Regulatory burden</td><td>Qualification under 213.7 is determined by training and experience, not by federal licence &mdash; a low, honest gate</td></tr>
+        <tr><td class="k2">Competition</td><td class="mono">Thinnest of the ten. A handful of national firms, few regional specialists</td></tr>
+        <tr><td class="k2">Scalability</td><td>Territory-limited. Scale by qualifying inspectors and expanding geography</td></tr>
+        <tr><td class="k2">Geographic limits</td><td class="mono">Significant &mdash; heavy rural driving is inherent</td></tr>
+        <tr><td class="k2">Income ceiling</td><td class="mono">Modest on inspection alone <span class="pill mid">caps out</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 07</caption>
+      <thead><tr><th>Scenario</th><th class="num">Annual revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good customer</td><td class="num">$5,000&ndash;$15,000 recurring</td><td>Plus $20,000&ndash;$60,000 of managed repair fees in an active year</td></tr>
+        <tr><td>10 good customers</td><td class="num">$75,000&ndash;$200,000 recurring</td><td>Achievable solo; project fees on top</td></tr>
+        <tr><td>50 good customers</td><td class="num">$400,000&ndash;$800,000 recurring</td><td>Plus $300,000&ndash;$600,000 project fees; 2&ndash;3 inspectors</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$150,000&ndash;$300,000</td><td>Materially higher only by entering track construction, which needs capital this venture does not have</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <ul>
+      <li><strong>The ceiling is the problem, not the demand.</strong> Inspection alone tops out in the low hundreds of thousands of owner income. The genuinely large money is in track construction and rehabilitation, which requires tampers, regulators, tie cranes and a crew &mdash; a $500,000+ capital step this venture cannot take for years.</li>
+      <li><strong>The market is small and thinly spread.</strong> You will drive enormous distances between accounts, and territory density is the constraint on both margin and quality of life.</li>
+      <li><strong>Market education is expensive.</strong> Many owners simply ignore the obligation until a derailment or a service refusal forces the issue. Selling against "we have never done that" is slower than selling against a deadline.</li>
+      <li><strong>Demand can be absorbed upstream.</strong> Class I railroads sometimes inspect industry track themselves and bill the shipper, quietly removing the customer from your market.</li>
+      <li><strong>Weather and season.</strong> This is outdoor work in all conditions on a fixed federal cadence.</li>
+    </ul>
+    <p><strong>Survives review.</strong> Real, mandatory, recurring and almost uncontested &mdash; but structurally capped unless it becomes a contractor.</p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:60%"></i></span><span class="n">6</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:60%"></i></span><span class="n">6</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">7.5 / 10</span></div>
+  <p style="margin-top:16px">Measurement against published tolerances, mechanical judgement, defined objectives, and plant-floor relationships. It fits the working style well; it fits the stated ambition less well, because the ceiling arrives sooner than the ambition does.</p>
+</section>
+
+<section class="inv" id="inv8">
+  <div class="inv-head">
+    <div class="inv-num">08</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; Insurance</p>
+      <h2>Workers' compensation premium recovery and experience-mod management</h2>
+    </div>
+  </div>
+  <p class="dek">A top-five cost line for every labour-intensive business is computed by third parties, from data the buyer never audits, using a formula the buyer does not understand. The errors are systematic, repeat annually, and are recoverable in cash.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    Employer cost structures <em>&rarr;</em> labour-intensive industries <em>&rarr;</em> workers' compensation premium as a major fixed cost <em>&rarr;</em> premium = class code &times; payroll &times; experience modification factor <em>&rarr;</em> all three inputs are computed by carriers and rating bureaus, not by the payer <em>&rarr;</em> information asymmetry with money attached <em>&rarr;</em> errors are recoverable retroactively and correctable prospectively
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <ul class="prose">
+    <li><strong>The error rate is high enough to sustain an industry.</strong> Premium recovery practices exist specifically to correct experience modification factors and classification codes, and firms in the field cite thousands of audits performed and figures such as $48 million refunded to employers. An established contingency industry is itself evidence that the errors are systematic.</li>
+    <li><strong>The look-back is long.</strong> Overpayments may be recoverable as far back as six years, which turns a single engagement into a meaningful cash event rather than a rounding correction.</li>
+    <li><strong>The correction compounds forward.</strong> Mistakes in one policy year are typically repeated in subsequent years, so correcting current and past policies also lowers future cost. The prospective saving is usually larger than the retroactive refund &mdash; and it is the part that justifies an ongoing retainer.</li>
+    <li><strong>The offer is de-risked by convention.</strong> Contingency is standard: no upfront cost, no fee absent recovery.</li>
+  </ul>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p>Experience-modification and classification audit plus ongoing mod management for <strong>specialty trade contractors with $2&ndash;$50 million of annual payroll in NCCI states</strong> &mdash; roofing, framing, excavation, steel erection, mechanical, electrical. Contractors specifically, because for them the mod is not an insurance number. It is a <em>bidding qualification</em>: general contractors and public owners routinely disqualify bidders whose mod exceeds 1.00. That reframing &mdash; from cost reduction to revenue access &mdash; is the entire sale and it is what separates this from generic cost-recovery cold-calling.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>Workers' compensation is frequently the second or third largest controllable cost for a trade contractor after labour itself. The premium calculation is opaque by design and the broker who sold the policy is conflicted about auditing it. There is a narrow, high-leverage moment each year &mdash; the window between the carrier reporting claim and payroll data to the rating bureau and the mod being promulgated &mdash; in which reserve corrections and classification fixes are cheap. After promulgation they are expensive. Almost no contractor knows that window exists.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <ul>
+        <li><strong>Contingency recovery audit</strong> &mdash; class code verification, payroll allocation review, unit statistical report reconciliation, mod recalculation, refund claim against the carrier. Fee 25&ndash;40% of recovered premium; typical recovery $10,000&ndash;$150,000.</li>
+        <li><strong>Annual mod management retainer</strong> &mdash; pre-audit payroll classification, unit stat review before promulgation, open claim reserve challenges, mod projection and scenario modelling for bidding. <span class="mono">$500&ndash;$3,000 per month</span></li>
+        <li><strong>Bid-support mod certification</strong> &mdash; documentation for prequalification packages.</li>
+      </ul>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>The <strong>owner</strong> or the <strong>CFO/controller</strong> of the contractor, directly. Not the broker &mdash; the broker is the obstacle, because your findings are frequently an indictment of the broker's file management. Sell around them, and expect resistance when you do.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p>Among the most precisely constructible lists in the report. State contractor licensing boards publish licensee registries with trade classifications. Public bid tabulations name who bid and who lost. Certified payroll and prevailing wage filings reveal payroll scale. Filter to high-hazard trades in NCCI states with 30&ndash;400 employees, and the qualified list is exact.</p>
+      <p>Ideal customer: a $12 million mechanical or excavation contractor with a mod of 1.15, who lost a prequalification in the last year because of it.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p><strong>Why:</strong> the mod is recalculated every single year, forever, from a three-year rolling window &mdash; so the management service never completes. <strong>How often:</strong> the recovery is largely one-time per client; the retainer is monthly and the annual mod review is a fixed calendar event. <strong>Same customer:</strong> yes for the retainer. <strong>Account growth:</strong> yes, as payroll grows and as you extend into general liability and auto classification. <strong>Recurring revenue:</strong> real but it must be deliberately engineered &mdash; a practice that only sells recovery audits is on a treadmill of new logos. The discipline is to convert every recovery client onto a retainer.</p>
+      <div class="repeat-badge">Repeatability <b>7/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 08</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>$25,000 average recovery fee; $18,000 per year retainer</td></tr>
+        <tr><td class="k2">Gross margin</td><td>90%. Pure analysis</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>45&ndash;60%</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td>Low on structure &mdash; a free review with a contingency fee is the easiest offer in the report to get someone to accept</td></tr>
+        <tr><td class="k2">Sales cycle</td><td class="mono">1&ndash;3 months &mdash; the shortest of the ten</td></tr>
+        <tr><td class="k2">Startup capital</td><td>Under $5,000 &mdash; NCCI Scopes manual, bureau data access, E&amp;O</td></tr>
+        <tr><td class="k2">Working capital</td><td>Moderate on contingency work; low once retainers carry the base</td></tr>
+        <tr><td class="k2">Operational complexity</td><td>Very low. One person, a spreadsheet, and a phone</td></tr>
+        <tr><td class="k2">Regulatory burden</td><td class="mono">Some states licence insurance consultants &mdash; verify state by state <span class="pill mid">check first</span></td></tr>
+        <tr><td class="k2">Competition</td><td>Moderate, and reputationally contaminated by low-quality cold-callers</td></tr>
+        <tr><td class="k2">Scalability</td><td>Good. Analysts scale; the sale stays personal</td></tr>
+        <tr><td class="k2">Defensibility</td><td class="mono">Weak &mdash; the method is replicable by anyone competent</td></tr>
+        <tr><td class="k2">Evenings/weekends viable</td><td class="mono">Yes &mdash; desk analysis plus early-morning contractor meetings <span class="pill ok">best fit</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 08</caption>
+      <thead><tr><th>Scenario</th><th class="num">Revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good customer</td><td class="num">$25,000 + $18,000 per year</td><td>Recovery fee then retainer conversion</td></tr>
+        <tr><td>10 good customers</td><td class="num">$250,000 + $180,000 per year</td><td>Comfortably solo</td></tr>
+        <tr><td>50 good customers</td><td class="num">$1.25M + $900,000 per year</td><td>3&ndash;5 analysts plus a salesperson</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$200,000&ndash;$400,000 solo</td><td>$800,000+ with a team</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <ul>
+      <li><strong>You will be judged by the company you did not choose.</strong> This field is crowded with aggressive contingency cold-callers making inflated claims. Contractors have heard the pitch and many have been burned. Overcoming that costs more than the sale itself, and it is the reason to specialise narrowly and build a referable reputation in one trade.</li>
+      <li><strong>Brokers are hostile and they are gatekeepers.</strong> Your findings embarrass them; they have the client's ear year-round and you do not. Some will use the audit as a pretext to move the account.</li>
+      <li><strong>Licensing is a genuine unknown until checked.</strong> Several states regulate insurance consulting and require a licence to advise on insurance matters for a fee. This must be resolved state by state before the first engagement, not after.</li>
+      <li><strong>Carriers resist and statutes of limitation bite.</strong> Not every identified error converts into a cheque, and clients remember the number you quoted, not the number you recovered.</li>
+      <li><strong>No defensibility whatsoever.</strong> Nothing prevents the next competent person from doing exactly this. The only durable moat is reputation inside a specific trade community.</li>
+      <li><strong>Honest caveat on evidence.</strong> The recovery statistics here come from firms selling the service. That is interested testimony. It is corroborated by the existence and persistence of the industry, but it is weaker evidence than a federal register citation.</li>
+    </ul>
+    <p><strong>Survives review, with the weakest defensibility and the strongest accessibility.</strong></p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">8.0 / 10</span></div>
+  <p style="margin-top:16px">Analytical, systems-oriented, and conducted entirely through consultative conversations with owner-operators &mdash; the kind of person who responds to a direct, evidence-led argument rather than a scripted pitch. It uses no mechanical aptitude at all, which is worth noting honestly: it fits the temperament and not the hands.</p>
+</section>
+
+<section class="inv" id="inv9">
+  <div class="inv-head">
+    <div class="inv-num">09</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; Animal &amp; dental health</p>
+      <h2>Independent equipment service and compliance testing for veterinary and dental clinics</h2>
+    </div>
+  </div>
+  <p class="dek">Tens of thousands of small clinics operate pressure vessels, anaesthesia machines and registered radiation sources with no biomedical staff, a dense schedule of mandatory testing, and a service supply chain that answers the phone late.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    Household discretionary spending <em>&rarr;</em> companion animal and dental care <em>&rarr;</em> tens of thousands of small clinical facilities <em>&rarr;</em> each is a miniature hospital full of regulated equipment <em>&rarr;</em> mandatory calibration, validation and radiation compliance <em>&rarr;</em> no in-house biomedical function <em>&rarr;</em> distributor service arms are slow <em>&rarr;</em> an independent with a van captures the gap
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <ul class="prose">
+    <li><strong>The aftermarket is the profit pool, and it is quantified.</strong> Recurring revenue from consumables and vaporiser servicing accounts for an estimated 30&ndash;40% of total annual spending in veterinary anaesthesia equipment, making aftermarket contracts a significant profit pool for suppliers. When the aftermarket is a third of the market, the aftermarket <em>is</em> the business.</li>
+    <li><strong>Compliance density is high and calendar-driven.</strong> Autoclave sterilisation alone requires weekly spore testing, daily cycle logs, annual chamber inspection, gasket replacement schedules and biological indicator documentation. Dental x-ray systems require annual preventive maintenance with calibration testing, safety inspection and documentation for radiation safety compliance. None of this is optional and none of it is done in-house.</li>
+    <li><strong>Equipment breadth per clinic is substantial.</strong> A single practice runs autoclaves and sterilisers, anaesthesia machines and vaporisers, digital and dental radiography, ultrasound, surgical lighting, compressors and vacuum &mdash; a service basket wide enough to build a route on.</li>
+    <li><strong>The market is growing and consolidating simultaneously.</strong> Veterinary anaesthesia equipment alone was valued at roughly $1.06 billion in 2025 with a projected 6.7% CAGR to 2035. Consolidation drives standardised protocols and centralised procurement &mdash; a tailwind for professionalised service and a threat to independents, depending on which side of the contract you end up on.</li>
+  </ul>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p>Scheduled preventive maintenance and compliance testing &mdash; <strong>anaesthesia machines and vaporisers, autoclaves, dental and veterinary radiography, and dental air and vacuum systems</strong> &mdash; for independent and small-group veterinary and dental practices within one metropolitan area. Deliberately independent practices rather than corporate groups, because corporate procurement is a national contract you cannot win from a standing start.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>The buyer's real problem is not maintenance &mdash; it is that a failed autoclave or a down anaesthesia machine cancels a day of surgery worth several thousand dollars in billings, and a failed radiation inspection puts the practice licence at risk. Both are urgent. The distributor service model, built around selling capital equipment, treats service as an obligation rather than a product, and response times reflect that. An independent competing purely on response time and documentation quality has a straightforward, honest wedge.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <p>An annual preventive maintenance and compliance contract per clinic at <span class="mono">$1,800&ndash;$6,000 per year</span>, covering:</p>
+      <ul>
+        <li>Vaporiser output verification and certification using an agent-specific analyser</li>
+        <li>Anaesthesia machine leak, pressure and scavenging testing with documented results</li>
+        <li>Autoclave chamber inspection, gasket service, temperature and pressure calibration, cycle validation support</li>
+        <li>Radiographic output, timer and kVp verification with a report formatted for the state radiation control programme</li>
+        <li>Compressor and vacuum service</li>
+      </ul>
+      <p>Plus reactive repair at <span class="mono">$145&ndash;$225 per hour</span> with parts at 30&ndash;50% margin, which in practice roughly matches contract revenue again.</p>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>The <strong>practice owner</strong> &mdash; a veterinarian or dentist who owns the business &mdash; or the <strong>practice manager</strong>, who typically holds authority for anything under a few thousand dollars. For small groups, a regional operations manager. In every case a single decision-maker, reachable directly, with no procurement process.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p>Constructible to an unusual degree of precision because of one specific public source: <strong>every x-ray tube in the United States is registered with a state radiation control programme</strong>, and most states publish or release the registrant list. That yields an address-level list of exactly which clinics hold exactly which equipment &mdash; equipment you service. Combine with state veterinary and dental board licensee rosters, filtered to independents.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p><strong>Why:</strong> the compliance schedule is annual, and equipment fails on its own schedule regardless. <strong>How often:</strong> one contracted PM visit plus two to five reactive calls per clinic per year. <strong>Same customer:</strong> yes &mdash; a clinic that trusts a technician keeps them for a decade, because the switching risk is a cancelled surgery day. <strong>Account growth:</strong> yes, as equipment is added and as practices open second locations. <strong>Recurring revenue:</strong> contracted, annual, and predictable.</p>
+      <div class="repeat-badge">Repeatability <b>9/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 09</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>$3,000 PM contract + ~$2,000 reactive = $5,000 per clinic per year</td></tr>
+        <tr><td class="k2">Gross margin</td><td>70%+ on labour; 30&ndash;50% on parts</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>20&ndash;30% with employed technicians</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td>Low. One decision-maker, small ticket, clear pain</td></tr>
+        <tr><td class="k2">Sales cycle</td><td>2 weeks to 2 months</td></tr>
+        <tr><td class="k2">Startup capital</td><td>$12,000&ndash;$25,000 &mdash; agent analyser, oxygen analyser, pressure/vacuum test kit, kVp meter, hand tools, van</td></tr>
+        <tr><td class="k2">Working capital</td><td>Low. Parts float and 30-day terms</td></tr>
+        <tr><td class="k2">Regulatory burden</td><td>Some states require registration as a radiation machine service provider; shielding surveys may require a qualified physicist &mdash; subcontract that piece</td></tr>
+        <tr><td class="k2">Competition</td><td>Distributor service arms plus scattered independents. Response time is the universal complaint</td></tr>
+        <tr><td class="k2">Scalability</td><td>Good within a metro; route density drives margin</td></tr>
+        <tr><td class="k2">Defensibility</td><td>Account-level trust. Sellable at roughly 3&ndash;5&times; EBITDA</td></tr>
+        <tr><td class="k2">Dependence on employees</td><td class="mono">High &mdash; technicians can leave with accounts</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 09</caption>
+      <thead><tr><th>Scenario</th><th class="num">Annual revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good customer</td><td class="num">$5,000</td><td>Small ticket &mdash; this business is built on count, not size</td></tr>
+        <tr><td>10 good customers</td><td class="num">$50,000</td><td>Realistic evenings-and-weekends year one is roughly here</td></tr>
+        <tr><td>50 good customers</td><td class="num">$250,000</td><td>Approximately one full technician's book</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$120,000&ndash;$200,000 solo</td><td>$350,000&ndash;$600,000 at 4&ndash;5 technicians and 150&ndash;250 clinics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <ul>
+      <li><strong>Small tickets mean a long grind.</strong> At $5,000 per clinic per year you need 50 clinics before the business pays a modest salary. That is a lot of selling for a modest number.</li>
+      <li><strong>It is a labour business until it is not.</strong> Value accrues only if you can recruit and retain technicians &mdash; and skilled technicians are exactly what the industry is already short of. They can also leave and take accounts with them, because the relationship is with the person in the van.</li>
+      <li><strong>Consolidation is a live threat.</strong> If a private-equity-backed veterinary group signs a national service agreement, a chunk of your addressable market disappears in one signature you never see.</li>
+      <li><strong>OEM parts access can be restricted</strong>, and manufacturers have commercial incentives to keep independents out of their installed base.</li>
+      <li><strong>Weekday availability is required from the first account.</strong> Clinics run on weekday schedules; you cannot service an autoclave at 9pm.</li>
+    </ul>
+    <p><strong>Survives review.</strong> The most operationally straightforward business in the report, with the most ordinary ceiling.</p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:60%"></i></span><span class="n">6</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:60%"></i></span><span class="n">6</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:90%"></i></span><span class="n">9</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">7.8 / 10</span></div>
+  <p style="margin-top:16px">Hands-on, calibrated, procedural, with a new set of people every day and a visible result at every visit. The stated desire to see tangible results from effort is satisfied more directly here than anywhere else in the ten. The ambition for disproportionate economic reward is satisfied least.</p>
+</section>
+
+<section class="inv" id="inv10">
+  <div class="inv-head">
+    <div class="inv-num">10</div>
+    <div class="inv-title">
+      <p class="territory">Territory &mdash; Manufacturing supply</p>
+      <h2>Obsolescence risk management for legacy industrial control systems</h2>
+    </div>
+  </div>
+  <p class="dek">American factories run control systems installed decades ago, on parts nobody makes any more, in front of production lines that cost thousands of dollars a minute when stopped. The demand is undeniable. The competitive position available to a new entrant with no capital is the weakest in this report &mdash; and it is included for exactly that reason.</p>
+
+  <div class="trajectory">
+    <b>Search trajectory</b>
+    US manufacturing capital stock <em>&rarr;</em> control systems installed 1985&ndash;2010 still in production <em>&rarr;</em> original manufacturers have discontinued support <em>&rarr;</em> a line-down event costs thousands per minute <em>&rarr;</em> the buyer is desperate and price-insensitive <em>&rarr;</em> supply is a fragmented grey market of surplus dealers and repair shops <em>&rarr;</em> where does a new entrant with no inventory actually stand?
+  </div>
+
+  <h3>What the evidence actually shows</h3>
+  <ul class="prose">
+    <li><strong>The problem is documented and current.</strong> As of 2026, manufacturers face an increasingly critical problem: sourcing obsolete PLC components has become slow, expensive and unpredictable. Industrial control systems are expected to operate reliably for decades, and thousands of production lines still depend on equipment installed many years ago.</li>
+    <li><strong>Transactions are real, not theoretical.</strong> A live ecosystem of specialist dealers buys, sells and repairs legacy PLCs, HMIs, VFDs and servo drives across Allen-Bradley, Siemens, Schneider, Mitsubishi, Omron, ABB, GE Fanuc, Eaton and Square D. Multiple independent firms sustaining themselves on this is stronger evidence of demand than any market report.</li>
+    <li><strong>The value proposition is speed, not price.</strong> Verified used components are described as offering immediate availability and direct compatibility &mdash; often the fastest path to restoring operations. The buyer is purchasing hours, not hardware.</li>
+    <li><strong>And here is the finding that demotes this run:</strong> the incumbents' advantage is inventory and search visibility. Every firm named in the evidence holds stock and ranks for the part numbers. A new entrant with under $25,000 has neither, and no evening-and-weekend effort produces either.</li>
+  </ul>
+
+  <div class="answer">
+    <div><span class="k">1 &middot; Niche</span><div class="v">
+      <p>Rather than compete as another parts dealer, the defensible position is <strong>obsolescence risk assessment and managed critical spares</strong> for plants under 500 employees running one declining control platform &mdash; sold as an engineering service with sourcing attached, not as a catalogue.</p>
+    </div></div>
+
+    <div><span class="k">2 &middot; Market</span><div class="v">
+      <p>Spend splits into two very different behaviours. Emergency sourcing is high-margin, urgent, and utterly disloyal &mdash; the customer buys from whoever answers first and forgets you by Monday. Planned obsolescence management is lower-urgency, budgeted, and relationship-based. Almost all the visible competition operates in the first mode. The second is where a business rather than a series of transactions can be built.</p>
+    </div></div>
+
+    <div><span class="k">3 &middot; Product</span><div class="v">
+      <ul>
+        <li><strong>Critical spares and obsolescence audit</strong> &mdash; inventory the installed control assets across a plant, cross-reference lifecycle status and world availability, rank by production-stoppage consequence, and deliver a costed spares and migration plan. <span class="mono">$3,500&ndash;$15,000</span></li>
+        <li><strong>Managed spares subscription</strong> &mdash; continuous availability monitoring, held or reserved stock, guaranteed response. <span class="mono">$500&ndash;$3,000 per month</span></li>
+        <li><strong>Brokered sourcing</strong> &mdash; zero inventory; buy on confirmed demand. Typical spread: buy $400, sell $900&ndash;$1,400</li>
+        <li><strong>Repair brokerage</strong> &mdash; route the customer's failed board to a specialist repair house at a $150&ndash;$500 markup</li>
+      </ul>
+    </div></div>
+
+    <div><span class="k">4 &middot; Buyers</span><div class="v">
+      <p>The <strong>maintenance manager</strong>, <strong>controls engineer</strong>, or <strong>MRO storeroom manager</strong>. During a line-down event the maintenance manager holds a purchasing card and effectively unlimited informal authority &mdash; which is why emergency margins are high. For the audit product, the <strong>plant engineer</strong> or <strong>operations manager</strong> holds the budget and requires a business case.</p>
+    </div></div>
+
+    <div><span class="k">5 &middot; Target audience</span><div class="v">
+      <p>Constructible, and with one unusually good live signal: <strong>job postings</strong>. A plant advertising in 2026 for a technician with experience on a specific discontinued control platform is publicly announcing its obsolescence exposure, its platform, and its location. Combine with state manufacturing extension partnership directories and industrial databases filtered by NAICS and headcount.</p>
+    </div></div>
+
+    <div><span class="k">6 &middot; Repeatability</span><div class="v">
+      <p><strong>Why:</strong> as pure brokerage, weakly &mdash; emergencies are episodic and loyalty is minimal. As managed spares, strongly &mdash; the subscription renews and the installed base keeps ageing. <strong>How often:</strong> two to six transactions per plant per year; monthly under subscription. <strong>Same customer:</strong> only if converted from transaction to programme. <strong>Account growth:</strong> yes across sister plants. <strong>Recurring revenue:</strong> possible but must be manufactured deliberately, against the grain of how this market operates.</p>
+      <div class="repeat-badge">Repeatability <b>6/10</b></div>
+    </div></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Economic tests &mdash; Investigation 10</caption>
+      <thead><tr><th>Test</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td class="k2">Selling price</td><td>$1,100 per brokered part; $7,500 per audit; $1,200 per month subscription</td></tr>
+        <tr><td class="k2">Gross margin</td><td>45&ndash;55% brokered; 80% on audits</td></tr>
+        <tr><td class="k2">Net margin at scale</td><td>15&ndash;25%</td></tr>
+        <tr><td class="k2">Acquisition difficulty</td><td>Low for emergencies (if they can find you), high for audits</td></tr>
+        <tr><td class="k2">Sales cycle</td><td>Minutes in an emergency; 2&ndash;4 months for an audit</td></tr>
+        <tr><td class="k2">Startup capital</td><td>Under $10,000 in the zero-inventory brokerage model</td></tr>
+        <tr><td class="k2">Working capital</td><td>Low by design &mdash; and that design is also the competitive weakness</td></tr>
+        <tr><td class="k2">Competition</td><td class="mono">Heaviest of the ten. Incumbents hold stock and search rankings</td></tr>
+        <tr><td class="k2">Defensibility</td><td class="mono">Weakest of the ten &mdash; the source is discoverable</td></tr>
+        <tr><td class="k2">Dependence on advertising</td><td class="mono">High &mdash; emergency demand arrives through search</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Revenue build &mdash; Investigation 10</caption>
+      <thead><tr><th>Scenario</th><th class="num">Annual revenue</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>1 good customer</td><td class="num">$8,000&ndash;$30,000</td><td>Audit plus brokered transactions</td></tr>
+        <tr><td>10 good customers</td><td class="num">$80,000&ndash;$300,000</td><td>Requires converting to programme sales</td></tr>
+        <tr><td>50 good customers</td><td class="num">$400,000&ndash;$1,500,000</td><td>Realistically requires inventory this venture cannot fund</td></tr>
+        <tr><td>Owner income at scale</td><td class="num">$100,000&ndash;$250,000</td><td>Meaningfully higher only with capital deployed into stock</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="kill">
+    <h4>Stage 13 &mdash; Adversarial review</h4>
+    <p>This is the run I expect to fail, and the reasoning is worth stating plainly rather than burying.</p>
+    <ul>
+      <li><strong>You would enter a market where the incumbents' entire moat is the two things you cannot buy.</strong> Inventory requires capital. Search visibility requires years or advertising spend. Under $25,000 buys neither.</li>
+      <li><strong>Brokerage margin evaporates on discovery.</strong> The moment a controls engineer identifies your source &mdash; and they will, because part numbers are searchable &mdash; you are removed from the transaction.</li>
+      <li><strong>The audit product is the good business here, and it is a completely different company</strong> from the parts desk: longer sales cycle, engineering credibility required, no emergency pull. Attempting both means doing neither well.</li>
+      <li><strong>Structural decline in the underlying installed base.</strong> Every year, some of these lines are finally migrated to modern platforms. The market shrinks as it matures, which caps the terminal value of anything built on it.</li>
+    </ul>
+    <p><strong>Ranked last, honestly.</strong> The demand signal is genuine; the entry position available to this specific person, with this specific capital and time, is not.</p>
+  </div>
+
+  <h4>Human fit</h4>
+  <div class="scores">
+    <div class="score"><span class="lbl">Natural fit</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Learnability</span><span class="bar"><i style="width:80%"></i></span><span class="n">8</span></div>
+    <div class="score"><span class="lbl">Psychological fit</span><span class="bar"><i style="width:60%"></i></span><span class="n">6</span></div>
+    <div class="score"><span class="lbl">Lifestyle fit</span><span class="bar"><i style="width:70%"></i></span><span class="n">7</span></div>
+    <div class="score"><span class="lbl">Wealth potential</span><span class="bar"><i style="width:50%"></i></span><span class="n">5</span></div>
+    <div class="score"><span class="lbl">Execution fit</span><span class="bar"><i style="width:60%"></i></span><span class="n">6</span></div>
+  </div>
+  <div class="overall"><span class="lbl">Overall human fit</span><span class="val">6.7 / 10</span></div>
+  <p style="margin-top:16px">Technically engaging and mechanically satisfying, but the psychological reality is reactive firefighting for customers who will not remember your name &mdash; a poor match for someone who wants compounding advantage from accumulated relationships.</p>
+</section>
+
+<section class="rank-section" id="antibias">
+  <h2>Anti-bias audit</h2>
+  <p>The mandate requires two questions be asked out loud before the final ten stand. Both are answered honestly below, including where the answer is uncomfortable.</p>
+
+  <h3>&ldquo;Would I have found these same opportunities knowing nothing about the subject?&rdquo;</h3>
+  <p>For nine of ten, yes &mdash; and demonstrably so, because each search trajectory is reproducible from a public signal that has nothing to do with any person. Reserve studies were reached from a GSE mortgage-eligibility change. Ammonia PSM was reached from a downloadable federal facility database. Duty recovery was reached from a published unclaimed-refund estimate. Rail siding inspection was reached from a Code of Federal Regulations citation. Comp premium recovery was reached from the structure of an insurance rating formula. None of those paths required knowing anything about anybody.</p>
+  <p>One requires a caveat. <strong>Investigation 07 (rail siding inspection)</strong> was surfaced by a legitimate macro signal &mdash; the applicability of 49 CFR 213 to private track &mdash; but it survived to the final ten partly because it is unusually easy to picture this particular subject doing it. That is familiarity reasoning wearing a hard hat, and it is flagged here rather than concealed. Its commercial case stands on its own (mandatory, recurring, almost uncontested), but its ranking has been marked down for a genuinely capped ceiling rather than propped up by how comfortable it feels.</p>
+
+  <h3>&ldquo;Am I selecting this because it resembles something the subject already understands?&rdquo;</h3>
+  <p>Four of the ten touch worlds adjacent to construction, engineering or plant operations. That warrants scrutiny rather than a shrug &mdash; so here is the test applied to each.</p>
+  <div class="tablewrap">
+    <table>
+      <caption>Familiarity test</caption>
+      <thead><tr><th>Run</th><th>Surface resemblance</th><th>What the work actually is</th><th class="num">Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>01 Reserve studies</td><td>Buildings, condition assessment</td><td>30-year financial modelling and governance persuasion. Nobody builds anything. The technical half is a qualification to be believed, not the product</td><td class="num">Genuine fit</td></tr>
+        <tr><td>04 Ammonia PSM</td><td>Industrial plant, mechanical systems</td><td>Regulatory programme administration and document control against federal deadlines. It is compliance work in an engine room, not engineering</td><td class="num">Genuine fit</td></tr>
+        <tr><td>07 Rail sidings</td><td>Heavy infrastructure, field inspection</td><td>Field inspection against a federal standard. This one is closest to a comfort choice</td><td class="num">Flagged</td></tr>
+        <tr><td>08 Comp premium recovery</td><td>Customers happen to be contractors</td><td>An insurance analytics business. The customer's trade is irrelevant to the skill required</td><td class="num">Genuine fit</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The remaining six terminate in markets &mdash; secured lending panels, hospital gas piping, customs recovery, industrial water chemistry, veterinary radiography, control system obsolescence &mdash; that no ordinary business-idea process would produce and that share nothing with each other but the method used to find them.</p>
+
+  <h4>Candidates discarded during the runs</h4>
+  <p>For transparency about what the search rejected and why, rather than presenting only survivors:</p>
+  <ul class="prose">
+    <li><strong>Private utility locating and subsurface utility engineering</strong> &mdash; strong demand signal (underground damage carries very large annual societal costs, and private locate jobs average roughly $475), but equipment capital, mandatory weekday field availability, and active consolidation by well-funded national operators make it a poor entry for this profile right now.</li>
+    <li><strong>Florida structural integrity reserve studies and facade ordinance inspections</strong> &mdash; the highest-value building compliance work in the country, and statutorily reserved to licensed engineers and architects. Closed.</li>
+    <li><strong>Commercial cleaning, landscaping and similar route services</strong> &mdash; genuinely recurring, but labour arbitrage with no knowledge barrier and no compounding advantage from skill.</li>
+    <li><strong>Utility bill and telecom expense auditing</strong> &mdash; structurally similar to Investigation 08 but with lower fees, weaker urgency, and a market already heavily worked.</li>
+    <li><strong>Buying an existing small business outright</strong> &mdash; the fastest route to owning an asset, but excluded by the stated capital constraint. Worth revisiting once capital exists.</li>
+  </ul>
+</section>
+
+<section class="rank-section" id="ranking">
+  <h2>Final ranking</h2>
+  <p>Scored strictly on the mandated weights: commercial attractiveness 30%, repeatability 20%, human fit 20%, realistic accessibility 15%, wealth-building potential 10%, evidence quality 5%. Accessibility is scored against the actual stated constraints &mdash; United States, under $25,000, evenings and weekends &mdash; which is why two commercially excellent opportunities sit lower than their economics alone would place them.</p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Weighted ranking &mdash; all ten investigations</caption>
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Opportunity</th>
+          <th class="num">Comm<br>30%</th><th class="num">Repeat<br>20%</th><th class="num">Fit<br>20%</th>
+          <th class="num">Access<br>15%</th><th class="num">Wealth<br>10%</th><th class="num">Evid<br>5%</th>
+          <th class="num">Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td><strong>01 &mdash; Reserve studies for community associations</strong></td><td class="num">8</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td class="num">7</td><td class="num">9</td><td class="num"><strong>8.50</strong></td></tr>
+        <tr><td class="num">2</td><td><strong>05 &mdash; Duty drawback and customs recovery</strong></td><td class="num">9</td><td class="num">8</td><td class="num">8</td><td class="num">6</td><td class="num">9</td><td class="num">8</td><td class="num"><strong>8.10</strong></td></tr>
+        <tr><td class="num">3</td><td><strong>06 &mdash; Industrial water treatment routes</strong></td><td class="num">8</td><td class="num">10</td><td class="num">8</td><td class="num">5</td><td class="num">9</td><td class="num">8</td><td class="num"><strong>8.05</strong></td></tr>
+        <tr><td class="num">4</td><td><strong>08 &mdash; Comp premium recovery</strong></td><td class="num">8</td><td class="num">7</td><td class="num">8</td><td class="num">10</td><td class="num">7</td><td class="num">7</td><td class="num"><strong>7.95</strong></td></tr>
+        <tr><td class="num">5</td><td><strong>04 &mdash; Ammonia refrigeration PSM</strong></td><td class="num">8</td><td class="num">9</td><td class="num">8</td><td class="num">6</td><td class="num">8</td><td class="num">8</td><td class="num"><strong>7.90</strong></td></tr>
+        <tr><td class="num">6</td><td><strong>02 &mdash; Machinery and equipment appraisal</strong></td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">6</td><td class="num">8</td><td class="num"><strong>7.80</strong></td></tr>
+        <tr><td class="num">7</td><td><strong>09 &mdash; Veterinary and dental equipment service</strong></td><td class="num">7</td><td class="num">9</td><td class="num">8</td><td class="num">7</td><td class="num">6</td><td class="num">7</td><td class="num"><strong>7.50</strong></td></tr>
+        <tr><td class="num">8</td><td><strong>03 &mdash; Medical gas verification</strong></td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">4</td><td class="num">7</td><td class="num">7</td><td class="num"><strong>7.25</strong></td></tr>
+        <tr><td class="num">9</td><td><strong>07 &mdash; Rail siding inspection</strong></td><td class="num">6</td><td class="num">9</td><td class="num">7</td><td class="num">8</td><td class="num">6</td><td class="num">6</td><td class="num"><strong>7.10</strong></td></tr>
+        <tr><td class="num">10</td><td><strong>10 &mdash; Legacy control obsolescence</strong></td><td class="num">6</td><td class="num">6</td><td class="num">7</td><td class="num">7</td><td class="num">5</td><td class="num">6</td><td class="num"><strong>6.25</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="awards">
+    <div class="award">
+      <div class="t">Best overall opportunity</div>
+      <div class="n">01 &mdash; Reserve studies for community associations</div>
+      <p>The only run where every dimension lands well simultaneously. Statutory demand across 30+ states, an installed base that regenerates itself on a legal clock, a decision-maker channel that converts one relationship into decades of order flow, under $6,000 to start, and &mdash; uniquely among the strong candidates &mdash; a delivery rhythm of Saturday site visits and weeknight board meetings that genuinely fits an evenings-and-weekends launch. The 2026 GSE reserve-adequacy standard is the forcing function that moves it from &ldquo;good market&rdquo; to &ldquo;market under pressure right now.&rdquo;</p>
+    </div>
+    <div class="award">
+      <div class="t">Highest income ceiling</div>
+      <div class="n">05 &mdash; Duty drawback and customs recovery</div>
+      <p>Fee scales with the client's duty base rather than with hours worked, delivery cost per recovered dollar falls as volume rises, and there is no geographic limit. A single engagement can produce a six-figure fee. It also carries the widest variance in the report: a customs broker licence stands in front of it, and February 2026's ruling permanently shrank the future duty pool it feeds on.</p>
+    </div>
+    <div class="award">
+      <div class="t">Fastest validation</div>
+      <div class="n">08 &mdash; Comp premium recovery</div>
+      <p>Under $5,000 to begin, no equipment, no certification in most states, and an offer &mdash; free review, fee only from recovery &mdash; that a contractor can accept in a single phone call. Real market feedback is available within two weeks and a first fee within a quarter. Whatever else is chosen, this is the cheapest way to test whether the subject actually enjoys consultative B2B selling before committing capital elsewhere.</p>
+    </div>
+    <div class="award">
+      <div class="t">Strongest repeat-customer model</div>
+      <div class="n">06 &mdash; Industrial water treatment routes</div>
+      <p>The only 10/10 on repeatability, and the only run in the report where the exit value is documented rather than estimated: regional platforms transact at roughly 6&ndash;9&times; EBITDA precisely because the revenue is contracted and monthly. Fifty accounts is a $900,000 business and a saleable asset. It is also the slowest to build and the least compatible with the stated time constraint.</p>
+    </div>
+    <div class="award" style="grid-column:1/-1">
+      <div class="t">Most unexpected discovery</div>
+      <div class="n">07 &mdash; FRA compliance inspection for privately owned industrial rail track</div>
+      <p>No ordinary business-idea process produces this. It only surfaces by reading a federal safety standard and noticing who the obligation actually lands on &mdash; not the railroad, but the grain elevator, the plastics plant and the transload yard that happen to own the steel. The people qualified to serve it would rather build track at $300,000&ndash;$600,000 per mile than inspect it at $1,200 a visit, which leaves a mandatory, calendar-driven, almost uncontested recurring service with nobody organised around it. It is ranked ninth because the ceiling is genuinely low without a capital step into contracting &mdash; but as a demonstration that the wide-lens method finds things brainstorming cannot, it is the clearest result in the report.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rank-section" id="constraint">
+  <h2>What the constraints change</h2>
+  <p>The ranking above follows the mandated weights, where accessibility is 15% and commercial attractiveness is 30%. That is the right way to rank <em>opportunities</em>. It is not the right way to decide <em>what to start on a Tuesday evening with $25,000 and a full-time job</em>, so the two are separated deliberately here.</p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Filtered against: under $25,000 &middot; evenings and weekends &middot; United States</caption>
+      <thead><tr><th>Run</th><th>Capital</th><th>Weekday availability required</th><th>Gate before first revenue</th><th class="num">Startable now</th></tr></thead>
+      <tbody>
+        <tr><td>08 Comp premium recovery</td><td class="num">&lt;$5k</td><td>No &mdash; desk work, early meetings</td><td>State consultant licence check</td><td class="num">Yes</td></tr>
+        <tr><td>01 Reserve studies</td><td class="num">&lt;$6k</td><td>No &mdash; weekend visits, evening boards</td><td>Credential rules vary by state</td><td class="num">Yes</td></tr>
+        <tr><td>02 Equipment appraisal</td><td class="num">&lt;$12k</td><td>No &mdash; desktop delivery</td><td>USPAP, then panel approval</td><td class="num">Yes</td></tr>
+        <tr><td>05 Duty recovery</td><td class="num">&lt;$12k</td><td>Partly</td><td>Customs broker licence, 6&ndash;12 months</td><td class="num">With delay</td></tr>
+        <tr><td>04 Ammonia PSM</td><td class="num">&lt;$10k</td><td>Yes, for site work</td><td>Certification plus credibility ramp</td><td class="num">With delay</td></tr>
+        <tr><td>10 Legacy controls</td><td class="num">&lt;$10k</td><td>Partly</td><td>None &mdash; but no competitive position either</td><td class="num">Weakly</td></tr>
+        <tr><td>07 Rail sidings</td><td class="num">&lt;$15k</td><td>Yes</td><td>Inspector qualification</td><td class="num">No</td></tr>
+        <tr><td>09 Vet/dental service</td><td class="num">$12&ndash;25k</td><td>Yes, from day one</td><td>Instruments, state registration</td><td class="num">No</td></tr>
+        <tr><td>06 Water treatment</td><td class="num">$15&ndash;25k</td><td>Yes, from day one</td><td>Chemistry, supplier, vehicle</td><td class="num">No</td></tr>
+        <tr><td>03 Medical gas</td><td class="num">$18&ndash;32k</td><td>Yes</td><td class="mono">Two years documented experience</td><td class="num">No</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Three conclusions follow, and they are the practical output of the whole exercise.</p>
+  <ul class="prose">
+    <li><strong>The top-ranked opportunity is also the most startable.</strong> That is a fortunate alignment and it should be taken at face value. Investigation 01 does not require choosing between the best market and the reachable one.</li>
+    <li><strong>Investigation 08 is the cheapest instrument for testing the subject, not just the market.</strong> Every high-ceiling opportunity in this report &mdash; 01, 05, 04 &mdash; depends on consultative selling to a busy decision-maker who did not ask to hear from you. That capability is asserted in the profile but has not been priced. Comp premium recovery tests it for under $5,000 and within a fortnight. If those conversations turn out to be energising, the ceiling opportunities open up. If they are draining, that is decisive information worth far more than it cost, and it redirects toward 02 or 09, where the work arrives rather than being hunted.</li>
+    <li><strong>Investigations 06 and 03 are destinations, not starting points.</strong> Both are commercially excellent and both fail the current constraints outright. The honest framing is a sequence: earn the capital and the weekday freedom somewhere on the startable list, then buy into the recurring-revenue asset later. Treating a two-to-three-year opportunity as a this-month decision is how good analysis produces bad outcomes.</li>
+  </ul>
+
+  <div class="note">
+    <h4>The conclusion that runs against expectation</h4>
+    <p>The profile emphasises mechanical and technical aptitude, and that aptitude does real work in eight of these ten runs &mdash; but in almost every case it is the <em>qualification to be trusted</em>, not the product being sold. In Investigation 01 the product is a thirty-year funding argument. In 04 it is a compliance record. In 02 it is a defensible number. In 08 it is a rating formula. The buyer in each case is purchasing certainty about money, and the technical knowledge is what makes the seller credible enough to be believed. If that reading is right, the highest-leverage skill to develop over the next two years is not a deeper technical one. It is the ability to sit across from someone who controls a budget and make an evidence-led case they can act on &mdash; which is precisely the capability Investigation 08 tests for under $5,000.</p>
+  </div>
+</section>
+
+<section class="rank-section" id="evidence">
+  <h2>Evidence quality audit</h2>
+  <p>The mandate asked for primary and near-primary evidence and gave almost no weight to trend articles. Held to that standard honestly, the ten runs are not equally well supported. Where a figure is an estimate rather than a sourced number it is marked in the body text; this table grades each run overall.</p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>How well each conclusion is actually supported</caption>
+      <thead><tr><th>Run</th><th>Strongest evidence</th><th>Weakest link</th><th class="num">Grade</th></tr></thead>
+      <tbody>
+        <tr><td>01 Reserve studies</td><td>Statutes cited by name (NJ S2760, RCW 64.34.380/64.90.545, MD), association counts from the CAI Foundation statistical review, published price ranges, GSE eligibility change</td><td>National market size is my arithmetic, not a sourced figure</td><td class="num">A&minus;</td></tr>
+        <tr><td>02 Equipment appraisal</td><td>Practitioner-published fee ranges from several independent firms; ASA credential requirements; SBA appraisal thresholds</td><td>No sourced data on appraiser supply or shortage</td><td class="num">B+</td></tr>
+        <tr><td>03 Medical gas</td><td>NFPA 99 independence requirement; ASSE 6030 prerequisites and course/exam costs</td><td>No published pricing at all &mdash; all project economics are estimated</td><td class="num">B&minus;</td></tr>
+        <tr><td>04 Ammonia PSM</td><td>Facility count (~11,740) from rulemaking record; 1910.119 and Part 68 citations; five-year cycles; dated Feb 2026 proposed rule; actual EPA penalties</td><td>Consulting fee ranges are estimated, not sourced</td><td class="num">A&minus;</td></tr>
+        <tr><td>05 Duty recovery</td><td>Dated CBP CAPE process facts, phase coverage and refund timelines from multiple law firm advisories; five-year retroactive window</td><td>The $15bn unclaimed figure circulates widely among providers with no traceable primary source</td><td class="num">B+</td></tr>
+        <tr><td>06 Water treatment</td><td>Transacted acquisition multiples (6&ndash;9&times; EBITDA); named premium segments; recurring-revenue targets from sell-side advisory</td><td>Per-site pricing is practitioner-typical, not sourced</td><td class="num">B+</td></tr>
+        <tr><td>07 Rail sidings</td><td>49 CFR 213 applicability and inspection frequency; construction and maintenance cost per mile</td><td>No published inspection pricing; market size never quantified</td><td class="num">C+</td></tr>
+        <tr><td>08 Comp premium recovery</td><td>Established contingency industry; six-year look-back; error-repetition mechanism</td><td>All recovery statistics come from firms selling the service &mdash; interested testimony</td><td class="num">C+</td></tr>
+        <tr><td>09 Vet/dental service</td><td>Aftermarket at 30&ndash;40% of annual spend; specific compliance schedules; market size and CAGR</td><td>Service contract pricing and technician supply are estimated</td><td class="num">B</td></tr>
+        <tr><td>10 Legacy controls</td><td>Multiple sustaining specialist firms &mdash; behavioural evidence of real transactions</td><td>No pricing, no market size, no transaction volume anywhere</td><td class="num">C</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Two honest limitations apply to the whole report. First, several markets here have <strong>no published pricing at all</strong>, because the work is quoted per assignment &mdash; that opacity is commercially favourable to a new entrant but it means some economics are practitioner-range estimates rather than sourced figures, and they are labelled as such. Second, the highest-value verification available for any of these &mdash; ten phone calls to actual buyers &mdash; is the step this desk research cannot perform. For the top three runs the calls are specific and cheap: three community association managers on what they last paid and when their study is due; three plant managers on the EPA RMP list about who runs their PSM programme; three trade contractors on whether their mod has ever cost them a bid. A week of that would move three of these grades a full letter.</p>
+</section>
+
+<footer>
+  <p>Primary and near-primary sources consulted</p>
+  <ul>
+    <li><a href="https://foundation.caionline.org/research/industry-data/">CAI Foundation &mdash; community association statistical review</a></li>
+    <li><a href="https://www.condocontrol.com/blog/reserve-study-requirements-by-state/">Reserve study requirements by state</a></li>
+    <li><a href="https://www.propfusion.com/law-guide">State-by-state reserve statute guide</a></li>
+    <li><a href="https://www.caionline.org/professional-credentials/reserve-specialist/">CAI &mdash; Reserve Specialist credential requirements</a></li>
+    <li><a href="https://www.appraisers.org/disciplines/machinery-technical-specialties/become-an-mts-appraiser">ASA &mdash; Machinery &amp; Technical Specialties accreditation</a></li>
+    <li><a href="https://www.trumanmox.com/how-much-do-equipment-appraisals-cost-a-comprehensive-guide/">Equipment appraisal fee ranges</a></li>
+    <li><a href="https://www.medicaltestingsolutions.com/blog/complete-guide-medical-gas-verification-asse-6030">NFPA 99 / ASSE 6030 verification guide</a></li>
+    <li><a href="https://www.evergreenmedical.com/medical-gas-courses/asse-6030-medical-gas-systems-verifier">ASSE 6030 certification prerequisites and cost</a></li>
+    <li><a href="https://www.osha.gov/ammonia-refrigeration/evaluation-control">OSHA &mdash; ammonia refrigeration evaluation and control</a></li>
+    <li><a href="https://www.epa.gov/rmp/guidance-facilities-risk-management-programs-rmp">EPA &mdash; Risk Management Program guidance and facility data</a></li>
+    <li><a href="https://www.hklaw.com/en/insights/publications/2026/03/epas-proposed-rule-signals-rollback-of-chemical-safety-requirements">EPA RMP February 2026 proposed rule analysis</a></li>
+    <li><a href="https://reta.com/page/caro">RETA &mdash; CARO certification requirements</a></li>
+    <li><a href="https://www.hklaw.com/en/insights/publications/2026/04/cape-has-arrived-navigating-the-next-phase-of-ieepa-duty-refunds">CBP CAPE process &mdash; IEEPA duty refunds</a></li>
+    <li><a href="https://www.nortonrosefulbright.com/en-us/knowledge/publications/44450c73/cbp-issues-tariff-refund-instructions">CBP tariff refund filing instructions</a></li>
+    <li><a href="https://www.thompsonhinesmartrade.com/2026/06/cbp-confirms-june-29-2026-ieepa-tariff-refund-process-phase-2-launch/">CAPE Phase 2 launch confirmation</a></li>
+    <li><a href="https://ctacquisitions.com/how-to-sell-a-water-treatment-business/">Water treatment business acquisition multiples</a></li>
+    <li><a href="https://www.law.cornell.edu/cfr/text/49/213.237">49 CFR 213 &mdash; FRA track safety standards</a></li>
+    <li><a href="https://www.tracktechinc.com/industrial-rail-track/">Industrial rail track inspection frequency under FRA rules</a></li>
+    <li><a href="https://steelwheellogistics.com/blog/private-rail-spur-cost">Private rail spur construction and maintenance costs</a></li>
+    <li><a href="https://www.cutcomp.com/refunds.htm">Workers' compensation classification and mod recovery practice</a></li>
+    <li><a href="https://www.apexservices.com/refunds/recover-overpaid-premiums/">Workers' compensation premium recovery &mdash; look-back and contingency</a></li>
+    <li><a href="https://www.gminsights.com/industry-analysis/veterinary-anesthesia-equipment-market">Veterinary anaesthesia equipment market and aftermarket share</a></li>
+    <li><a href="https://oxmaint.com/industries/healthcare/dental-clinic-equipment-maintenance-guide">Dental clinic equipment compliance schedules</a></li>
+    <li><a href="https://www.industriaxplc.com/blogs/news/the-2026-challenge-sourcing-obsolete-plc-parts-and-maintaining-legacy-automation-systems">Legacy PLC sourcing conditions, 2026</a></li>
+    <li><a href="https://coldsummit.com/cold-storage-industry-outlook-5-transformative-trends-shaping-2026/">Cold storage outlook and refrigeration operator shortage</a></li>
+    <li><a href="https://www.gp-radar.com/article/what-is-the-cost-of-utility-locating">Private utility locating cost and damage-prevention economics</a></li>
+  </ul>
+  <p style="margin-top:18px">Compiled August 2026. Figures marked <span class="pill">estimated</span> are practitioner-range judgements, not sourced data. Nothing here is legal, financial or investment advice; licensing requirements in particular vary by state and must be confirmed before trading.</p>
+</footer>
+
+</main>
+</div>
