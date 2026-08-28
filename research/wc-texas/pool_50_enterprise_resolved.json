@@ -1,0 +1,2498 @@
+[
+ {
+  "key": "D'AMBRA CONSTRUCTI|HOUSTON",
+  "primary": "D'AMBRA CONSTRUCTION CORP",
+  "entities": [
+   "D'AMBRA CONSTRUCTION CORP",
+   "D'AMBRA STEEL SERVICES INC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5213"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238110"
+  ],
+  "prem_max": 144565.0,
+  "terms": [
+   [
+    "2025-11-06",
+    "2026-11-06"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2026-11-06",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0351",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Concrete",
+  "band": "A"
+ },
+ {
+  "key": "BACON FAMILY OF CO|PLANO",
+  "primary": "BACON FAMILY OF CO",
+  "entities": [
+   "BACON FAMILY OF CO",
+   "BACON PLUMBING HEATING AIR & ELECTRI"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "PLANO",
+   "SPRING"
+  ],
+  "classes": [
+   "5183"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "BERKSHIRE HATHAWAY HOMESTATE I",
+   "REDWOOD FIRE AND CASUALTY INSU"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238220"
+  ],
+  "prem_max": 144544.0,
+  "terms": [
+   [
+    "2025-04-01",
+    "2026-04-01"
+   ],
+   [
+    "2026-04-01",
+    "2027-04-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0218",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Plumbing",
+  "band": "A"
+ },
+ {
+  "key": "TEXAS CHILLER SYST|GRAND PRAI",
+  "primary": "TEXAS CHILLER SYSTEMS LLC",
+  "entities": [
+   "TEXAS CHILLER SYSTEMS LLC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "GRAND PRAIRIE",
+   "SAN ANTONIO"
+  ],
+  "classes": [
+   "5183"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "UNITED FIRE & CASUALTY COMPANY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238210"
+  ],
+  "prem_max": 143993.0,
+  "terms": [
+   [
+    "2026-05-09",
+    "2027-05-09"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-05-09",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0423",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Plumbing",
+  "band": "A"
+ },
+ {
+  "key": "TANK BUILDERS INC|FORT WORTH",
+  "primary": "TANK BUILDERS INC",
+  "entities": [
+   "TANK BUILDERS INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "FORT WORTH"
+  ],
+  "classes": [
+   "5057"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238120"
+  ],
+  "prem_max": 141125.0,
+  "terms": [
+   [
+    "2025-05-27",
+    "2026-05-27"
+   ],
+   [
+    "2026-05-27",
+    "2027-05-27"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-05-27",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0275",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Steel erect",
+  "band": "A"
+ },
+ {
+  "key": "MESA CONTRACTORS D|HOUSTON",
+  "primary": "MESA CONTRACTORS DBA",
+  "entities": [
+   "MESA CONTRACTORS DBA",
+   "MESA ROD BUSTERS INC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5506"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "237310"
+  ],
+  "prem_max": 139847.0,
+  "terms": [
+   [
+    "2025-05-17",
+    "2026-05-17"
+   ],
+   [
+    "2026-05-17",
+    "2027-05-17"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-05-17",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0269",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Street/road",
+  "band": "A"
+ },
+ {
+  "key": "NELSON LEWIS INC|HOUSTON",
+  "primary": "NELSON LEWIS INC",
+  "entities": [
+   "NELSON LEWIS INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "6319"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [],
+  "prem_max": 139534.0,
+  "terms": [
+   [
+    "2025-04-01",
+    "2026-04-01"
+   ],
+   [
+    "2026-04-01",
+    "2027-04-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0216",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Gas main",
+  "band": "A"
+ },
+ {
+  "key": "WINSTEAD PLUMBING |GARLAND",
+  "primary": "WINSTEAD PLUMBING CO INC",
+  "entities": [
+   "WINSTEAD PLUMBING CO INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "GARLAND"
+  ],
+  "classes": [
+   "5183"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238220"
+  ],
+  "prem_max": 138863.0,
+  "terms": [
+   [
+    "2024-11-01",
+    "2025-11-01"
+   ],
+   [
+    "2025-11-01",
+    "2026-11-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2026-11-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0059",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Plumbing",
+  "band": "A"
+ },
+ {
+  "key": "SANTA CLARA CONSTR|AUSTIN",
+  "primary": "SANTA CLARA CONSTRUCTION LTD",
+  "entities": [
+   "SANTA CLARA CONSTRUCTION LTD",
+   "SANTA CLARA CONSTRUCTION MANAGEMENT"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "AUSTIN"
+  ],
+  "classes": [
+   "6306"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "MONROE GUARANTY INS CO",
+   "MONROE GUARANTY INSURANCE COMP"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "1623SC"
+  ],
+  "prem_max": 138210.0,
+  "terms": [
+   [
+    "2025-03-07",
+    "2026-03-07"
+   ],
+   [
+    "2026-03-07",
+    "2027-03-07"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-03-07",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0188",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Sewer/water",
+  "band": "A"
+ },
+ {
+  "key": "ONE WORLD ENERGY|GRAND PRAI",
+  "primary": "ONE WORLD ENERGY",
+  "entities": [
+   "ONE WORLD ENERGY"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "GRAND PRAIRIE"
+  ],
+  "classes": [
+   "5551"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "BERKLEY CASUALTY COMPANY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238160"
+  ],
+  "prem_max": 136672.0,
+  "terms": [
+   [
+    "2025-02-06",
+    "2026-02-06"
+   ],
+   [
+    "2026-02-06",
+    "2027-02-06"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-02-06",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0152",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Roofing",
+  "band": "A"
+ },
+ {
+  "key": "DRYMALLA CONSTRUCT|HOUSTON",
+  "primary": "DRYMALLA CONSTRUCTION CO LLC",
+  "entities": [
+   "DRYMALLA CONSTRUCTION CO LLC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5403"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "AMERISURE MUTUAL INSURANCE COM"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "332311"
+  ],
+  "prem_max": 135356.0,
+  "terms": [
+   [
+    "2026-01-01",
+    "2027-01-01"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-01-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0372",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Carpentry",
+  "band": "A"
+ },
+ {
+  "key": "CEN-TEX IRRIGATION|AUSTIN",
+  "primary": "CEN-TEX IRRIGATION SYSTEMS INC",
+  "entities": [
+   "CEN-TEX IRRIGATION SYSTEMS INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "AUSTIN",
+   "GEORGETOWN"
+  ],
+  "classes": [
+   "5506"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "561730"
+  ],
+  "prem_max": 134226.0,
+  "terms": [
+   [
+    "2026-04-25",
+    "2027-04-25"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-04-25",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0414",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Street/road",
+  "band": "A"
+ },
+ {
+  "key": "ARIZONA SOLAR SOLU|EULESS",
+  "primary": "ARIZONA SOLAR SOLUTIONS INC",
+  "entities": [
+   "ARIZONA SOLAR SOLUTIONS INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "EULESS",
+   "HOUSTON"
+  ],
+  "classes": [
+   "5551"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "PRAETORIAN INSURANCE COMPANY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238160"
+  ],
+  "prem_max": 131819.0,
+  "terms": [
+   [
+    "2025-10-25",
+    "2026-10-25"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2026-10-25",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0345",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Roofing",
+  "band": "A"
+ },
+ {
+  "key": "MIDWEST STEEL CO I|HOUSTON",
+  "primary": "MIDWEST STEEL CO INC",
+  "entities": [
+   "MIDWEST STEEL CO INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5057"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238910"
+  ],
+  "prem_max": 131380.0,
+  "terms": [
+   [
+    "2025-02-26",
+    "2026-02-26"
+   ],
+   [
+    "2026-02-26",
+    "2027-02-26"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-02-26",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0166",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Steel erect",
+  "band": "A"
+ },
+ {
+  "key": "URBAN GENESIS LLC|HOUSTON",
+  "primary": "URBAN GENESIS LLC",
+  "entities": [
+   "URBAN GENESIS LLC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5403"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "531390"
+  ],
+  "prem_max": 131318.0,
+  "terms": [
+   [
+    "2025-04-03",
+    "2026-04-03"
+   ],
+   [
+    "2026-04-03",
+    "2027-04-03"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-03",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0230",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Carpentry",
+  "band": "A"
+ },
+ {
+  "key": "CJR FRAMING INC|DALLAS",
+  "primary": "CJR FRAMING INC",
+  "entities": [
+   "CJR FRAMING INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "DALLAS"
+  ],
+  "classes": [
+   "5403"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "AMERICAN INTERSTATE INSURANCE"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238130"
+  ],
+  "prem_max": 127496.0,
+  "terms": [
+   [
+    "2026-06-09",
+    "2027-06-08"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-06-08",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0443",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Carpentry",
+  "band": "A"
+ },
+ {
+  "key": "BANDERA UTILITY CO|FRISCO",
+  "primary": "BANDERA UTILITY CONTRACTORS LLC",
+  "entities": [
+   "BANDERA UTILITY CONTRACTORS LLC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "FRISCO",
+   "HOUSTON",
+   "ROUND ROCK"
+  ],
+  "classes": [
+   "6306",
+   "6319"
+  ],
+  "n_class": 2,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "237110"
+  ],
+  "prem_max": 395666.0,
+  "terms": [
+   [
+    "2025-04-15",
+    "2026-04-15"
+   ],
+   [
+    "2026-04-15",
+    "2027-04-15"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-15",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0240",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Sewer/water",
+  "band": "B"
+ },
+ {
+  "key": "MEITEC INC|PASADENA",
+  "primary": "MEITEC INC",
+  "entities": [
+   "MEITEC INC",
+   "RT MEITEC INC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "PASADENA"
+  ],
+  "classes": [
+   "5190"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "GRAY INSURANCE COMPANY",
+   "THE GRAY INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238210"
+  ],
+  "prem_max": 395145.0,
+  "terms": [
+   [
+    "2025-01-01",
+    "2026-01-01"
+   ],
+   [
+    "2026-01-01",
+    "2027-01-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-01-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0118",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Electrical",
+  "band": "B"
+ },
+ {
+  "key": "MAKO CPC US LP|SUGAR LAND",
+  "primary": "MAKO CPC US LP",
+  "entities": [
+   "MAKO CPC US LP",
+   "MAKO INDUSTRIES",
+   "MAKO OILFIELD SERVICES LLC DBA"
+  ],
+  "n_entity": 3,
+  "cities": [
+   "SUGAR LAND"
+  ],
+  "classes": [
+   "3724"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "UNITED FIRE & CASUALTY COMPANY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238210"
+  ],
+  "prem_max": 387537.0,
+  "terms": [
+   [
+    "2026-02-18",
+    "2027-02-18"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-02-18",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0388",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Millwright",
+  "band": "B"
+ },
+ {
+  "key": "WAUKESHA-PEARCE IN|HOUSTON",
+  "primary": "WAUKESHA-PEARCE INDUSTRIES LLC",
+  "entities": [
+   "WAUKESHA-PEARCE INDUSTRIES LLC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "HOUSTON",
+   "NEW BRAUNFELS",
+   "PFLUGERVILLE",
+   "SAN ANTONIO",
+   "SUGAR LAND",
+   "TOMBALL"
+  ],
+  "classes": [
+   "3724"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "INDEMNITY INS CO OF N AMERICA",
+   "INDEMNITY INSURANCE COMPANY OF"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "423810"
+  ],
+  "prem_max": 304924.0,
+  "terms": [
+   [
+    "2025-04-01",
+    "2026-04-01"
+   ],
+   [
+    "2026-04-01",
+    "2027-04-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0220",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Millwright",
+  "band": "B"
+ },
+ {
+  "key": "ALTERMAN ENERGY SE|GRAPEVINE",
+  "primary": "ALTERMAN INC",
+  "entities": [
+   "ALTERMAN ENERGY SERVICES INC",
+   "ALTERMAN INC",
+   "ALTERMAN MANAGEMENT GROUP INC. PAC"
+  ],
+  "n_entity": 3,
+  "cities": [
+   "GRAPEVINE",
+   "SAN ANTONIO"
+  ],
+  "classes": [
+   "5190"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "ARCH INSURANCE COMPANY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238210"
+  ],
+  "prem_max": 304712.0,
+  "terms": [
+   [
+    "2025-07-01",
+    "2025-10-01"
+   ],
+   [
+    "2025-10-01",
+    "2026-10-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2026-10-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0320",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Electrical",
+  "band": "B"
+ },
+ {
+  "key": "BILL JOPLIN S AIR |MCKINNEY",
+  "primary": "PAULETTE JOPLIN GP",
+  "entities": [
+   "BILL JOPLIN S AIR CONDITIONING & HEA",
+   "BILL JOPLIN'S AIR CONDITIONING DBA",
+   "BILL JOPLIN'S COMPRESSOR SERVICES IN",
+   "JOPLIN WAREHOUSES LTD",
+   "PAULETTE JOPLIN GP"
+  ],
+  "n_entity": 5,
+  "cities": [
+   "MCKINNEY"
+  ],
+  "classes": [
+   "5183"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "ACCIDENT FUND GENERAL INSURANC",
+   "UNITED WI INS CO"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238220"
+  ],
+  "prem_max": 285536.0,
+  "terms": [
+   [
+    "2025-05-01",
+    "2026-05-01"
+   ],
+   [
+    "2026-05-01",
+    "2027-05-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 17,
+  "latest_exp": "2027-05-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0417",
+  "ent_policies": 2,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Plumbing",
+  "band": "B"
+ },
+ {
+  "key": "MCMAHON CONTRACTIN|GRAND PRAI",
+  "primary": "PC MCMAHON LLC",
+  "entities": [
+   "MCMAHON CONTRACTING & CONSTRUCTION L",
+   "MCMAHON CONTRACTING DBA",
+   "MCMAHON CONTRACTING LP DBA",
+   "PC MCMAHON HOLDINGS LLC",
+   "PC MCMAHON INVESTMENTS LLC",
+   "PC MCMAHON LLC"
+  ],
+  "n_entity": 6,
+  "cities": [
+   "GRAND PRAIRIE"
+  ],
+  "classes": [
+   "5506"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "ARCH INSURANCE COMPANY",
+   "TEXAS MUTUAL INSURANCE CO"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "1611SC",
+   "237310"
+  ],
+  "prem_max": 258312.0,
+  "terms": [
+   [
+    "2024-10-05",
+    "2025-10-05"
+   ],
+   [
+    "2025-10-05",
+    "2026-05-01"
+   ],
+   [
+    "2026-05-01",
+    "2027-05-01"
+   ]
+  ],
+  "n_terms": 3,
+  "cancels": 0,
+  "latest_exp": "2027-05-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0042",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Street/road",
+  "band": "B"
+ },
+ {
+  "key": "BATES AIR CONDITIO|HOUSTON",
+  "primary": "BATES AIR CONDITIONING & SERVICE CO",
+  "entities": [
+   "BATES AIR CONDITIONING & SERVICE CO",
+   "BATES AIR CONDITIONING & SERVICES CO"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5183"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "ALASKA NATIONAL INSURANCE COMP",
+   "VALLEY FORGE INS CO"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238220",
+   "551112"
+  ],
+  "prem_max": 254912.0,
+  "terms": [
+   [
+    "2024-12-01",
+    "2025-12-01"
+   ],
+   [
+    "2025-12-01",
+    "2026-12-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2026-12-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0090",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Plumbing",
+  "band": "B"
+ },
+ {
+  "key": "CADENCE MCSHANE CO|ADDISON",
+  "primary": "MCSHANE DEVELOPMENT CO LLC",
+  "entities": [
+   "CADENCE MCSHANE CONSTRUCTION CO LLC",
+   "MCSHANE CONSTRUCTION CO LLC",
+   "MCSHANE DEVELOPMENT CO LLC"
+  ],
+  "n_entity": 3,
+  "cities": [
+   "ADDISON"
+  ],
+  "classes": [
+   "5403"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TRAVELERS CASUALTY AND SURETY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "236220"
+  ],
+  "prem_max": 229133.0,
+  "terms": [
+   [
+    "2025-10-01",
+    "2026-10-01"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2026-10-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0334",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Carpentry",
+  "band": "B"
+ },
+ {
+  "key": "RTC GLASS & MIRROR|AUSTIN",
+  "primary": "RTC GLASS & MIRROR INC",
+  "entities": [
+   "RTC GLASS & MIRROR INC",
+   "RTC RESTORATION & GLASS INC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "AUSTIN",
+   "CARROLLTON",
+   "HOUSTON"
+  ],
+  "classes": [
+   "5474"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238990"
+  ],
+  "prem_max": 226712.0,
+  "terms": [
+   [
+    "2025-05-01",
+    "2026-05-01"
+   ],
+   [
+    "2026-05-01",
+    "2027-05-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-05-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0249",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Painting",
+  "band": "B"
+ },
+ {
+  "key": "SUPREME ROOFING DB|DALLAS",
+  "primary": "SUPREME ROOFING LP",
+  "entities": [
+   "SUPREME ROOFING DBA",
+   "SUPREME ROOFING DONE RIGHT LLC",
+   "SUPREME ROOFING LP",
+   "SUPREME ROOFING SYSTEMS DBA",
+   "SUPREME SYSTEMS INC"
+  ],
+  "n_entity": 5,
+  "cities": [
+   "DALLAS"
+  ],
+  "classes": [
+   "5551"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "AMERICAN CASUALTY COMPANY OF R"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238160"
+  ],
+  "prem_max": 222774.0,
+  "terms": [
+   [
+    "2025-05-01",
+    "2026-05-01"
+   ],
+   [
+    "2026-05-01",
+    "2027-05-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-05-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0260",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Roofing",
+  "band": "B"
+ },
+ {
+  "key": "JOMAR CONTRACTORS |AUSTIN",
+  "primary": "JOMAR CONTRACTORS INC",
+  "entities": [
+   "JOMAR CONTRACTORS INC",
+   "JOMAR ELECTRICAL CONTRACTORS DBA"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "AUSTIN",
+   "HOUSTON"
+  ],
+  "classes": [
+   "5190"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238210"
+  ],
+  "prem_max": 217610.0,
+  "terms": [
+   [
+    "2025-09-30",
+    "2026-09-30"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2026-09-30",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0332",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Electrical",
+  "band": "B"
+ },
+ {
+  "key": "TMII ENTERPRISES L|AUSTIN",
+  "primary": "TMII ENTERPRISES LLC",
+  "entities": [
+   "TMII ENTERPRISES LLC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "AUSTIN",
+   "CARROLLTON",
+   "CEDAR PARK",
+   "DALLAS",
+   "FORT WORTH",
+   "GARLAND",
+   "HOUSTON",
+   "IRVING",
+   "KATY",
+   "LEAGUE CITY",
+   "MCKINNEY",
+   "NEW BRAUNFELS",
+   "PASADENA",
+   "PEARLAND",
+   "PLANO",
+   "ROUND ROCK",
+   "SAN ANTONIO",
+   "SAN MARCOS",
+   "SPRING",
+   "SUGAR LAND"
+  ],
+  "classes": [
+   "3724"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "AMERISURE PARTNERS INSURANCE C"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238130"
+  ],
+  "prem_max": 205810.0,
+  "terms": [
+   [
+    "2026-02-28",
+    "2027-02-28"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-02-28",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0390",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Millwright",
+  "band": "B"
+ },
+ {
+  "key": "JOHNSON EQUIPMENT |AUSTIN",
+  "primary": "JOHNSON EQUIPMENT CO INC",
+  "entities": [
+   "JOHNSON EQUIPMENT CO INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "AUSTIN",
+   "DALLAS",
+   "FARMERS BRANCH",
+   "HOUSTON",
+   "SAN ANTONIO"
+  ],
+  "classes": [
+   "3724"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "GRANITE STATE INSURANCE COMPAN"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "423830"
+  ],
+  "prem_max": 191034.0,
+  "terms": [
+   [
+    "2026-06-30",
+    "2027-06-30"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 8,
+  "latest_exp": "2027-06-30",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0454",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Millwright",
+  "band": "B"
+ },
+ {
+  "key": "CONSOLIDATED CRANE|HOUSTON",
+  "primary": "CONSOLIDATED CRANE CO INC",
+  "entities": [
+   "CONSOLIDATED CRANE & RIGGING LLC",
+   "CONSOLIDATED CRANE & RIGGING LTD",
+   "CONSOLIDATED CRANE CO INC"
+  ],
+  "n_entity": 3,
+  "cities": [
+   "HOUSTON",
+   "SUGAR LAND"
+  ],
+  "classes": [
+   "3724"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238990"
+  ],
+  "prem_max": 171175.0,
+  "terms": [
+   [
+    "2025-05-15",
+    "2026-05-15"
+   ],
+   [
+    "2026-05-15",
+    "2027-05-15"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-05-15",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0267",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Millwright",
+  "band": "B"
+ },
+ {
+  "key": "LECS LTD|HOUSTON",
+  "primary": "LECS LTD",
+  "entities": [
+   "LECS LTD",
+   "LECS MANAGEMENT LLC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5190"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238210"
+  ],
+  "prem_max": 170094.0,
+  "terms": [
+   [
+    "2024-10-01",
+    "2025-10-01"
+   ],
+   [
+    "2025-10-01",
+    "2026-10-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2026-10-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0026",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Electrical",
+  "band": "B"
+ },
+ {
+  "key": "CANARY CONSTRUCTIO|LEWISVILLE",
+  "primary": "CANARY PLUMBING LLC",
+  "entities": [
+   "CANARY CONSTRUCTION INC",
+   "CANARY PLUMBING LLC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "LEWISVILLE"
+  ],
+  "classes": [
+   "6306"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "237110"
+  ],
+  "prem_max": 166913.0,
+  "terms": [
+   [
+    "2025-04-12",
+    "2026-04-12"
+   ],
+   [
+    "2026-04-12",
+    "2027-04-12"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-12",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0236",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Sewer/water",
+  "band": "B"
+ },
+ {
+  "key": "CENTRAL ELECTRIC E|SAN ANTONI",
+  "primary": "CENTRAL ELECTRIC ENTERPRISES INC",
+  "entities": [
+   "CENTRAL ELECTRIC ENTERPRISES & CO IN",
+   "CENTRAL ELECTRIC ENTERPRISES INC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "SAN ANTONIO"
+  ],
+  "classes": [
+   "5190"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "NATIONAL UNION FIRE INS CO OF",
+   "NATIONAL UNION FIRE INSURANCE"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [],
+  "prem_max": 166439.0,
+  "terms": [
+   [
+    "2025-06-01",
+    "2026-06-01"
+   ],
+   [
+    "2026-06-01",
+    "2027-06-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-06-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0307",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "SAT",
+  "trade": "Electrical",
+  "band": "B"
+ },
+ {
+  "key": "CL PFEIFFER LLC|LA PORTE",
+  "primary": "JB PFEIFFER LLC",
+  "entities": [
+   "CL PFEIFFER LLC",
+   "JB PFEIFFER LLC",
+   "JW PFEIFFER LLC",
+   "PFEIFFER & SON LTD"
+  ],
+  "n_entity": 4,
+  "cities": [
+   "LA PORTE"
+  ],
+  "classes": [
+   "3724"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "ZURICH AMERICAN INS CO",
+   "ZURICH AMERICAN INSURANCE COMP"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238210",
+   "811219"
+  ],
+  "prem_max": 160374.0,
+  "terms": [
+   [
+    "2025-03-01",
+    "2026-03-01"
+   ],
+   [
+    "2026-03-01",
+    "2027-03-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-03-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0181",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Millwright",
+  "band": "B"
+ },
+ {
+  "key": "RUMSEY CONSTRUCTIO|CARROLLTON",
+  "primary": "RUMSEY CONSTRUCTION INC",
+  "entities": [
+   "RUMSEY CONSTRUCTION INC",
+   "RUMSEY CONSTRUCTION INC CIP CONCRETE"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "CARROLLTON"
+  ],
+  "classes": [
+   "6319"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "UNITED FIRE & CASUALTY COMPANY",
+   "UNITED FIRE AND CASUALTY CO"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [],
+  "prem_max": 151540.0,
+  "terms": [
+   [
+    "2025-05-01",
+    "2026-05-01"
+   ],
+   [
+    "2026-05-01",
+    "2027-05-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-05-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0252",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Gas main",
+  "band": "B"
+ },
+ {
+  "key": "CUMMINGS ELECTRICA|FORT WORTH",
+  "primary": "CUMMINGS ELECTRICAL LP",
+  "entities": [
+   "CUMMINGS ELECTRICAL LP"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "FORT WORTH"
+  ],
+  "classes": [
+   "5190"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "STARR SPECIALTY INSURANCE COMP"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [],
+  "prem_max": 754669.0,
+  "terms": [
+   [
+    "2025-06-01",
+    "2026-06-01"
+   ],
+   [
+    "2026-06-01",
+    "2027-06-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-06-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0295",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Electrical",
+  "band": "C"
+ },
+ {
+  "key": "CGS CENTRAL LLC|AUSTIN",
+  "primary": "CGS CENTRAL LLC",
+  "entities": [
+   "CGS CENTRAL LLC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "AUSTIN"
+  ],
+  "classes": [
+   "5190"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "STARR SPECIALTY INSURANCE COMP"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "811412"
+  ],
+  "prem_max": 679035.0,
+  "terms": [
+   [
+    "2025-06-01",
+    "2026-06-01"
+   ],
+   [
+    "2026-06-01",
+    "2027-06-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-06-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0303",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Electrical",
+  "band": "C"
+ },
+ {
+  "key": "TRIAD CONTROL SYST|DEER PARK",
+  "primary": "TRIAD CONTROL SYSTEMS LLC",
+  "entities": [
+   "TRIAD CONTROL SYSTEMS LLC",
+   "TRIAD ELECTRIC & CONTROLS INC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "DEER PARK"
+  ],
+  "classes": [
+   "5190"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "OLD REPUBLIC INS CO",
+   "OLD REPUBLIC INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "221122"
+  ],
+  "prem_max": 672338.0,
+  "terms": [
+   [
+    "2025-04-01",
+    "2026-04-01"
+   ],
+   [
+    "2026-04-01",
+    "2027-04-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0293",
+  "ent_policies": 2,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Electrical",
+  "band": "C"
+ },
+ {
+  "key": "DAN WILLIAMS CO|AUSTIN",
+  "primary": "DAN WILLIAMS CO",
+  "entities": [
+   "DAN WILLIAMS CO"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "AUSTIN"
+  ],
+  "classes": [
+   "5506"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "NATIONAL UNION FIRE INS CO OF",
+   "NATIONAL UNION FIRE INSURANCE"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [],
+  "prem_max": 588814.0,
+  "terms": [
+   [
+    "2025-04-01",
+    "2026-04-01"
+   ],
+   [
+    "2026-04-01",
+    "2027-04-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0226",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Street/road",
+  "band": "C"
+ },
+ {
+  "key": "QWIK PIPE INC|HOUSTON",
+  "primary": "QWIK PIPE INC",
+  "entities": [
+   "QWIK PIPE INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "3724"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "EVEREST DENALI INSURANCE COMPA",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [],
+  "prem_max": 569275.0,
+  "terms": [
+   [
+    "2024-11-15",
+    "2025-11-15"
+   ],
+   [
+    "2025-11-15",
+    "2026-11-15"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2026-11-15",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0077",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Millwright",
+  "band": "C"
+ },
+ {
+  "key": "STAFF PRO LLC|AUSTIN",
+  "primary": "STAFF PRO LLC",
+  "entities": [
+   "STAFF PRO LLC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "AUSTIN"
+  ],
+  "classes": [
+   "5403"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "STARR SPECIALTY INSURANCE COMP"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "236116"
+  ],
+  "prem_max": 558283.0,
+  "terms": [
+   [
+    "2026-06-01",
+    "2027-06-01"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-06-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0434",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Carpentry",
+  "band": "C"
+ },
+ {
+  "key": "AIRCO MECHANICAL L|ROUND ROCK",
+  "primary": "AIRCO MECHANICAL LTD",
+  "entities": [
+   "AIRCO MECHANICAL LTD"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "ROUND ROCK",
+   "SAN ANTONIO"
+  ],
+  "classes": [
+   "5183"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO",
+   "TEXAS MUTUAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238220"
+  ],
+  "prem_max": 512361.0,
+  "terms": [
+   [
+    "2024-10-10",
+    "2025-10-10"
+   ],
+   [
+    "2025-10-10",
+    "2026-10-10"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2026-10-10",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0048",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Plumbing",
+  "band": "C"
+ },
+ {
+  "key": "VENUS CONSTRUCTION|FRISCO",
+  "primary": "VENUS CONSTRUCTION CO",
+  "entities": [
+   "VENUS CONSTRUCTION CO"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "FRISCO"
+  ],
+  "classes": [
+   "6306"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "ZURICH AMERICAN INSURANCE COMP"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "237110"
+  ],
+  "prem_max": 472905.0,
+  "terms": [
+   [
+    "2026-03-01",
+    "2027-03-01"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-03-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0396",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Sewer/water",
+  "band": "C"
+ },
+ {
+  "key": "SARENS USA|HOUSTON",
+  "primary": "SARENS USA",
+  "entities": [
+   "SARENS USA"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "3724"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "EVEREST DENALI INSURANCE COMPA"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [],
+  "prem_max": 464177.0,
+  "terms": [
+   [
+    "2026-06-30",
+    "2027-06-30"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-06-30",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0453",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Millwright",
+  "band": "C"
+ },
+ {
+  "key": "DEAN WORD CO LTD|AUSTIN",
+  "primary": "DEAN WORD CO LTD",
+  "entities": [
+   "DEAN WORD CO LTD",
+   "WORD CONSTRUCTORS LLC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "AUSTIN",
+   "NEW BRAUNFELS",
+   "SAN MARCOS"
+  ],
+  "classes": [
+   "5506"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "ARCH INSURANCE COMPANY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "237310"
+  ],
+  "prem_max": 437899.0,
+  "terms": [
+   [
+    "2025-04-01",
+    "2026-04-01"
+   ],
+   [
+    "2026-04-01",
+    "2027-04-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0229",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Street/road",
+  "band": "C"
+ },
+ {
+  "key": "INSULATIONS LLC|HOUSTON",
+  "primary": "INSULATIONS LLC",
+  "entities": [
+   "INSULATIONS LLC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5183"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "ZURICH AMERICAN INS CO",
+   "ZURICH AMERICAN INSURANCE COMP"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238220"
+  ],
+  "prem_max": 436897.0,
+  "terms": [
+   [
+    "2024-10-01",
+    "2025-10-01"
+   ],
+   [
+    "2025-10-01",
+    "2026-10-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2026-10-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0037",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Plumbing",
+  "band": "C"
+ },
+ {
+  "key": "CHERRY COMMERCIAL |CEDAR PARK",
+  "primary": "CHERRY PAINTING CO LLC",
+  "entities": [
+   "CHERRY COMMERCIAL PAINTING LLC",
+   "CHERRY PAINTING CO LLC",
+   "CHERRY PAINTING CO LLC DBA CHERRY CO"
+  ],
+  "n_entity": 3,
+  "cities": [
+   "CEDAR PARK",
+   "FARMERS BRANCH",
+   "FORT WORTH",
+   "HOUSTON",
+   "SAN ANTONIO"
+  ],
+  "classes": [
+   "5474"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "AMERICAN ZURICH INSURANCE COMP"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "238320"
+  ],
+  "prem_max": 421591.0,
+  "terms": [
+   [
+    "2026-03-01",
+    "2027-03-01"
+   ]
+  ],
+  "n_terms": 1,
+  "cancels": 0,
+  "latest_exp": "2027-03-01",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0397",
+  "ent_policies": 2,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "AUS",
+  "trade": "Painting",
+  "band": "C"
+ },
+ {
+  "key": "GLENN THURMAN INC|MESQUITE",
+  "primary": "GLENN THURMAN INC",
+  "entities": [
+   "GLENN THURMAN INC"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "MESQUITE"
+  ],
+  "classes": [
+   "5506"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "ACUITY, A MUTUAL INSURANCE COM",
+   "BITCO NATIONAL INSURANCE COMPA"
+  ],
+  "n_carrier": 2,
+  "peo": [
+   "1"
+  ],
+  "naics": [],
+  "prem_max": 408494.0,
+  "terms": [
+   [
+    "2024-11-01",
+    "2025-11-01"
+   ],
+   [
+    "2025-11-01",
+    "2026-11-01"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2026-11-01",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0066",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "DFW",
+  "trade": "Street/road",
+  "band": "C"
+ },
+ {
+  "key": "PROFESSIONAL TRAFF|HOUSTON",
+  "primary": "PROFESSIONAL TRAFFIC CONTROL",
+  "entities": [
+   "PROFESSIONAL TRAFFIC CONTROL",
+   "PROFESSIONAL TRAFFIC CONTROL LLC"
+  ],
+  "n_entity": 2,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5506"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "TEXAS MUTUAL INSURANCE CO"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "237310"
+  ],
+  "prem_max": 408011.0,
+  "terms": [
+   [
+    "2024-09-10",
+    "2025-09-10"
+   ],
+   [
+    "2025-09-10",
+    "2026-09-10"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2026-09-10",
+  "active": true,
+  "ni_pattern": "SHARED_ROOT",
+  "excl_hits": [],
+  "enterprise_id": "ENT0013",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Street/road",
+  "band": "C"
+ },
+ {
+  "key": "HOLT CONSTRUCTION |HOUSTON",
+  "primary": "HOLT CONSTRUCTION CORP",
+  "entities": [
+   "HOLT CONSTRUCTION CORP"
+  ],
+  "n_entity": 1,
+  "cities": [
+   "HOUSTON"
+  ],
+  "classes": [
+   "5183"
+  ],
+  "n_class": 1,
+  "carriers": [
+   "FEDERAL INSURANCE COMPANY"
+  ],
+  "n_carrier": 1,
+  "peo": [
+   "1"
+  ],
+  "naics": [
+   "236220"
+  ],
+  "prem_max": 401363.0,
+  "terms": [
+   [
+    "2025-04-29",
+    "2026-04-29"
+   ],
+   [
+    "2026-04-29",
+    "2027-04-29"
+   ]
+  ],
+  "n_terms": 2,
+  "cancels": 0,
+  "latest_exp": "2027-04-29",
+  "active": true,
+  "ni_pattern": "SINGLE",
+  "excl_hits": [],
+  "enterprise_id": "ENT0247",
+  "ent_policies": 1,
+  "status": "CANDIDATE",
+  "excl_reason": "",
+  "metro": "HOU",
+  "trade": "Plumbing",
+  "band": "C"
+ }
+]
